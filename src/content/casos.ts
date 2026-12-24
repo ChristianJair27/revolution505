@@ -196,6 +196,38 @@ export const CASOS: Caso[] = [
     service: { href: '/sistemas', label: 'Sistemas a medida' },
   },
   {
+    slug: 'amq-sitio-web',
+    client: 'Sitio web de AMQ — Automanufacturas de Querétaro',
+    sector: 'Maquinado CNC de precisión para la industria automotriz',
+    kind: 'cliente',
+    category: 'web',
+    title: 'Sitio web bilingüe para una empresa de maquinado CNC',
+    summary:
+      'Sitio en español e inglés que presenta los servicios, la planta y la calidad de AMQ y lleva a compradores a solicitar cotización.',
+    context:
+      'AMQ maquina partes de precisión para la industria automotriz en El Marqués, Querétaro. Su sitio tiene que explicar capacidades técnicas a compradores e ingenieros, en español y en inglés, y facilitar que pidan una cotización.',
+    built: [
+      'Páginas de servicios: torneado CNC y tipo suizo, fresado, rectificado, metrología y maquinado automotriz.',
+      'Secciones de infraestructura, clientes, galería, nosotros y preguntas frecuentes.',
+      'Versión en español y en inglés.',
+      'Solicitud de cotización, contacto y bolsa de trabajo.',
+      'Aviso de privacidad y control de cookies.',
+    ],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'GSAP'],
+    liveUrl: 'https://www.amq.com.mx/',
+    liveLabel: 'amq.com.mx',
+    image: '/assets/casos/amq-sitio-web.jpg',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Sitio corporativo' },
+      { label: 'Idiomas', value: 'Español e inglés' },
+      { label: 'Sector', value: 'Industrial' },
+      { label: 'Estado', value: 'En línea' },
+    ],
+    waText: 'Hola, vi el sitio de AMQ en el portafolio de Revolution505 y quiero un sitio así para mi empresa.',
+    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+  },
+  {
     slug: 'ordenar505',
     client: 'Ordenar505',
     sector: 'Punto de venta para restaurantes (producto de Revolution505)',

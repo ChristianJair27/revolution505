@@ -248,8 +248,8 @@ function ProjectCard({
   isHovered: boolean; anyHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void
 }) {
   const isFeat   = project.featured
-  // Bento en pares de 12 columnas: 7+5, luego 5+7.
-  const colSpan  = index % 4 === 0 || index % 4 === 3 ? 'col-span-12 sm:col-span-7' : 'col-span-12 sm:col-span-5'
+  // Bento en pares de 12 columnas: 7+5, luego 5+7; si sobra uno, ocupa la fila.
+  const colSpan  = `col-span-12 sm:last:odd:col-span-12 ${index % 4 === 0 || index % 4 === 3 ? 'sm:col-span-7' : 'sm:col-span-5'}`
   const height   = 'h-[270px] md:h-[360px]'
 
   return (
