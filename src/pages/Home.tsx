@@ -15,6 +15,9 @@ import {
 // Importación del logo
 import LogoR from '../assets/logo-r.png';
 
+/** Posición 0–1 fija por partícula: el render debe ser puro (sin Math.random). */
+const spread = (i: number, seed: number) => ((i * 7 + seed * 13) % 17) / 17;
+
 const Home: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const heroRef = useRef<HTMLDivElement>(null);
@@ -654,15 +657,15 @@ const Home: React.FC = () => {
             key={i}
             className="absolute w-1 h-1 bg-blue-500/20 rounded-full"
             initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
+              x: spread(i, 1) * window.innerWidth,
+              y: spread(i, 2) * window.innerHeight,
             }}
             animate={{
-              y: [null, Math.random() * window.innerHeight],
-              x: [null, Math.random() * window.innerWidth],
+              y: [null, spread(i, 3) * window.innerHeight],
+              x: [null, spread(i, 4) * window.innerWidth],
             }}
             transition={{
-              duration: Math.random() * 15 + 15,
+              duration: spread(i, 5) * 15 + 15,
               repeat: Infinity,
               repeatType: "reverse",
             }}

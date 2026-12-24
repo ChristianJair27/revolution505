@@ -1,6 +1,6 @@
 // src/components/Header.tsx
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -11,7 +11,6 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,10 +20,12 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Al elegir un enlace se cierran los menús
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest('a')) return;
     setIsOpen(false);
     setServicesOpen(false);
-  }, [location]);
+  };
 
   const navItems = [
     { name: 'Inicio', path: '/' },
@@ -44,7 +45,7 @@ const Header = () => {
   ];
 
   return (
-    <header 
+    <header onClick={closeOnLink} 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
           ? 'bg-gray-900/95 backdrop-blur-xl border-b border-gray-800/50 shadow-2xl shadow-black/50' 

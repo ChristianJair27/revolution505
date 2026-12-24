@@ -52,7 +52,8 @@ const Contact: React.FC = () => {
       console.log('¡Email enviado con éxito!', result.text, result.status);
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' }); // Limpia el formulario
-    } catch (err: any) {
+    } catch (error) {
+      const err = error as { status?: number; text?: string; message?: string };
       console.error('Error completo al enviar email:', err);
       setStatus('error');
       
