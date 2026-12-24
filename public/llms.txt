@@ -39,6 +39,8 @@ Los planes web incluyen hosting y dominio .com.mx por 1 año.
 - [Corporativo Ríos](https://revolution505.com/portafolio/corporativo-rios): sitio de un despacho contable y fiscal.
 - [LQC](https://revolution505.com/portafolio/lqc): proyecto propio, sitio de una liga de esports.
 - [ATAK.GG](https://revolution505.com/portafolio/atak-gg): producto propio, estadísticas y torneos de League of Legends.
+- [Ordenar505](https://revolution505.com/portafolio/ordenar505): producto propio, punto de venta para restaurantes.
+- [RevolutionCAM](https://revolution505.com/portafolio/revolutioncam): producto propio en desarrollo, programación de torno y fresa.
 
 ## Más información
 

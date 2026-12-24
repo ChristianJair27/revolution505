@@ -30,14 +30,16 @@ export default function CasoPage({ caso }: { caso: Caso }) {
         <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{caso.title}</h1>
         <p className="text-base text-muted leading-relaxed mt-6 max-w-3xl">{caso.summary}</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <a
-            href={caso.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-stroke hover:border-accent/50 text-text-primary text-sm font-semibold transition-colors"
-          >
-            Ver {caso.liveLabel} <ArrowUpRight className="w-4 h-4" aria-hidden />
-          </a>
+          {caso.liveUrl && (
+            <a
+              href={caso.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-stroke hover:border-accent/50 text-text-primary text-sm font-semibold transition-colors"
+            >
+              Ver {caso.liveLabel} <ArrowUpRight className="w-4 h-4" aria-hidden />
+            </a>
+          )}
           <a
             href={waUrl(caso.waText)}
             target="_blank"
@@ -52,7 +54,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
       <figure className="mt-12 rounded-2xl overflow-hidden border border-stroke">
         <img
           src={caso.image}
-          alt={`Página de inicio de ${caso.liveLabel}`}
+          alt={caso.imageNote ?? `Página de inicio de ${caso.liveLabel}`}
           width={1280}
           height={800}
           fetchPriority="high"
@@ -60,7 +62,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
           className="w-full h-auto"
         />
         <figcaption className="text-xs text-muted px-4 py-3 bg-surface/40">
-          Captura del sitio en vivo ({caso.liveLabel}).
+          {caso.imageNote ?? `Captura del sitio en vivo (${caso.liveLabel}).`}
         </figcaption>
       </figure>
 

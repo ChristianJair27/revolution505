@@ -5,6 +5,8 @@ import type { Caso } from './types'
 //   · qué construimos     → sitio en vivo (crédito "Revolution505" en el footer cuando existe) o repo propio
 // Sin métricas, cifras de resultados ni testimonios mientras el cliente no los confirme por escrito.
 // Clientes autorizados por Christian: AMQ, Flyzz, La Peña de Santiago, Ríos Fiscal, LQC y ATAK.GG.
+// Los primeros CASOS_DESTACADOS van en la cuadrícula del home; el resto, en la fila "Más proyectos".
+// Demos con negocios ficticios: src/content/demos.ts (nunca aquí).
 
 export const CASOS: Caso[] = [
   {
@@ -193,7 +195,74 @@ export const CASOS: Caso[] = [
     waText: 'Hola, vi ATAK.GG en el portafolio de Revolution505 y me interesa una plataforma web a medida.',
     service: { href: '/sistemas', label: 'Sistemas a medida' },
   },
+  {
+    slug: 'ordenar505',
+    client: 'Ordenar505',
+    sector: 'Punto de venta para restaurantes (producto de Revolution505)',
+    kind: 'propio',
+    category: 'sistemas',
+    title: 'Ordenar505: punto de venta para restaurantes',
+    summary:
+      'Sistema propio para operar un restaurante: mesas, pedidos, cocina, caja y reportes. Está en uso en dos restaurantes.',
+    context:
+      'Un restaurante necesita que mesero, cocina y caja vean lo mismo al mismo tiempo. Construimos Ordenar505 como sistema propio para llevar el servicio completo desde el navegador, con cada restaurante en su propia instalación.',
+    built: [
+      'Mapa de mesas con estado, consumo y tiempo, y toma de pedidos por categoría.',
+      'Pantalla de cocina para los pedidos en curso.',
+      'Caja con apertura de turno, corte y registro de gastos.',
+      'Reportes de ventas y de productos vendidos.',
+      'Control de asistencia del personal y bitácora de temperaturas.',
+      'Permisos por rol: administración, caja y meseros.',
+    ],
+    stack: ['React', 'Redux Toolkit', 'Tailwind CSS', 'Node.js / Express', 'MySQL', 'Socket.IO', 'Docker'],
+    image: '/assets/casos/ordenar505.jpg',
+    imageNote: 'Pantalla de mesas del sistema, con datos de ejemplo.',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Punto de venta' },
+      { label: 'Uso', value: '2 restaurantes' },
+      { label: 'Módulos', value: 'Mesas, cocina y caja' },
+      { label: 'Acceso', value: 'Privado' },
+    ],
+    waText: 'Hola, vi el punto de venta Ordenar505 en revolution505.com y me interesa para mi restaurante.',
+    service: { href: '/sistemas-pos', label: 'Sistemas POS' },
+  },
+  {
+    slug: 'revolutioncam',
+    client: 'RevolutionCAM',
+    sector: 'Software CAM para talleres de maquinado (producto de Revolution505)',
+    kind: 'propio',
+    category: 'sistemas',
+    title: 'RevolutionCAM: programación de torno y fresa en el navegador',
+    summary:
+      'Producto propio en desarrollo: importa el dibujo de la pieza, calcula las trayectorias y genera el programa para torno y fresa.',
+    context:
+      'Programar una pieza CNC suele requerir software pesado instalado en un equipo específico. RevolutionCAM es nuestro producto en desarrollo para hacerlo desde el navegador: el archivo del cliente se lee en su propio equipo y no se sube a ningún servidor.',
+    built: [
+      'Torno de 2 ejes: careado, desbaste, acabado, ranurado, roscado y tronzado.',
+      'Fresado 2.5D: planeado, cajeado, contorno, taladrado y machueleado.',
+      'Importación de archivos DXF y STEP.',
+      'Visor 3D con simulación de la trayectoria.',
+      'Salida de programa para controles Haas, Fanuc y Siemens, en etapa de validación.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Docker'],
+    liveUrl: 'https://cam.revolution505.com/',
+    liveLabel: 'cam.revolution505.com',
+    image: '/assets/casos/revolutioncam.jpg',
+    imageNote: 'Pieza de ejemplo incluida en el programa.',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Software industrial' },
+      { label: 'Estado', value: 'En desarrollo' },
+      { label: 'Importa', value: 'DXF y STEP' },
+      { label: 'Uso', value: 'En el navegador' },
+    ],
+    waText: 'Hola, vi RevolutionCAM en el portafolio de Revolution505 y me interesa un sistema para mi taller.',
+    service: { href: '/sistemas', label: 'Sistemas a medida' },
+  },
 ]
+
+export const CASOS_DESTACADOS = 6
 
 export function getCaso(slug: string): Caso | undefined {
   return CASOS.find((c) => c.slug === slug)

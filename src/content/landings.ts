@@ -439,6 +439,7 @@ export const LANDINGS_ES: Landing[] = [
         a: 'Funciona en computadoras y tabletas con navegador. Te recomendamos impresora de tickets y lector de código de barras según tu negocio.',
       },
     ],
+    cases: ['ordenar505'],
     related: [
       { href: '/sistemas', label: 'Todos nuestros sistemas' },
       { href: '/soporte-it-queretaro', label: 'Soporte IT en Querétaro' },

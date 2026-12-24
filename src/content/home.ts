@@ -205,6 +205,6 @@ export const FAQS: Faq[] = [
   },
   {
     q: '¿Puedo ver ejemplos de su trabajo?',
-    a: 'Sí, en el portafolio puedes ver proyectos reales con enlace al sitio en vivo. Hay trabajos para AMQ, Flyzz, La Peña de Santiago y Corporativo Ríos, además de dos proyectos propios: LQC y ATAK.GG. Cada caso explica qué necesitaba el cliente y qué construimos.',
+    a: 'Sí, en el portafolio puedes ver proyectos reales, casi todos con enlace al sitio en vivo. Hay trabajos para AMQ, Flyzz, La Peña de Santiago y Corporativo Ríos, además de proyectos propios como Ordenar505, LQC y ATAK.GG. Cada caso explica qué necesitaba el cliente y qué construimos.',
   },
 ]

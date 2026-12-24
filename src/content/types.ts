@@ -62,9 +62,12 @@ export interface Caso {
   /** Qué construimos (verificable en el sitio en vivo o en el repo). */
   built: string[]
   stack: string[]
-  liveUrl: string
-  liveLabel: string
+  /** Sin enlace cuando el sistema es de acceso privado. */
+  liveUrl?: string
+  liveLabel?: string
   image: string
+  /** Pie de la captura cuando no es la página de inicio del sitio en vivo. */
+  imageNote?: string
   year?: string
   /** Hechos cortos para la tarjeta del portafolio. */
   facts: { label: string; value: string }[]

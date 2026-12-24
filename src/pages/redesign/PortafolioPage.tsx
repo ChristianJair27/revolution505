@@ -6,6 +6,8 @@ import { withGsap } from '../../lib/gsap'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Link } from 'react-router-dom'
 import { CASOS } from '../../content/casos'
+import { DEMOS } from '../../content/demos'
+import CasoImage from '../../components/redesign/CasoImage'
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -44,7 +46,7 @@ const PROJECTS: Project[] = CASOS.map((c, i) => ({
   tags:        c.stack.slice(0, 5),
   image:       c.image,
   year:        c.year ?? '',
-  delivery:    c.liveLabel,
+  delivery:    c.liveLabel ?? 'Acceso privado',
   industry:    c.sector,
   description: c.summary,
   challenge:   c.context,
@@ -246,11 +248,8 @@ function ProjectCard({
   isHovered: boolean; anyHovered: boolean; onMouseEnter: () => void; onMouseLeave: () => void
 }) {
   const isFeat   = project.featured
-  // Alternate bento: featured alternates between 7/12 and 5/12
-  const altRow   = Math.floor(index / 2) % 2 === 1
-  const colSpan  = isFeat
-    ? (altRow ? 'col-span-12 sm:col-span-5' : 'col-span-12 sm:col-span-7')
-    : (altRow ? 'col-span-12 sm:col-span-7' : 'col-span-12 sm:col-span-5')
+  // Bento en pares de 12 columnas: 7+5, luego 5+7.
+  const colSpan  = index % 4 === 0 || index % 4 === 3 ? 'col-span-12 sm:col-span-7' : 'col-span-12 sm:col-span-5'
   const height   = 'h-[270px] md:h-[360px]'
 
   return (
@@ -377,7 +376,7 @@ function PortafolioHero() {
         <motion.p
           className="text-sm md:text-base text-muted max-w-lg mx-auto mb-8 leading-relaxed"
         >
-          Proyectos reales, con enlace al sitio en vivo. Sin métricas infladas: solo lo que construimos.
+          Proyectos de clientes, productos propios y ejemplos por giro. Sin métricas infladas: solo lo que construimos.
         </motion.p>
         <motion.div
           className="flex flex-wrap items-center justify-center gap-4"
@@ -463,7 +462,7 @@ export default function PortafolioPage() {
         <div className="port-stats grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           {[
             { value: String(CASOS.length), label: 'Casos publicados' },
-            { value: String(CASOS.filter(c => c.kind === 'cliente').length), label: 'Sitios de clientes en vivo' },
+            { value: String(CASOS.filter(c => c.kind === 'cliente').length), label: 'Proyectos de clientes' },
             { value: String(CASOS.filter(c => c.kind === 'propio').length), label: 'Productos propios' },
             { value: 'QRO', label: 'Base de operación' },
           ].map(stat => (
@@ -544,6 +543,30 @@ export default function PortafolioPage() {
             ))}
           </ul>
         </nav>
+
+        {/* Demos con negocios ficticios (src/content/demos.ts) */}
+        <section id="ejemplos" aria-labelledby="ejemplos-titulo" className="mt-16 scroll-mt-24">
+          <h2 id="ejemplos-titulo" className="text-2xl md:text-3xl font-display text-text-primary">Ejemplos por giro</h2>
+          <p className="text-sm text-muted mt-2 mb-6 max-w-2xl leading-relaxed">
+            Demos nuestras que puedes abrir y probar. Los negocios, cifras y opiniones que aparecen en ellas son ficticios.
+          </p>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-5">
+            {DEMOS.map(d => (
+              <li key={d.slug}>
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="group block rounded-xl">
+                  <div className="overflow-hidden rounded-xl border border-stroke">
+                    <CasoImage slug={d.slug} sizes="(min-width: 1024px) 280px, 46vw" alt={`Demo de sitio: ${d.name}`} />
+                  </div>
+                  <h3 className="mt-3 text-[15px] font-semibold text-text-primary group-hover:text-accent">{d.name}</h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted">{d.summary}</p>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                    Abrir demo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* CTA band */}
         <motion.div
