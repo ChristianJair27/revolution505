@@ -10,6 +10,7 @@
  *
  * POST JSON:
  *   { name, email, phone, need, business?, company?, website? (honeypot) }
+ *   Basta con uno de los dos: email o phone (el brief del home pide "WhatsApp o correo").
  * Respuesta JSON: { ok: true } | { ok: false, error: "..." }
  */
 declare(strict_types=1);
@@ -45,16 +46,19 @@ if (!empty($data['website'])) {
   exit;
 }
 
-$name     = trim((string)($data['name'] ?? ''));
-$email    = trim((string)($data['email'] ?? ''));
-$phone    = trim((string)($data['phone'] ?? ''));
-$need     = trim((string)($data['need'] ?? ''));
-$business = trim((string)($data['business'] ?? ''));
+// Sin saltos de línea: nombre y correo van en los encabezados del mensaje (evita inyección de headers)
+$field = fn(string $key): string => trim((string)preg_replace('/[\r\n]+/', ' ', is_scalar($data[$key] ?? '') ? (string)($data[$key] ?? '') : ''));
+$name     = $field('name');
+$email    = $field('email');
+$phone    = $field('phone');
+$need     = $field('need');
+$business = $field('business');
 
 $errors = [];
 if ($name === '' || mb_strlen($name) > 120) $errors[] = 'nombre';
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 180) $errors[] = 'email';
-if ($phone === '' || mb_strlen($phone) > 40) $errors[] = 'teléfono';
+if ($email === '' && $phone === '') $errors[] = 'email o teléfono';
+if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 180)) $errors[] = 'email';
+if (mb_strlen($phone) > 40) $errors[] = 'teléfono';
 if ($need === '' || mb_strlen($need) > 200) $errors[] = 'necesidad';
 if ($business !== '' && mb_strlen($business) > 160) $errors[] = 'negocio';
 
@@ -87,8 +91,8 @@ $when = gmdate('Y-m-d H:i:s') . ' UTC';
 $subject = $cfg['subject_prefix'] . ' ' . $name . ($need ? " — $need" : '');
 $body = "Nuevo lead desde revolution505.com\n\n"
   . "Nombre:    $name\n"
-  . "Email:     $email\n"
-  . "Teléfono:  $phone\n"
+  . "Email:     " . ($email !== '' ? $email : '(no indicado)') . "\n"
+  . "Teléfono:  " . ($phone !== '' ? $phone : '(no indicado)') . "\n"
   . "Negocio:   " . ($business !== '' ? $business : '(no indicado)') . "\n"
   . "Necesidad: $need\n\n"
   . "Fecha: $when\n"
@@ -104,9 +108,9 @@ $headers = [
   'MIME-Version: 1.0',
   'Content-Type: text/plain; charset=UTF-8',
   'From: ' . $encodedFrom,
-  'Reply-To: ' . $name . ' <' . $email . '>',
   'X-Mailer: Revolution505-LeadForm',
 ];
+if ($email !== '') $headers[] = 'Reply-To: "' . addslashes($name) . '" <' . $email . '>';
 
 $ok = false;
 if (!empty($cfg['smtp_host'])) {
@@ -178,7 +182,7 @@ function r505_smtp_send(array $cfg, string $to, string $subject, string $body, s
   $read();
   $msg = 'From: ' . sprintf('"%s" <%s>', addslashes($fromName), $from) . "\r\n"
     . 'To: <' . $to . ">\r\n"
-    . 'Reply-To: ' . sprintf('"%s" <%s>', addslashes($replyName), $replyEmail) . "\r\n"
+    . ($replyEmail !== '' ? 'Reply-To: ' . sprintf('"%s" <%s>', addslashes($replyName), $replyEmail) . "\r\n" : '')
     . 'Subject: =?UTF-8?B?' . base64_encode($subject) . "?=\r\n"
     . "MIME-Version: 1.0\r\n"
     . "Content-Type: text/plain; charset=UTF-8\r\n"
