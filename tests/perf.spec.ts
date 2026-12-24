@@ -54,27 +54,15 @@ test('home: sin imágenes pesadas', async ({ page }) => {
   expect(heavy).toEqual([])
 })
 
-test('video del hero en móvil: arranca solo después de load, nunca con "reducir movimiento"', async ({ browser }) => {
-  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    const ctx = await browser.newContext({ reducedMotion, viewport: { width: 390, height: 844 } })
-    const page = await ctx.newPage()
-    await page.route(/googletagmanager|facebook|stream\.mux\.com/, (r) => r.abort())
-    await page.goto('http://127.0.0.1:8899/')
-    await page.waitForLoadState('load')
-    // Momento en que se pidió hls.js vs. fin del evento load (mismo reloj del navegador).
-    const timing = () => page.evaluate(() => ({
-      hls: performance.getEntriesByType('resource').find((e) => e.name.includes('vendor-hls'))?.startTime ?? 0,
-      load: (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).loadEventEnd,
-    }))
-    // Sin interacción: arranca solo, pero nunca antes del evento load.
-    if (reducedMotion === 'reduce') {
-      await page.waitForTimeout(4000)
-      expect((await timing()).hls, 'reduce: sin video').toBe(0)
-    } else {
-      await expect.poll(async () => (await timing()).hls, { timeout: 6000 }).toBeGreaterThan(0)
-      const t = await timing()
-      expect(t.hls, 'hls.js después de load').toBeGreaterThanOrEqual(t.load)
-    }
-    await ctx.close()
-  }
+test('home: sin video ni hls.js; las capturas usan WebP con tamaño declarado', async ({ page }) => {
+  const urls: string[] = []
+  page.on('request', (r) => urls.push(r.url()))
+  await page.route(/googletagmanager|facebook/, (r) => r.abort())
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  expect(urls.filter((u) => /hls|mux\.com|\.m3u8/.test(u))).toEqual([])
+  await expect(page.locator('video')).toHaveCount(0)
+  const sinTamano = await page.locator('main img').evaluateAll((imgs) =>
+    imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || !(i as HTMLImageElement).src.endsWith('.webp')).length)
+  expect(sinTamano).toBe(0)
 })

@@ -8,7 +8,6 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 - React Router v7 (SPA, client-side routing)
 - Tailwind CSS v4 via `@tailwindcss/vite` plugin
 - Framer Motion + GSAP (animaciones)
-- HLS.js (reproducción de video)
 - EmailJS (formulario de contacto)
 - Lucide React (iconos)
 - `@fontsource/inter` + `@fontsource/instrument-serif` (Google Fonts vía npm)
@@ -31,26 +30,29 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 - `public/.htaccess`: sin fallback SPA → URLs inexistentes dan **404 real**; `/ruta/` y `/ruta.html` redirigen 301 a `/ruta`.
 - **Contenido (rama seo-v2-content)**: landings de servicio ES/EN en `src/content/landings.ts` y casos de estudio en `src/content/casos.ts`. `routes.ts` genera sus rutas, JSON-LD (`src/seo/schema.ts`), `<html lang>` y hreflang; `App.tsx` las monta con `LandingPage` / `CasoPage`. Landing nueva = una entrada en `landings.ts` (nada más).
 - Casos y portafolio: **solo clientes autorizados y hechos verificables** (sitio en vivo o repo). Sin métricas ni testimonios inventados. Páginas EN: sin precios.
-- Tracking: IDs y labels de Ads en `.env` (valores públicos) → `src/config/tracking.ts`; eventos en `src/lib/gtag.ts` (`generate_lead`, `whatsapp_click`, `phone_click`, `email_click`).
+- Tracking: IDs y labels de Ads en `.env` (valores públicos) → `src/config/tracking.ts`; eventos en `src/lib/gtag.ts` (`generate_lead`, `whatsapp_click`, `phone_click`, `email_click`, `preview_generated`).
 
 ## Arquitectura
 
 - `src/pages/` — 6 páginas: Index (Home nuevo), Portfolio, Clients, Blog, Contact
 - `src/components/` — Header, Footer, sections/ (legacy)
-- `src/components/redesign/` — **Nuevos componentes cinematic**: Navbar, HeroSection, SelectedWorks, PreciosSection, ProcesoSection, TestimoniosSection, InsightsSection, FooterSection, WhatsAppButton
+- `src/components/redesign/` — Componentes activos. Home (`src/pages/Index.tsx`), en orden: Navbar, HeroSection, PortafolioSection, ClientesSection, ServiciosSection, PreciosSection, BriefSection (+ MiniPreview), ProcesoSection, FAQSection, FooterSection, WhatsAppButton
+- `src/content/home.ts` — **Fuente única** de planes, precios, condiciones, servicios, proceso y FAQ. La usan los componentes, `/precios`, `/proceso` y el JSON-LD. Si cambia un precio, cambia también `public/llms.txt` (hay prueba)
 - `src/main.tsx` — Entrypoint, hidrata `<App />` en `#root`
 - `src/App.tsx` — `AppRoutes` (rutas + 404) envuelto en BrowserRouter; `src/entry-server.tsx` lo envuelve en StaticRouter para prerender
 - `src/index.css` — `@import "tailwindcss"` + `@theme` variables + animaciones
 
-## Diseño (Home page)
+## Diseño
 
-- **Tema**: Dark-only cósmico (`--bg: 0 0% 4%`), acento azul (`#3b82f6` → `#60a5fa`)
-- **Fuentes**: `Inter` (body) + `Instrument Serif` (display, italic)
-- **Tailwind v4** — Tema definido vía `@theme` en CSS; no usar `tailwind.config.js` (vestigial)
-- **Navbar** — Pill glassmorphism fijo, logo con ring accent gradient
-- **Hero** — Full viewport, video HLS de fondo (después del evento load), headline gigante, role cycling
-- **Precios** — 3 planes ($6,500 / $12,500 / $22,500 MXN) con WhatsApp CTA directo
-- **WhatsApp flotante** — Botón fijo en toda la app
+- **Tema claro único**: fondo `#f7f8fb` alternado con blanco, texto `#0f172a`, secundario `#475569`, acento `#2563eb`. Variables en `@theme` y `:root` de `src/index.css`; footer en azul marino `#0f1e3d`. Nunca negro puro de fondo.
+- **Fuentes**: `Inter` (texto) + `Instrument Serif` recta (`font-display`, titulares).
+- **Tailwind v4** — Tema definido vía `@theme` en CSS; no usar `tailwind.config.js` (vestigial).
+- **Navbar** — Barra blanca sólida de 64 px. Toda sección con ancla lleva `scroll-mt-16`.
+- **Hero** — H1 fijo (sin texto rotativo), precio desde, WhatsApp y capturas reales. Sin video.
+- **CTAs de WhatsApp** — Usar `WhatsAppCta` con `location`: llega a GA4 como `cta_location`. Mensajes prellenados sin emojis.
+- **WhatsApp flotante** (`WhatsAppButton.tsx`) — No cambiarlo: aprobado por marketing. Usa `.accent-gradient`.
+- **Brief con mini preview** — Todo en el navegador (`src/content/brief.ts`). Envía a `/api/lead.php` con WhatsApp **o** correo y dispara `preview_generated` y `generate_lead`.
+- **Largo del home** — Meta: ≤ 6,500 px en 1440×900 y ≤ 8,500 px en 390×844.
 
 ## TypeScript
 
@@ -61,10 +63,9 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 ## Quirks / Gotchas
 
 - **EmailJS** — Credenciales hardcodeadas en `src/pages/Contact.tsx:45-49`. No usar `.env` sin migrar.
-- **Ruteo** — `/` usa el diseño nuevo cinematográfico. Las páginas `/portafolio`, `/clientes`, `/blog`, `/contacto` usan el diseño legacy (Header/Footer viejos).
+- **Ruteo** — Todas las rutas activas están en `src/App.tsx`. `src/pages/{Home,Portfolio,Clients,Blog,Contact}.tsx`, `Header`, `Footer` y `components/sections/` son legacy y no se montan.
 - **Alias de imports** — No hay alias configurados; usar imports relativos.
 - **tailwind.config.js** — Vestigial de v3. Las animaciones que tiene están duplicadas en `index.css`.
-- **HLS video** — Stream de Mux en `HeroSection`. Arranca solo después de `load` + idle, en escritorio y móvil (en móvil su primer cuadro se vuelve el LCP; aceptado por Christian). Con ahorro de datos, 2G o reducir movimiento queda el gradiente.
 
 ## Performance (rama perf)
 
@@ -73,8 +74,8 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 - GSAP + ScrollTrigger se cargan con `withGsap()` (`src/lib/gsap.ts`) tras `load` + idle. No importar `gsap` de forma estática.
 - GA4, Ads y Meta Pixel: `gtag()`/`fbq()` encolan desde el inicio; sus librerías se insertan en el evento `load` (`index.html`).
 - Imágenes: WebP redimensionadas (≤ 1280 px capturas, ≤ 256 px logos) con `loading="lazy"`. Los PNG originales se quedan solo para OG y páginas legacy.
-- Fuentes: `prerender.mjs` precarga Instrument Serif itálica y Inter 400 (latin).
-- Home: secciones bajo el pliegue dentro de `.cv-sections` (`content-visibility: auto`).
+- Fuentes: `prerender.mjs` precarga Instrument Serif 400 e Inter 400 (latin).
+- El home no usa GSAP ni `content-visibility` (rompía los saltos a anclas).
 - `tests/perf.spec.ts` vigila lo anterior.
 
 ## Estrategia de Marketing (del análisis de competidores)
