@@ -5,7 +5,8 @@ import type { Caso } from './types'
 //   · qué construimos     → sitio en vivo (crédito "Revolution505" en el footer cuando existe) o repo propio
 // Sin métricas, cifras de resultados ni testimonios mientras el cliente no los confirme por escrito.
 // Clientes autorizados por Christian: AMQ, Flyzz, La Peña de Santiago, Ríos Fiscal, LQC y ATAK.GG.
-// Los primeros CASOS_DESTACADOS van en la cuadrícula del home; el resto, en la fila "Más proyectos".
+// El orden es el del home; en celular solo se ven los primeros CASOS_CELULAR.
+// Prevent, Allende y ADR (24-dic-2026): Christian pidió mostrarlos; van con su estado real, no como clientes entregados.
 // Demos con negocios ficticios: src/content/demos.ts (nunca aquí).
 
 export const CASOS: Caso[] = [
@@ -134,68 +135,6 @@ export const CASOS: Caso[] = [
     service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
   },
   {
-    slug: 'lqc',
-    client: 'LQC — League Querétaro Championship',
-    sector: 'Liga de esports de League of Legends (proyecto de Revolution505)',
-    kind: 'propio',
-    category: 'web',
-    title: 'Sitio de liga de esports con clasificación en vivo',
-    summary:
-      'Sitio de la liga de esports de Revolution505: torneos, galería administrable, registro de equipos y tabla de posiciones en vivo.',
-    context:
-      'LQC es la liga competitiva de League of Legends que organiza Revolution505 en Querétaro. El sitio tenía que servir a jugadores, equipos y patrocinadores, y mostrar la clasificación del torneo en curso sin capturarla a mano.',
-    built: [
-      'Páginas de torneos, galería, acerca, contacto, reglamento y carta de jugador.',
-      'Galería administrable: fotos y videos desde base de datos y almacenamiento (Supabase).',
-      'Tabla de posiciones y emparejamientos en vivo leídos de la API pública de ATAK.GG.',
-      'Registro de equipos con panel de administración (inscripciones abiertas o cerradas por bandera).',
-    ],
-    stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'Docker'],
-    liveUrl: 'https://lqc.revolution505.com/',
-    liveLabel: 'lqc.revolution505.com',
-    image: '/assets/casos/lqc.jpg',
-    year: '2026',
-    facts: [
-      { label: 'Tipo', value: 'Proyecto propio' },
-      { label: 'Datos', value: 'En vivo (ATAK.GG)' },
-      { label: 'Galería', value: 'Administrable' },
-      { label: 'Base', value: 'Supabase' },
-    ],
-    waText: 'Hola, vi el sitio de LQC en el portafolio de Revolution505 y me interesa un sitio con datos en vivo.',
-    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
-  },
-  {
-    slug: 'atak-gg',
-    client: 'ATAK.GG',
-    sector: 'Plataforma de stats y torneos de League of Legends (producto de Revolution505)',
-    kind: 'propio',
-    category: 'sistemas',
-    title: 'ATAK.GG: stats en tiempo real y torneos con la API de Riot',
-    summary:
-      'Producto propio: estadísticas de jugadores, meta, torneos con códigos oficiales de Riot y brackets automáticos, sin anuncios.',
-    context:
-      'La escena competitiva de League of Legends en LATAM organizaba torneos con herramientas genéricas. Construimos ATAK.GG como producto propio para tener stats y torneos en un solo lugar, en el navegador y sin anuncios.',
-    built: [
-      'Perfiles, historial de partidas y estadísticas con datos oficiales de la Riot API.',
-      'Creación de torneos con códigos oficiales de Riot y brackets automáticos.',
-      'Sección de meta, social, cuentas de usuario y dashboard.',
-      'API propia en Node.js con MySQL, desplegada en Coolify (self-hosted).',
-      'ATAK Companion para Windows: overlay en partida y coach de draft.',
-    ],
-    stack: ['React', 'Vite', 'TypeScript', 'Node.js / Express', 'MySQL', 'Riot API', 'Electron', 'Coolify'],
-    liveUrl: 'https://atakgg.revolution505.com/',
-    liveLabel: 'atakgg.revolution505.com',
-    image: '/assets/casos/atak-gg.jpg',
-    facts: [
-      { label: 'Tipo', value: 'Producto propio' },
-      { label: 'Datos', value: 'Riot API oficial' },
-      { label: 'Hosting', value: 'Coolify self-host' },
-      { label: 'Extra', value: 'App de escritorio' },
-    ],
-    waText: 'Hola, vi ATAK.GG en el portafolio de Revolution505 y me interesa una plataforma web a medida.',
-    service: { href: '/sistemas', label: 'Sistemas a medida' },
-  },
-  {
     slug: 'amq-sitio-web',
     client: 'Sitio web de AMQ — Automanufacturas de Querétaro',
     sector: 'Maquinado CNC de precisión para la industria automotriz',
@@ -260,6 +199,37 @@ export const CASOS: Caso[] = [
     service: { href: '/sistemas-pos', label: 'Sistemas POS' },
   },
   {
+    slug: 'atak-gg',
+    client: 'ATAK.GG',
+    sector: 'Plataforma de stats y torneos de League of Legends (producto de Revolution505)',
+    kind: 'propio',
+    category: 'sistemas',
+    title: 'ATAK.GG: stats en tiempo real y torneos con la API de Riot',
+    summary:
+      'Producto propio: estadísticas de jugadores, meta, torneos con códigos oficiales de Riot y brackets automáticos, sin anuncios.',
+    context:
+      'La escena competitiva de League of Legends en LATAM organizaba torneos con herramientas genéricas. Construimos ATAK.GG como producto propio para tener stats y torneos en un solo lugar, en el navegador y sin anuncios.',
+    built: [
+      'Perfiles, historial de partidas y estadísticas con datos oficiales de la Riot API.',
+      'Creación de torneos con códigos oficiales de Riot y brackets automáticos.',
+      'Sección de meta, social, cuentas de usuario y dashboard.',
+      'API propia en Node.js con MySQL, desplegada en Coolify (self-hosted).',
+      'ATAK Companion para Windows: overlay en partida y coach de draft.',
+    ],
+    stack: ['React', 'Vite', 'TypeScript', 'Node.js / Express', 'MySQL', 'Riot API', 'Electron', 'Coolify'],
+    liveUrl: 'https://atakgg.revolution505.com/',
+    liveLabel: 'atakgg.revolution505.com',
+    image: '/assets/casos/atak-gg.jpg',
+    facts: [
+      { label: 'Tipo', value: 'Producto propio' },
+      { label: 'Datos', value: 'Riot API oficial' },
+      { label: 'Hosting', value: 'Coolify self-host' },
+      { label: 'Extra', value: 'App de escritorio' },
+    ],
+    waText: 'Hola, vi ATAK.GG en el portafolio de Revolution505 y me interesa una plataforma web a medida.',
+    service: { href: '/sistemas', label: 'Sistemas a medida' },
+  },
+  {
     slug: 'revolutioncam',
     client: 'RevolutionCAM',
     sector: 'Software CAM para talleres de maquinado (producto de Revolution505)',
@@ -292,9 +262,138 @@ export const CASOS: Caso[] = [
     waText: 'Hola, vi RevolutionCAM en el portafolio de Revolution505 y me interesa un sistema para mi taller.',
     service: { href: '/sistemas', label: 'Sistemas a medida' },
   },
+  {
+    slug: 'lqc',
+    client: 'LQC — League Querétaro Championship',
+    sector: 'Liga de esports de League of Legends (proyecto de Revolution505)',
+    kind: 'propio',
+    category: 'web',
+    title: 'Sitio de liga de esports con clasificación en vivo',
+    summary:
+      'Sitio de la liga de esports de Revolution505: torneos, galería administrable, registro de equipos y tabla de posiciones en vivo.',
+    context:
+      'LQC es la liga competitiva de League of Legends que organiza Revolution505 en Querétaro. El sitio tenía que servir a jugadores, equipos y patrocinadores, y mostrar la clasificación del torneo en curso sin capturarla a mano.',
+    built: [
+      'Páginas de torneos, galería, acerca, contacto, reglamento y carta de jugador.',
+      'Galería administrable: fotos y videos desde base de datos y almacenamiento (Supabase).',
+      'Tabla de posiciones y emparejamientos en vivo leídos de la API pública de ATAK.GG.',
+      'Registro de equipos con panel de administración (inscripciones abiertas o cerradas por bandera).',
+    ],
+    stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'Docker'],
+    liveUrl: 'https://lqc.revolution505.com/',
+    liveLabel: 'lqc.revolution505.com',
+    image: '/assets/casos/lqc.jpg',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Datos', value: 'En vivo (ATAK.GG)' },
+      { label: 'Galería', value: 'Administrable' },
+      { label: 'Base', value: 'Supabase' },
+    ],
+    waText: 'Hola, vi el sitio de LQC en el portafolio de Revolution505 y me interesa un sitio con datos en vivo.',
+    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+  },
+  {
+    slug: 'prevent',
+    client: 'Prevent Distribuidora Farmacéutica',
+    sector: 'Distribución farmacéutica en San Juan del Río, Querétaro',
+    kind: 'prototipo',
+    category: 'sistemas',
+    title: 'Prevent: administración e inventario para distribuidora farmacéutica',
+    summary:
+      'Vista previa navegable de un sistema de inventario, compras, caducidades y ventas, preparada como parte de una propuesta.',
+    context:
+      'Una distribuidora farmacéutica maneja miles de claves, varias sucursales y productos que caducan. Preparamos esta vista previa para que el cliente pudiera recorrer el sistema completo antes de decidir.',
+    built: [
+      'Tablero con venta del día, pedidos y caducidades próximas.',
+      'Pedido de compra sugerido según ventas, existencias y caducidades.',
+      'Inventario por sucursal con búsqueda y código de barras.',
+      'Traspasos, ventas, clientes, crédito y reportes.',
+      'Permisos por rol y portal para que los clientes levanten pedidos.',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts'],
+    image: '/assets/casos/prevent.jpg',
+    imageNote: 'Tablero de la vista previa. Todas las cifras son datos de muestra.',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Sistema de inventario' },
+      { label: 'Estado', value: 'Vista previa' },
+      { label: 'Módulos', value: 'Compras a reportes' },
+      { label: 'Datos', value: 'De muestra' },
+    ],
+    waText: 'Hola, vi el sistema de inventario del portafolio de Revolution505 y me interesa uno para mi empresa.',
+    service: { href: '/sistemas', label: 'Sistemas a medida' },
+  },
+  {
+    slug: 'allende-solutions',
+    client: 'Allende Solutions',
+    sector: 'Renta de cuatrimotos, vehículos y administración de propiedades en San Miguel de Allende',
+    kind: 'proceso',
+    category: 'web',
+    title: 'Sitio bilingüe para servicios en San Miguel de Allende',
+    summary:
+      'Sitio de una página en español e inglés para renta y venta de cuatrimotos, renta de vehículos y administración de propiedades.',
+    context:
+      'Allende Solutions atiende a visitantes y propietarios en San Miguel de Allende, muchos de ellos de habla inglesa. El sitio presenta cuatro servicios distintos y lleva a cada persona a escribir por WhatsApp.',
+    built: [
+      'Versiones en español e inglés.',
+      'Accesos directos a los cuatro servicios desde la primera pantalla.',
+      'Formulario de contacto y botones de WhatsApp.',
+      'Aviso de privacidad en los dos idiomas.',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
+    image: '/assets/casos/allende-solutions.jpg',
+    imageNote: 'Vista previa con contenido y fotos provisionales.',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Sitio bilingüe' },
+      { label: 'Estado', value: 'En proceso' },
+      { label: 'Idiomas', value: 'Español e inglés' },
+      { label: 'Zona', value: 'San Miguel de Allende' },
+    ],
+    waText: 'Hola, vi el sitio de Allende Solutions en el portafolio de Revolution505 y quiero un sitio en dos idiomas.',
+    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+  },
+  {
+    slug: 'adr-herramientas',
+    client: 'ADR Herramientas y Servicios',
+    sector: 'Herramienta de corte, portaherramientas y sujeción para maquinado',
+    kind: 'prototipo',
+    category: 'web',
+    title: 'Catálogo industrial con carrito y panel de inventario',
+    summary:
+      'Prototipo de tienda para herramienta industrial, con catálogo, carrito y seguimiento de pedidos, y un panel aparte para controlar el inventario.',
+    context:
+      'Quien vende herramienta industrial necesita que el comprador encuentre la pieza correcta y que el almacén sepa qué hay. Este prototipo muestra las dos partes: la tienda que ve el cliente y el panel que usa el equipo.',
+    built: [
+      'Catálogo de productos con ficha, aplicaciones y contacto con un asesor.',
+      'Carrito, pedido y consulta de pedidos anteriores.',
+      'Cuentas de usuario y sección de administración.',
+      'Panel de inventario con existencias, alertas de stock bajo, proveedores y reportes.',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    image: '/assets/casos/adr-herramientas.jpg',
+    imageNote: 'Página de inicio del prototipo.',
+    year: '2026',
+    facts: [
+      { label: 'Tipo', value: 'Tienda industrial' },
+      { label: 'Estado', value: 'Prototipo' },
+      { label: 'Incluye', value: 'Tienda e inventario' },
+      { label: 'Sector', value: 'Maquinado' },
+    ],
+    waText: 'Hola, vi el catálogo industrial del portafolio de Revolution505 y quiero vender así mis productos.',
+    service: { href: '/sistemas', label: 'Sistemas a medida' },
+  },
 ]
 
-export const CASOS_DESTACADOS = 6
+export const CASOS_CELULAR = 8
+
+export const KIND_LABEL: Record<Caso['kind'], string> = {
+  cliente: 'Cliente',
+  propio: 'Proyecto propio',
+  proceso: 'Proyecto en proceso',
+  prototipo: 'Prototipo',
+}
 
 export function getCaso(slug: string): Caso | undefined {
   return CASOS.find((c) => c.slug === slug)

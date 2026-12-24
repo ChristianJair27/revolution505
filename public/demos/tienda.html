@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barro Norte · Demo de tienda en línea</title>
+<meta name="description" content="Demo de tienda en línea: catálogo, carrito y pedido por WhatsApp. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="icon" href="/Logorevazul.ico">
+<link rel="stylesheet" href="/demos/base.css">
+<style>
+:root { --bg: #e9eeec; --ink: #16241f; --soft: #51625b; --line: #c6d1cc; --cobalt: #21409a; --card: #f6f9f7; --focus: #21409a; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px clamp(16px, 4vw, 56px); }
+.logo { font: 750 24px/1 Bricolage; letter-spacing: -.03em; }
+.cartbtn { min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; }
+.cartbtn:hover { background: var(--cobalt); }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; padding: 8px clamp(16px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
+.hero h1 { font: 700 clamp(38px, 5.6vw, 78px)/.95 Bricolage; letter-spacing: -.045em; text-wrap: balance; max-width: 11ch; }
+.hero div { padding: 24px 0 40px; }
+.hero p { margin: 18px 0 24px; max-width: 40ch; font-size: 18px; color: var(--soft); }
+.go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--cobalt); color: #fff; font-weight: 650; text-decoration: none; }
+.go:hover { background: var(--ink); }
+.shelf { display: flex; align-items: flex-end; justify-content: center; }
+.shelf svg { width: 34%; height: auto; margin: 0 -2%; display: block; }
+.shelf svg:nth-child(2) { width: 42%; }
+main { padding: 28px clamp(16px, 4vw, 56px) 56px; flex: 1; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+.bar h2 { font: 700 26px/1.1 Bricolage; letter-spacing: -.03em; margin-right: auto; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); font-weight: 550; }
+.chip[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+.p figure { background: var(--card); border-radius: 6px; aspect-ratio: 1/1.05; display: grid; place-items: end center; overflow: hidden; }
+.p figure svg { width: 74%; height: auto; transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 100%; }
+.p:hover figure svg { transform: scale(1.06); }
+.p h3 { font-size: 17px; font-weight: 650; margin-top: 12px; }
+.p .meta { color: var(--soft); font-size: 14px; }
+.p .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-weight: 650; }
+.add { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--ink); font-size: 14px; font-weight: 650; }
+.add:hover { background: var(--ink); color: #fff; }
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(440px, 100%); max-width: none; background: #fff; color: var(--ink); }
+dialog[open] { display: flex; flex-direction: column; animation: in .28s cubic-bezier(.2,.8,.2,1); }
+dialog::backdrop { background: rgb(22 36 31 / .45); }
+@keyframes in { from { transform: translateX(40px); opacity: 0; } }
+.dh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.dh h2 { font: 700 22px/1 Bricolage; }
+.x { width: 44px; height: 44px; border-radius: 50%; font-size: 24px; line-height: 1; }
+.x:hover { background: var(--bg); }
+.db { flex: 1; overflow: auto; padding: 16px 20px; }
+.ship { font-size: 14px; margin-bottom: 14px; color: var(--soft); }
+.ship i { display: block; height: 6px; border-radius: 9px; background: var(--bg); margin-top: 6px; overflow: hidden; }
+.ship b { display: block; height: 100%; background: var(--cobalt); transition: width .3s; }
+.li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.li span.th { background: var(--card); border-radius: 6px; height: 64px; display: grid; place-items: end center; }
+.li svg { width: 48px; height: auto; display: block; }
+.qty { display: inline-flex; align-items: center; margin-top: 4px; border: 1px solid var(--line); border-radius: 99px; }
+.qty button { width: 44px; height: 40px; font-size: 18px; border-radius: 99px; }
+.qty span { min-width: 20px; text-align: center; }
+.df { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
+.tot { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.df .go, .db .go { width: 100%; justify-content: center; }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid #8a9a93; border-radius: 6px; background: #fff; }
+.msg { background: #e3f6dc; border-radius: 4px 14px 14px 14px; padding: 14px 16px; white-space: pre-wrap; margin: 14px 0 20px; font-size: 15px; }
+.note { color: var(--soft); font-size: 15px; }
+.empty { text-align: center; padding: 48px 12px; color: var(--soft); }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; } }
+@media (max-width: 640px) { .hero { grid-template-columns: 1fr; } .hero div { padding: 12px 0; } .hero p { margin: 12px 0 18px; font-size: 16px; } .shelf svg { width: 28%; } .shelf svg:nth-child(2) { width: 34%; } .bar h2 { width: 100%; } .p .row { flex-direction: column; align-items: stretch; gap: 8px; } }
+</style>
+</head>
+<body>
+<aside class="r5" aria-label="Demo de Revolution505">
+  <p>Demo de Revolution505<span class="largo"> · Negocio y datos ficticios, nada se envía</span></p>
+  <a class="mas" href="/portafolio#ejemplos">Más demos</a>
+  <a class="wa" href="https://wa.me/524423723972?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20tienda%20en%20l%C3%ADnea%20en%20revolution505.com%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+</aside>
+<header class="top"><span class="logo">Barro Norte</span><button class="cartbtn" id="open">Carrito (<span id="n" class="num">0</span>)</button></header>
+<section class="hero">
+  <div><h1>Cerámica para usar todos los días</h1><p>Piezas torneadas a mano en lotes pequeños. Elige, arma tu pedido y confírmalo por WhatsApp.</p><a class="go" href="#catalogo">Ver las piezas</a></div>
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+</section>
+<main id="catalogo"><div class="bar"><h2>Catálogo</h2><span id="chips" role="group" aria-label="Filtrar por tipo" style="display:contents"></span></div><ul class="grid" id="grid"></ul></main>
+<dialog id="cart" aria-labelledby="ct"></dialog>
+<script src="/demos/base.js"></script>
+<script>
+// Cada pieza es un perfil de torno: [altura, radio] de la base al borde. Se dibuja en SVG, sin fotos.
+const GLAZE = { cobalto: ['#6d8be0', '#21409a', '#12235c'], hueso: ['#fffdf6', '#e4decf', '#b5ab95'], musgo: ['#a4b98a', '#5f7a48', '#33462a'], barro: ['#dd9874', '#b0603c', '#6f3519'], tinta: ['#6b7a80', '#2b383d', '#10181b'] }
+const FORM = {
+  jarron: [[0, 30], [8, 34], [60, 62], [110, 52], [150, 22], [178, 20], [190, 27]],
+  botella: [[0, 38], [10, 44], [70, 50], [110, 40], [135, 14], [185, 12], [192, 17]],
+  taza: [[0, 34], [6, 40], [40, 46], [86, 48]],
+  plato: [[0, 34], [6, 38], [16, 76], [22, 92]],
+  tazon: [[0, 28], [8, 32], [34, 66], [64, 80]],
+  maceta: [[0, 40], [6, 44], [60, 58], [104, 66], [108, 72], [124, 72]],
+}
+let uid = 0
+function pot(form, glaze) {
+  const pts = FORM[form], H = pts.at(-1)[0], [hi, mid, lo] = GLAZE[glaze], id = 'g' + uid++
+  const xy = pts.map(([y, r]) => [r, 200 - y])
+  const side = (s, arr) => arr.map(([r, y], i) => { if (!i) return ''; const [pr, py] = arr[i - 1]; const my = (py + y) / 2; return `C${100 + s * pr} ${my} ${100 + s * r} ${my} ${100 + s * r} ${y}` }).join('')
+  const [tr, ty] = xy.at(-1), [br, by] = xy[0], ry = Math.max(3, tr * .16)
+  const body = `M${100 - br} ${by}${side(-1, xy)}A${tr} ${ry} 0 0 0 ${100 + tr} ${ty}${side(1, [...xy].reverse())}A${br} ${br * .14} 0 0 1 ${100 - br} ${by}Z`
+  const band = 200 - H * .3
+  const asa = form === 'taza' ? `<path d="M145 132c36-6 36 44-3 42" fill="none" stroke="${mid}" stroke-width="10" stroke-linecap="round"/>` : ''
+  const verde = form === 'maceta' ? ['-38 -70', '-16 -86', '10 -80', '34 -60', '-52 -40', '50 -34'].map((d, i) => { const [x, y] = d.split(' ').map(Number); return `<path d="M100 ${ty}Q${100 + x * .2} ${ty + y * .6} ${100 + x} ${ty + y}Q${100 + x * .9 + 8} ${ty + y * .4} 100 ${ty}Z" fill="${i % 2 ? '#3f6b4a' : '#5b8a5d'}"/>` }).join('') : ''
+  const top = Math.min(ty - ry - 4, form === 'maceta' ? ty - 92 : 999)
+  return `<svg viewBox="0 ${top} 200 ${212 - top}" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="0" stop-color="${lo}"/><stop offset=".3" stop-color="${hi}"/><stop offset=".62" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></linearGradient><clipPath id="${id}c"><path d="${body}"/></clipPath></defs><ellipse cx="104" cy="203" rx="${br * 1.5 + 14}" ry="6" fill="#16241f" opacity=".13"/>${asa}${verde}<path d="${body}" fill="url(#${id})"/><g clip-path="url(#${id}c)"><rect x="0" y="${band}" width="200" height="90" fill="#8d5a3c" opacity=".5"/><path d="M0 ${band}q25 7 50 0t50 0 50 0 50 0" fill="none" stroke="${hi}" stroke-width="2" opacity=".55"/></g><ellipse cx="100" cy="${ty}" rx="${tr}" ry="${ry}" fill="${lo}"/><ellipse cx="100" cy="${ty}" rx="${tr}" ry="${ry}" fill="none" stroke="${hi}" stroke-width="2"/></svg>`
+}
+const P = [
+  { id: 1, n: 'Jarrón Sierra', c: 'Jarrones', d: '28 cm de alto', $: 890, a: ['jarron', 'cobalto'] },
+  { id: 2, n: 'Taza Alba', c: 'Mesa', d: '320 ml', $: 240, a: ['taza', 'hueso'] },
+  { id: 3, n: 'Maceta Patio', c: 'Macetas', d: '18 cm, con drenaje', $: 420, a: ['maceta', 'barro'] },
+  { id: 4, n: 'Tazón Hondo', c: 'Mesa', d: '700 ml', $: 310, a: ['tazon', 'musgo'] },
+  { id: 5, n: 'Botella Duna', c: 'Jarrones', d: '32 cm de alto', $: 760, a: ['botella', 'tinta'] },
+  { id: 6, n: 'Plato Llano', c: 'Mesa', d: '26 cm', $: 280, a: ['plato', 'cobalto'] },
+  { id: 7, n: 'Jarrón Cal', c: 'Jarrones', d: '28 cm de alto', $: 850, a: ['jarron', 'hueso'] },
+  { id: 8, n: 'Maceta Musgo', c: 'Macetas', d: '18 cm, con drenaje', $: 440, a: ['maceta', 'musgo'] },
+]
+const ENVIO_GRATIS = 1500, ENVIO = 150
+const cart = new Map()
+let filtro = 'Todo', paso = 'carrito', datos = null
+const count = () => [...cart.values()].reduce((a, b) => a + b, 0)
+const sub = () => [...cart].reduce((a, [id, q]) => a + q * P.find((p) => p.id === id).$, 0)
+const envio = () => (sub() >= ENVIO_GRATIS ? 0 : ENVIO)
+
+$('#shelf').innerHTML = pot('botella', 'tinta') + pot('jarron', 'cobalto') + pot('maceta', 'barro')
+function catalogo() {
+  render($('#chips'), ['Todo', 'Mesa', 'Jarrones', 'Macetas'].map((c) => el('button', { class: 'chip', 'data-k': c, 'aria-pressed': String(c === filtro), onclick: () => { filtro = c; catalogo() } }, c)))
+  render($('#grid'), P.filter((p) => filtro === 'Todo' || p.c === filtro).map((p) => el('li', { class: 'p' }, el('figure', { svg: pot(...p.a) }), el('h3', {}, p.n), el('p', { class: 'meta' }, p.d),
+    el('div', { class: 'row' }, el('span', { class: 'num' }, mxn(p.$)), el('button', { class: 'add', 'aria-label': `Agregar ${p.n}`, onclick: () => { set(p.id, 1); paso = 'carrito'; abrir() } }, 'Agregar')))))
+}
+function set(id, d) { const q = (cart.get(id) || 0) + d; if (q > 0) cart.set(id, q); else cart.delete(id); $('#n').textContent = count(); pintar() }
+const dlg = $('#cart')
+function abrir() { pintar(); if (!dlg.open) dlg.showModal() }
+function pintar() {
+  const head = (t) => el('div', { class: 'dh' }, el('h2', { id: 'ct' }, t), el('button', { class: 'x', 'data-k': 'x', 'aria-label': 'Cerrar', onclick: () => dlg.close() }, '×'))
+  if (paso === 'listo') {
+    const lineas = [...cart].map(([id, q]) => `${q} × ${P.find((p) => p.id === id).n}`).join('\n')
+    return render(dlg, head('Pedido listo'), el('div', { class: 'db' }, el('p', { class: 'note' }, 'En tu tienda real, este mensaje te llega a WhatsApp con el pedido completo:'),
+      el('div', { class: 'msg' }, `Hola, soy ${datos.nombre}. Quiero este pedido:\n${lineas}\n\nEnvío a: ${datos.cp}\nTotal: ${mxn(sub() + envio())} MXN`),
+      el('button', { class: 'go', onclick: () => { cart.clear(); $('#n').textContent = 0; paso = 'carrito'; dlg.close() } }, 'Volver a la tienda')))
+  }
+  if (!cart.size) return render(dlg, head('Tu carrito'), el('div', { class: 'db' }, el('p', { class: 'empty' }, 'Todavía no agregas piezas.'), el('button', { class: 'go', onclick: () => dlg.close() }, 'Ver catálogo')))
+  if (paso === 'datos') {
+    const f = el('form', { class: 'db', id: 'f', onsubmit: (e) => { e.preventDefault(); datos = Object.fromEntries(new FormData(f)); paso = 'listo'; pintar() } },
+      el('label', {}, 'Tu nombre', el('input', { name: 'nombre', required: true, autocomplete: 'off', maxlength: 60 })),
+      el('label', {}, 'Colonia o código postal', el('input', { name: 'cp', required: true, autocomplete: 'off', maxlength: 60 })),
+      el('p', { class: 'note' }, 'Es una demo: tus datos no salen de esta página.'))
+    render(dlg, head('Datos de entrega'), f, el('div', { class: 'df' }, el('p', { class: 'tot' }, 'Total', el('span', { class: 'num' }, mxn(sub() + envio()))), el('button', { class: 'go', form: 'f' }, 'Confirmar pedido')))
+    return $('input', f).focus()
+  }
+  const falta = ENVIO_GRATIS - sub()
+  render(dlg, head('Tu carrito'), el('div', { class: 'db' },
+    el('div', { class: 'ship' }, falta > 0 ? `Te faltan ${mxn(falta)} para envío gratis` : 'Tu pedido tiene envío gratis', el('i', {}, el('b', { style: `width:${Math.min(100, sub() / ENVIO_GRATIS * 100)}%` }))),
+    [...cart].map(([id, q]) => { const p = P.find((x) => x.id === id); return el('div', { class: 'li' }, el('span', { class: 'th', svg: pot(...p.a) }), el('div', {}, el('strong', {}, p.n), el('br'), el('span', { class: 'qty num' }, el('button', { 'data-k': '-' + id, 'aria-label': `Quitar uno: ${p.n}`, onclick: () => set(id, -1) }, '−'), el('span', {}, String(q)), el('button', { 'data-k': '+' + id, 'aria-label': `Agregar uno: ${p.n}`, onclick: () => set(id, 1) }, '+'))), el('span', { class: 'num' }, mxn(q * p.$))) })),
+    el('div', { class: 'df' }, el('p', { class: 'note', style: 'display:flex;justify-content:space-between' }, 'Envío', el('span', {}, envio() ? mxn(envio()) : 'Gratis')), el('p', { class: 'tot' }, 'Total', el('span', { class: 'num' }, mxn(sub() + envio()))), el('button', { class: 'go', 'data-k': 'go', onclick: () => { paso = 'datos'; pintar() } }, 'Continuar')))
+}
+$('#open').addEventListener('click', () => { if (paso === 'listo') paso = 'carrito'; abrir() })
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+catalogo()
+</script>
+</body>
+</html>

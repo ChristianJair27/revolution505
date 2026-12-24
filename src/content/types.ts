@@ -53,7 +53,8 @@ export interface Caso {
   client: string
   /** Qué hace el cliente, según su propio sitio. */
   sector: string
-  kind: 'cliente' | 'propio'
+  /** proceso: en desarrollo, sin publicar · prototipo: vista previa o propuesta. */
+  kind: 'cliente' | 'propio' | 'proceso' | 'prototipo'
   category: 'web' | 'sistemas'
   title: string
   summary: string

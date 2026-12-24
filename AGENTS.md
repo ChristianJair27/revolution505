@@ -29,7 +29,7 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 - `main.tsx` hidrata (`hydrateRoot`) el HTML prerenderizado. Nada de `window`/`document`/`Math.random` durante el render: solo en `useEffect`/handlers, o la hidratación falla.
 - `public/.htaccess`: sin fallback SPA → URLs inexistentes dan **404 real**; `/ruta/` y `/ruta.html` redirigen 301 a `/ruta`.
 - **Contenido (rama seo-v2-content)**: landings de servicio ES/EN en `src/content/landings.ts` y casos de estudio en `src/content/casos.ts`. `routes.ts` genera sus rutas, JSON-LD (`src/seo/schema.ts`), `<html lang>` y hreflang; `App.tsx` las monta con `LandingPage` / `CasoPage`. Landing nueva = una entrada en `landings.ts` (nada más).
-- Casos y portafolio: **solo clientes autorizados y hechos verificables** (sitio en vivo o repo). Sin métricas ni testimonios inventados. Páginas EN: sin precios. Demos con negocios ficticios: `src/content/demos.ts`, siempre etiquetadas como "Demo".
+- Casos y portafolio: **solo clientes autorizados y hechos verificables** (sitio en vivo o repo). Sin métricas ni testimonios inventados. Páginas EN: sin precios. Demos con negocios ficticios: `src/content/demos.ts`, siempre etiquetadas como "Demo". Las interactivas son HTML estático en `public/demos/` (base común `base.css` y `base.js`, noindex, sin red ni almacenamiento). Si cambias `base.css` o `base.js`, revisa las cinco.
 - Tracking: IDs y labels de Ads en `.env` (valores públicos) → `src/config/tracking.ts`; eventos en `src/lib/gtag.ts` (`generate_lead`, `whatsapp_click`, `phone_click`, `email_click`, `preview_generated`).
 
 ## Arquitectura
@@ -52,7 +52,7 @@ Sitio web corporativo SPA para Revolution505 Tech Solutions (desarrollo web, sis
 - **CTAs de WhatsApp** — Usar `WhatsAppCta` con `location`: llega a GA4 como `cta_location`. Mensajes prellenados sin emojis.
 - **WhatsApp flotante** (`WhatsAppButton.tsx`) — No cambiarlo: aprobado por marketing. Usa `.accent-gradient`.
 - **Brief con mini preview** — Todo en el navegador (`src/content/brief.ts`). Envía a `/api/lead.php` con WhatsApp **o** correo y dispara `preview_generated` y `generate_lead`.
-- **Largo del home** — Meta: ≤ 6,500 px en 1440×900 y ≤ 8,500 px en 390×844.
+- **Largo del home** — Meta: cerca de 6,500 px en 1440×900 y 8,500 px en 390×844. Christian pidió mostrar más proyectos (24-dic-2026), así que el portafolio puede pasarse un poco.
 
 ## TypeScript
 

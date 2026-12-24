@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { waUrl } from '../../constants/whatsapp'
-import { CASOS } from '../../content/casos'
+import { CASOS, KIND_LABEL } from '../../content/casos'
 import type { Caso } from '../../content/types'
 
 // Caso de estudio /portafolio/<slug>. Contenido en src/content/casos.ts (solo hechos verificables).
@@ -25,7 +25,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
 
       <header>
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">
-          {caso.kind === 'propio' ? 'Proyecto propio' : 'Caso de cliente'} · {caso.sector}
+          {KIND_LABEL[caso.kind]} · {caso.sector}
         </p>
         <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{caso.title}</h1>
         <p className="text-base text-muted leading-relaxed mt-6 max-w-3xl">{caso.summary}</p>
@@ -114,7 +114,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
           {others.map((c) => (
             <li key={c.slug}>
               <Link to={`/portafolio/${c.slug}`} className="block p-5 rounded-2xl border border-stroke bg-surface/40 hover:border-accent/50 transition-colors h-full">
-                <p className="text-[11px] text-muted uppercase tracking-widest">{c.kind === 'propio' ? 'Proyecto propio' : 'Cliente'}</p>
+                <p className="text-[11px] text-muted uppercase tracking-widest">{KIND_LABEL[c.kind]}</p>
                 <h3 className="text-base font-semibold text-text-primary mt-1">{c.client}</h3>
                 <p className="text-sm text-muted mt-2 leading-relaxed">{c.summary}</p>
               </Link>

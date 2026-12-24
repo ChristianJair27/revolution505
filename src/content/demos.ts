@@ -1,6 +1,7 @@
-// Demos y plantillas propias, publicadas en GitHub Pages (repos públicos de ChristianJair27).
+// SISTEMAS_DEMO: demos interactivas propias, estáticas, en public/demos/<slug>.html (fuera del bundle, con noindex).
+// DEMOS: plantillas publicadas en GitHub Pages (repos públicos de ChristianJair27).
 // Los negocios que aparecen son FICTICIOS: siempre se etiquetan como "Demo", nunca como cliente.
-// No tienen página propia: enlazan a la demo en vivo. Imágenes: /assets/casos/<slug>-{480,720,960}.webp.
+// No tienen página propia: enlazan a la demo. Imágenes: /assets/casos/<slug>-{480,720,960}.webp.
 
 export interface Demo {
   slug: string
@@ -16,6 +17,16 @@ const demo = (slug: string, name: string, summary: string): Demo => ({
   summary,
   url: `https://christianjair27.github.io/${slug}/`,
 })
+
+const interactiva = (slug: string, name: string, summary: string): Demo => ({ slug, name, summary, url: `/demos/${slug}` })
+
+export const SISTEMAS_DEMO: Demo[] = [
+  interactiva('tienda', 'Tienda en línea', 'Agrega productos al carrito y arma un pedido por WhatsApp.'),
+  interactiva('punto-de-venta', 'Punto de venta', 'Abre una mesa, manda a cocina, cobra y revisa el corte.'),
+  interactiva('agenda', 'Agenda de citas', 'Reserva como cliente y mira cómo le llega al negocio.'),
+  interactiva('crm', 'CRM de ventas', 'Mueve prospectos por etapa y da seguimiento.'),
+  interactiva('asistente', 'Asistente de WhatsApp', 'Escribe como cliente y ve lo que recibe tu equipo.'),
+]
 
 export const DEMOS: Demo[] = [
   demo('astro-restaurant', 'Restaurante o café', 'Menú por pestañas, galería y reservación de mesa por WhatsApp.'),

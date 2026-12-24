@@ -5,8 +5,8 @@ import { ArrowUpRight, ArrowRight, X, Check, ChevronLeft, ChevronRight } from 'l
 import { withGsap } from '../../lib/gsap'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Link } from 'react-router-dom'
-import { CASOS } from '../../content/casos'
-import { DEMOS } from '../../content/demos'
+import { CASOS, KIND_LABEL } from '../../content/casos'
+import { DEMOS, SISTEMAS_DEMO } from '../../content/demos'
 import CasoImage from '../../components/redesign/CasoImage'
 
 
@@ -41,7 +41,7 @@ const FACT_ICONS = ['🏷️', '📌', '🧩', '🌐']
 const PROJECTS: Project[] = CASOS.map((c, i) => ({
   id:          c.slug,
   title:       c.client.split(' — ')[0].split(' (')[0],
-  subtitle:    c.kind === 'propio' ? 'Proyecto propio' : 'Cliente',
+  subtitle:    KIND_LABEL[c.kind],
   category:    c.category,
   tags:        c.stack.slice(0, 5),
   image:       c.image,
@@ -461,10 +461,10 @@ export default function PortafolioPage() {
         {/* Stats strip */}
         <div className="port-stats grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           {[
-            { value: String(CASOS.length), label: 'Casos publicados' },
+            { value: String(CASOS.length), label: 'Proyectos' },
             { value: String(CASOS.filter(c => c.kind === 'cliente').length), label: 'Proyectos de clientes' },
             { value: String(CASOS.filter(c => c.kind === 'propio').length), label: 'Productos propios' },
-            { value: 'QRO', label: 'Base de operación' },
+            { value: String(DEMOS.length + SISTEMAS_DEMO.length), label: 'Demos para probar' },
           ].map(stat => (
             <div key={stat.label} className="p-4 rounded-2xl border border-stroke/60 bg-surface/30 text-center">
               <p className="text-2xl font-display accent-gradient-text">{stat.value}</p>
@@ -546,16 +546,16 @@ export default function PortafolioPage() {
 
         {/* Demos con negocios ficticios (src/content/demos.ts) */}
         <section id="ejemplos" aria-labelledby="ejemplos-titulo" className="mt-16 scroll-mt-24">
-          <h2 id="ejemplos-titulo" className="text-2xl md:text-3xl font-display text-text-primary">Ejemplos por giro</h2>
+          <h2 id="ejemplos-titulo" className="text-2xl md:text-3xl font-display text-text-primary">Demos que puedes probar</h2>
           <p className="text-sm text-muted mt-2 mb-6 max-w-2xl leading-relaxed">
-            Demos nuestras que puedes abrir y probar. Los negocios, cifras y opiniones que aparecen en ellas son ficticios.
+            Abre un sistema o una página completa y úsala como si fuera tuya. Los negocios, cifras y opiniones que aparecen en ellas son ficticios.
           </p>
-          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-5">
-            {DEMOS.map(d => (
+          <ul className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 gap-y-6 md:gap-x-5">
+            {[...SISTEMAS_DEMO, ...DEMOS].map(d => (
               <li key={d.slug}>
                 <a href={d.url} target="_blank" rel="noopener noreferrer" className="group block rounded-xl">
                   <div className="overflow-hidden rounded-xl border border-stroke">
-                    <CasoImage slug={d.slug} sizes="(min-width: 1024px) 280px, 46vw" alt={`Demo de sitio: ${d.name}`} />
+                    <CasoImage slug={d.slug} sizes="(min-width: 1024px) 220px, 46vw" alt={`Demo de sitio: ${d.name}`} />
                   </div>
                   <h3 className="mt-3 text-[15px] font-semibold text-text-primary group-hover:text-accent">{d.name}</h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted">{d.summary}</p>

@@ -42,6 +42,17 @@ Los planes web incluyen hosting y dominio .com.mx por 1 año.
 - [Sitio web de AMQ](https://revolution505.com/portafolio/amq-sitio-web): sitio bilingüe de una empresa de maquinado CNC.
 - [Ordenar505](https://revolution505.com/portafolio/ordenar505): producto propio, punto de venta para restaurantes.
 - [RevolutionCAM](https://revolution505.com/portafolio/revolutioncam): producto propio en desarrollo, programación de torno y fresa.
+- [Prevent](https://revolution505.com/portafolio/prevent): vista previa de un sistema de inventario para distribuidora farmacéutica.
+- [Allende Solutions](https://revolution505.com/portafolio/allende-solutions): sitio bilingüe en proceso.
+- [ADR Herramientas](https://revolution505.com/portafolio/adr-herramientas): prototipo de catálogo industrial con inventario.
+
+## Demos interactivas (negocios ficticios)
+
+- [Tienda en línea](https://revolution505.com/demos/tienda)
+- [Punto de venta](https://revolution505.com/demos/punto-de-venta)
+- [Agenda de citas](https://revolution505.com/demos/agenda)
+- [CRM de ventas](https://revolution505.com/demos/crm)
+- [Asistente de WhatsApp](https://revolution505.com/demos/asistente)
 
 ## Más información
 

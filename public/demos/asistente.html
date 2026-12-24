@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de asistente de WhatsApp</title>
+<meta name="description" content="Demo de asistente de WhatsApp: responde dudas, toma datos y avisa a tu equipo. Negocios ficticios.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="icon" href="/Logorevazul.ico">
+<link rel="stylesheet" href="/demos/base.css">
+<style>
+:root { --bg: #dfe9e4; --ink: #0e2a22; --soft: #47635a; --line: #bdd0c8; --deep: #0b4a3b; --lime: #d8fdd2; --focus: #0b4a3b; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 390px minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); padding: 24px clamp(16px, 4vw, 56px); align-items: center; max-width: 1320px; width: 100%; margin: 0 auto; }
+h1 { font: 700 clamp(32px, 3.6vw, 52px)/1 Bricolage; letter-spacing: -.04em; text-wrap: balance; }
+.l p { margin: 16px 0 20px; color: var(--soft); font-size: 18px; max-width: 34ch; }
+.g { display: grid; gap: 8px; max-width: 320px; } .g button { min-height: 52px; border-radius: 12px; border: 1.5px solid var(--line); background: #f3f8f5; font-weight: 650; text-align: left; padding: 0 18px; } .g button[aria-pressed=true] { background: var(--deep); color: #fff; border-color: var(--deep); }
+.ph { background: #f7f3ec; border-radius: 30px; border: 9px solid #0c1613; height: min(690px, calc(100dvh - 110px)); min-height: 520px; display: flex; flex-direction: column; overflow: hidden; }
+.ph header { background: var(--deep); color: #fff; padding: 12px 16px; display: flex; gap: 12px; align-items: center; } .av { width: 40px; height: 40px; border-radius: 50%; background: #ffd97a; color: var(--ink); display: grid; place-items: center; font-weight: 750; } .ph header strong { display: block; line-height: 1.2; } .ph header small { color: #c5e2d8; }
+.log { flex: 1; overflow: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.m { max-width: 84%; padding: 8px 12px; border-radius: 4px 14px 14px 14px; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; animation: up .22s ease-out; font-size: 15px; } .m.yo { align-self: flex-end; background: var(--lime); border-radius: 14px 4px 14px 14px; }
+@keyframes up { from { transform: translateY(8px); opacity: 0; } }
+.dots { color: #5c6d66; font-style: italic; }
+.qr { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; flex: none; } .qr button { white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 99px; background: #fff; border: 1.5px solid var(--deep); color: var(--deep); font-weight: 600; font-size: 14px; }
+.ph form { display: flex; gap: 8px; padding: 8px 12px 14px; } .ph input { flex: 1; min-width: 0; min-height: 46px; border-radius: 99px; border: 1px solid #83958d; padding: 0 16px; background: #fff; } .ph form button { min-height: 46px; padding: 0 16px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 650; }
+.d { background: #f3f8f5; border-radius: 18px; padding: 22px; align-self: center; } .d h2 { font: 700 22px/1.1 Bricolage; margin-bottom: 14px; }
+.d dl { display: grid; gap: 0; } .d dl div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); } .d dt { color: var(--soft); } .d dd { font-weight: 650; text-align: right; overflow-wrap: anywhere; } .d dd.no { font-weight: 400; color: #5a7168; }
+.al { margin-top: 14px; border-radius: 12px; background: #ffd97a; padding: 14px 16px; font-weight: 600; } .nt { margin-top: 14px; font-size: 14px; color: var(--soft); }
+@media (max-width: 1080px) { main { grid-template-columns: 1fr 390px; } .d { grid-column: 1 / -1; } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 16px; } .g { grid-template-columns: repeat(3, 1fr); max-width: none; } .g button { padding: 0 8px; text-align: center; font-size: 14px; } .l p { margin: 10px 0 14px; font-size: 16px; max-width: none; } .ph { height: 560px; } }
+</style>
+</head>
+<body>
+<aside class="r5" aria-label="Demo de Revolution505">
+  <p>Demo de Revolution505<span class="largo"> · Negocio y datos ficticios, nada se envía</span></p>
+  <a class="mas" href="/portafolio#ejemplos">Más demos</a>
+  <a class="wa" href="https://wa.me/524423723972?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20asistente%20de%20WhatsApp%20en%20revolution505.com%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+</aside>
+<main><section class="l"><h1>Tu WhatsApp contesta aunque estés ocupado</h1><p>Escribe como si fueras un cliente. Cambia de negocio para ver cómo se adapta.</p><div class="g" id="g" role="group" aria-label="Tipo de negocio"></div></section>
+<section class="ph" aria-label="Chat de prueba"><header><span class="av" id="av" aria-hidden="true"></span><span><strong id="bn"></strong><small>Asistente de prueba</small></span></header><div class="log" id="log" role="log" tabindex="0" aria-label="Conversación"></div><div class="qr" id="qr"></div><form id="f"><input id="i" aria-label="Escribe un mensaje" placeholder="Escribe un mensaje" maxlength="160" autocomplete="off"><button>Enviar</button></form></section>
+<section class="d"><h2>Lo que recibe tu equipo</h2><dl id="dl"></dl><div id="al" role="status"></div><p class="nt">Esta demo usa respuestas programadas. En tu proyecto se conecta a tu WhatsApp y a la información real de tu negocio.</p></section></main>
+<script src="/demos/base.js"></script>
+<script>
+// Cada negocio define temas: palabras clave → respuesta. "accion" inicia la toma de datos.
+const B = {
+  Restaurante: { n: 'Fonda Jacaranda', verbo: 'Reservar mesa', que: '¿Para cuántas personas?', campo: 'Personas', cuando: '¿Qué día y a qué hora?', t: [[/men[uú]|platillo|comida|carta/, 'Hoy tenemos enchiladas, mole de olla y chile relleno. El menú del día cuesta $145 con sopa y agua.'], [/hora|abre|cierra|abierto/, 'Abrimos de martes a domingo, de 9:00 a 18:00.'], [/d[oó]nde|ubicaci|direcci|estaciona/, 'Estamos en el centro, a dos calles del jardín. Hay estacionamiento público enfrente.'], [/precio|cu[aá]nto|cuesta/, 'El menú del día cuesta $145 y los platillos a la carta van de $95 a $230.']], q: ['Ver menú', 'Horario', 'Reservar mesa'], acc: /reserv|mesa|apart/ },
+  Consultorio: { n: 'Dental Nogal', verbo: 'Agendar cita', que: '¿Qué necesitas: limpieza, revisión u otro tratamiento?', campo: 'Motivo', cuando: '¿Qué día y a qué hora te queda bien?', t: [[/precio|cu[aá]nto|cuesta|costo/, 'La revisión cuesta $350 y la limpieza $700. Otros tratamientos se cotizan en la revisión.'], [/hora|abre|cierra|abierto/, 'Atendemos de lunes a viernes de 9:00 a 19:00 y sábados de 9:00 a 14:00.'], [/d[oó]nde|ubicaci|direcci|estaciona/, 'Estamos en Juriquilla, planta baja, con estacionamiento para pacientes.'], [/duele|dolor|urgen/, 'Si tienes dolor te buscamos espacio hoy mismo. Escribe "cita" y paso tu caso a recepción.']], q: ['Precios', 'Horario', 'Agendar cita'], acc: /cita|agend|turno/ },
+  Tienda: { n: 'Papelería Trazo', verbo: 'Hacer pedido', que: '¿Qué productos necesitas y cuántos?', campo: 'Pedido', cuando: '¿Cuándo pasas por él?', t: [[/env[ií]o|domicilio|entrega/, 'Entregamos en la ciudad el mismo día si pides antes de las 14:00. El envío cuesta $60.'], [/hora|abre|cierra|abierto/, 'Abrimos de lunes a sábado, de 9:00 a 20:00.'], [/pago|tarjeta|transfer/, 'Aceptamos efectivo, tarjeta y transferencia.'], [/precio|cu[aá]nto|cuesta/, 'Un paquete de 500 hojas cuesta $115 y las impresiones van desde $2.']], q: ['Envíos', 'Formas de pago', 'Hacer pedido'], acc: /pedido|comprar|quiero|encarg/ },
+}
+let g = 'Restaurante', paso = 0, info = {}, gen = 0
+const log = $('#log'), espera = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
+function burbuja(t, yo) { const m = el('div', { class: 'm' + (yo ? ' yo' : '') }, t); log.append(m); log.scrollTop = log.scrollHeight; return m }
+function decir(t) { const mio = gen, m = burbuja('Escribiendo…'); m.classList.add('dots'); setTimeout(() => { if (mio !== gen) return; m.classList.remove('dots'); m.textContent = t; log.scrollTop = log.scrollHeight }, espera) }
+function datos() {
+  const b = B[g]
+  render($('#dl'), ['Nombre', b.campo, 'Cuándo'].map((k) => el('div', {}, el('dt', {}, k), el('dd', { class: info[k] ? '' : 'no' }, info[k] || 'Sin dato'))))
+  render($('#al'), info.listo ? el('p', { class: 'al' }, `Aviso para tu equipo: ${info.Nombre} quiere ${b.verbo.toLowerCase()}. Falta que confirmes.`) : info.humano ? el('p', { class: 'al' }, 'Aviso para tu equipo: un cliente pide hablar con una persona.') : null)
+}
+function responder(t) {
+  const b = B[g], x = t.toLowerCase()
+  if (/persona|humano|asesor|alguien/.test(x) && paso !== 2) { paso = 0; info = { humano: true }; datos(); return decir('Claro, le aviso a una persona del equipo para que siga contigo por aquí.') }
+  if (paso === 1) { info.Nombre = t; paso = 2; datos(); return decir(`Gracias, ${t}. ${b.que}`) }
+  if (paso === 2) { info[b.campo] = t; paso = 3; datos(); return decir(b.cuando) }
+  if (paso === 3) { info['Cuándo'] = t; info.listo = true; paso = 0; datos(); return decir(`Listo, ${info.Nombre}. Pasé tus datos al equipo y te confirman por aquí en cuanto lo revisen.`) }
+  const tema = b.t.find(([r]) => r.test(x))
+  if (b.acc.test(x)) { paso = 1; info = {}; datos(); return decir('Con gusto. ¿A nombre de quién?') }
+  if (tema) return decir(tema[1])
+  if (/hola|buen[oa]s|qu[eé] tal/.test(x)) return decir('Hola, ¿en qué te ayudo?')
+  if (/gracias/.test(x)) return decir('Con gusto. Aquí estoy si necesitas algo más.')
+  decir(`No tengo esa respuesta todavía. Puedo ayudarte con: ${b.q.join(', ').toLowerCase()}, o pasarte con una persona.`)
+}
+function enviar(t) { t = t.trim(); if (!t) return; burbuja(t, true); responder(t) }
+function negocio(k) {
+  g = k; gen++; paso = 0; info = {}; log.replaceChildren()
+  $('#bn').textContent = B[g].n; $('#av').textContent = B[g].n[0]
+  render($('#g'), Object.keys(B).map((x) => el('button', { 'data-k': x, 'aria-pressed': String(x === g), onclick: () => negocio(x) }, x)))
+  render($('#qr'), [...B[g].q, 'Hablar con una persona'].map((q) => el('button', { onclick: () => enviar(q) }, q)))
+  datos(); burbuja(`Hola, soy el asistente de ${B[g].n}. ¿Qué necesitas?`)
+}
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); enviar($('#i').value); $('#i').value = '' })
+negocio(g)
+</script>
+</body>
+</html>

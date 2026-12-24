@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { LANDINGS, LANDINGS_EN } from '../src/content/landings'
 import { CASOS } from '../src/content/casos'
-import { DEMOS } from '../src/content/demos'
+import { DEMOS, SISTEMAS_DEMO } from '../src/content/demos'
 import { routes } from '../src/seo/routes'
 
 // PR 2 (contenido): landings ES/EN, casos de estudio, hreflang y JSON-LD.
@@ -76,7 +76,7 @@ test('casos: sitio en vivo enlazado, sin métricas ni clientes inventados', asyn
     expect(portafolio, fake).not.toContain(fake)
   }
   for (const c of CASOS) expect(portafolio).toContain(`href="/portafolio/${c.slug}"`)
-  for (const d of DEMOS) expect(portafolio).toContain(`href="${d.url}"`)
+  for (const d of [...DEMOS, ...SISTEMAS_DEMO]) expect(portafolio).toContain(`href="${d.url}"`)
   expect(portafolio).toContain('son ficticios')
 })
 

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de punto de venta para restaurante</title>
+<meta name="description" content="Demo de punto de venta: mesas, pedidos, cocina, cobro y corte. Datos ficticios.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="icon" href="/Logorevazul.ico">
+<link rel="stylesheet" href="/demos/base.css">
+<style>
+:root { --bg: #f1f3f6; --ink: #141a24; --soft: #566072; --line: #d5dae3; --go: #0b6b57; --go2: #dff3ec; --hot: #b4450b; --hot2: #ffeedd; --focus: #0b6b57; }
+.app { flex: 1; display: grid; grid-template-rows: auto 1fr; }
+.tabs { display: flex; gap: 4px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 16px; overflow-x: auto; }
+.tabs strong { margin-right: 16px; white-space: nowrap; font-size: 18px; letter-spacing: -.01em; }
+.tabs button { min-height: 44px; padding: 0 16px; border-radius: 8px; font-weight: 600; color: var(--soft); white-space: nowrap; }
+.tabs button[aria-current] { background: var(--ink); color: #fff; }
+.tabs b { background: var(--hot); color: #fff; border-radius: 99px; padding: 1px 8px; font-size: 13px; margin-left: 6px; }
+.view { padding: 16px; }
+.mesas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.mesa { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; min-height: 138px; display: flex; flex-direction: column; }
+.mesa:hover { border-color: var(--ink); }
+.mesa strong { font-size: 34px; line-height: 1; }
+.mesa span { margin-top: auto; color: var(--soft); font-size: 15px; }
+.mesa .cta { color: var(--go); font-weight: 650; }
+.mesa.on { background: var(--hot2); border-color: #eab788; }
+.mesa.on em { font: 700 20px/1.2 Figtree; margin-top: 10px; }
+.mesa.on span { color: #70390f; }
+.orden { display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: start; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cats button { min-height: 48px; padding: 0 20px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); font-weight: 600; }
+.cats button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.plat { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.plat button { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; min-height: 96px; padding: 14px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; font-weight: 600; line-height: 1.25; }
+.plat button:hover { border-color: var(--go); }
+.plat button:active { background: var(--go2); }
+.plat span { color: var(--soft); font-weight: 500; }
+.tk { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; position: sticky; top: 12px; }
+.tk h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.back { min-height: 44px; font-weight: 600; font-size: 15px; color: var(--go); }
+.r { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); min-height: 52px; }
+.r small { display: block; color: var(--go); font-weight: 600; }
+.r button { width: 44px; height: 40px; border-radius: 8px; border: 1px solid var(--line); font-size: 18px; }
+.sum { display: flex; justify-content: space-between; font-size: 24px; font-weight: 750; border-top: 2px solid var(--ink); padding: 12px 0; margin-top: 8px; }
+.b { width: 100%; min-height: 54px; border-radius: 10px; font-weight: 700; font-size: 17px; margin-top: 8px; }
+.b.p { background: var(--go); color: #fff; } .b.p:hover { background: #08503f; }
+.b.s { background: #fff; border: 1.5px solid var(--ink); } .b:disabled { background: #e6e9ee; color: #5c6575; border-color: transparent; }
+.hint { color: var(--soft); padding: 20px 0; }
+.tix { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; align-items: start; }
+.tix article { background: #fff; border-radius: 12px; border: 1.5px solid var(--line); overflow: hidden; }
+.tix h2 { background: var(--hot2); color: #70390f; padding: 12px 16px; font-size: 20px; display: flex; justify-content: space-between; }
+.tix li { padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 550; }
+.tix .b { margin: 12px; width: calc(100% - 24px); }
+dialog { border: 0; border-radius: 16px; padding: 24px; width: min(440px, calc(100% - 24px)); color: var(--ink); }
+dialog::backdrop { background: rgb(20 26 36 / .55); }
+dialog h2 { font-size: 22px; } dialog .big { font-size: 46px; font-weight: 750; line-height: 1.1; margin: 4px 0 16px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.seg button, .bill button { min-height: 52px; border: 1.5px solid var(--line); border-radius: 10px; font-weight: 650; }
+.seg button[aria-pressed=true], .bill button[aria-pressed=true] { border-color: var(--go); background: var(--go2); }
+.bill { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chg { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin: 14px 0 4px; }
+.corte { max-width: 760px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+.corte h2 { font-size: 22px; margin-bottom: 4px; }
+.corte dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0; }
+.corte dt { color: var(--soft); font-size: 15px; } .corte dd { font-size: 28px; font-weight: 750; }
+.top5 li { display: grid; grid-template-columns: 170px 1fr 44px; align-items: center; gap: 12px; padding: 6px 0; }
+.top5 i { height: 14px; border-radius: 4px; background: var(--go); display: block; }
+@media (max-width: 860px) { .orden { grid-template-columns: 1fr; } .tk { position: static; } .mesas { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .mesa { padding: 12px; min-height: 124px; } .mesa.on em { font-size: 17px; } .plat { grid-template-columns: 1fr 1fr; } .corte dl { grid-template-columns: 1fr 1fr; } .top5 li { grid-template-columns: 120px 1fr 32px; } }
+</style>
+</head>
+<body>
+<aside class="r5" aria-label="Demo de Revolution505">
+  <p>Demo de Revolution505<span class="largo"> · Negocio y datos ficticios, nada se envía</span></p>
+  <a class="mas" href="/portafolio#ejemplos">Más demos</a>
+  <a class="wa" href="https://wa.me/524423723972?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20punto%20de%20venta%20en%20revolution505.com%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+</aside>
+<div class="app"><h1 class="sr">Demo de punto de venta para restaurante</h1><nav class="tabs" id="tabs" aria-label="Secciones"></nav><main class="view" id="v"></main></div>
+<dialog id="pay" aria-labelledby="pt"></dialog>
+<script src="/demos/base.js"></script>
+<script>
+const MENU = {
+  Tacos: [['Taco al pastor', 28], ['Taco de arrachera', 42], ['Taco de pescado', 45], ['Taco de nopal', 26], ['Orden de quesadillas', 85]],
+  Platos: [['Enchiladas queretanas', 145], ['Sopa de tortilla', 85], ['Arrachera con guarnición', 230], ['Ensalada de la casa', 110]],
+  Bebidas: [['Agua de jamaica', 38], ['Limonada', 40], ['Refresco', 35], ['Cerveza', 55], ['Café de olla', 36]],
+  Postres: [['Flan', 62], ['Pastel de elote', 68], ['Helado', 55]],
+}
+const it = (n, q, sent = true) => ({ n, q, $: Object.values(MENU).flat().find((x) => x[0] === n)[1], sent })
+const mesas = Array.from({ length: 12 }, (_, i) => ({ id: i + 1, items: [], min: 0 }))
+mesas[1] = { id: 2, min: 18, items: [it('Taco al pastor', 6), it('Agua de jamaica', 2)] }
+mesas[4] = { id: 5, min: 42, items: [it('Enchiladas queretanas', 2), it('Limonada', 2), it('Flan', 1)] }
+mesas[8] = { id: 9, min: 7, items: [it('Arrachera con guarnición', 1), it('Cerveza', 1)] }
+let cocina = [{ mesa: 9, items: ['1 × Arrachera con guarnición'] }]
+const corte = { efectivo: 3180, tarjeta: 4925, cuentas: 21, prod: { 'Taco al pastor': 64, 'Enchiladas queretanas': 19, 'Agua de jamaica': 38, 'Taco de arrachera': 31, Cerveza: 24 } }
+let vista = 'Mesas', mesa = null, cat = 'Tacos'
+const total = (m) => m.items.reduce((a, x) => a + x.q * x.$, 0)
+const v = $('#v'), pay = $('#pay')
+
+function pintar() {
+  render($('#tabs'), el('strong', {}, 'La Comanda'), ['Mesas', 'Cocina', 'Corte'].map((t) => el('button', { 'data-k': t, 'aria-current': vista === t && 'page', onclick: () => { vista = t; mesa = null; pintar() } }, t, t === 'Cocina' && cocina.length ? el('b', { 'aria-label': `${cocina.length} pendientes` }, String(cocina.length)) : null)))
+  if (vista === 'Cocina') return verCocina()
+  if (vista === 'Corte') return verCorte()
+  mesa ? verOrden() : verMesas()
+}
+function verMesas() {
+  render(v, el('div', { class: 'mesas' }, mesas.map((m) => m.items.length
+    ? el('button', { class: 'mesa on', 'data-k': 'm' + m.id, onclick: () => { mesa = m; pintar() } }, el('strong', {}, String(m.id)), el('em', { class: 'num' }, mxn(total(m))), el('span', {}, `${m.min} min`))
+    : el('button', { class: 'mesa', 'data-k': 'm' + m.id, onclick: () => { mesa = m; pintar() } }, el('strong', {}, String(m.id)), el('span', { class: 'cta' }, 'Abrir mesa')))))
+}
+function add(n, $, d = 1) {
+  let x = mesa.items.find((i) => i.n === n && !i.sent)
+  if (!x) mesa.items.push((x = { n, $, q: 0, sent: false }))
+  x.q += d
+  if (x.q < 1) mesa.items = mesa.items.filter((i) => i !== x)
+  announce(`${n}: ${x.q}`)
+  pintar()
+}
+function verOrden() {
+  const nuevos = mesa.items.filter((i) => !i.sent)
+  render(v, el('div', { class: 'orden' },
+    el('section', { 'aria-label': 'Menú' }, el('div', { class: 'cats' }, Object.keys(MENU).map((c) => el('button', { 'data-k': c, 'aria-pressed': String(c === cat), onclick: () => { cat = c; pintar() } }, c))),
+      el('div', { class: 'plat' }, MENU[cat].map(([n, $]) => el('button', { 'data-k': n, onclick: () => add(n, $) }, n, el('span', { class: 'num' }, mxn($)))))),
+    el('section', { class: 'tk', 'aria-label': `Cuenta de la mesa ${mesa.id}` }, el('h2', {}, `Mesa ${mesa.id}`, el('button', { class: 'back', 'data-k': 'back', onclick: () => { mesa = null; pintar() } }, 'Ver mesas')),
+      mesa.items.length ? mesa.items.map((i) => el('div', { class: 'r' }, el('div', {}, `${i.q} × ${i.n}`, i.sent && el('small', {}, 'En cocina')), el('span', { class: 'num' }, mxn(i.q * i.$)), i.sent ? el('span') : el('button', { 'aria-label': `Quitar ${i.n}`, 'data-k': 'q' + i.n, onclick: () => add(i.n, i.$, -1) }, '−'))) : el('p', { class: 'hint' }, 'Toca un platillo para agregarlo.'),
+      el('p', { class: 'sum' }, 'Total', el('span', { class: 'num' }, mxn(total(mesa)))),
+      el('button', { class: 'b s', 'data-k': 'env', disabled: !nuevos.length, onclick: () => { cocina.push({ mesa: mesa.id, items: nuevos.map((i) => `${i.q} × ${i.n}`) }); nuevos.forEach((i) => (i.sent = true)); if (!mesa.min) mesa.min = 1; announce('Pedido enviado a cocina'); pintar() } }, nuevos.length ? 'Enviar a cocina' : 'Nada por enviar'),
+      el('button', { class: 'b p', 'data-k': 'cob', disabled: !mesa.items.length || nuevos.length > 0, onclick: () => cobrar() }, 'Cobrar'))))
+}
+function verCocina() {
+  render(v, cocina.length ? el('div', { class: 'tix' }, cocina.map((t, i) => el('article', {}, el('h2', {}, `Mesa ${t.mesa}`), el('ul', {}, t.items.map((x) => el('li', {}, x))), el('button', { class: 'b p', 'data-k': 'c' + i, onclick: () => { cocina.splice(i, 1); announce(`Mesa ${t.mesa} lista`); pintar() } }, 'Listo')))) : el('p', { class: 'hint' }, 'Cocina al día. Abre una mesa y manda un pedido para verlo aquí.'))
+}
+function verCorte() {
+  const top = Object.entries(corte.prod).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  render(v, el('section', { class: 'corte' }, el('h2', {}, 'Corte del turno'), el('p', { class: 'hint', style: 'padding:0' }, 'Se actualiza con cada cuenta que cobras en esta demo.'),
+    el('dl', {}, [['Venta total', mxn(corte.efectivo + corte.tarjeta)], ['Efectivo', mxn(corte.efectivo)], ['Tarjeta', mxn(corte.tarjeta)], ['Cuentas', corte.cuentas], ['Ticket promedio', mxn((corte.efectivo + corte.tarjeta) / corte.cuentas)], ['Mesas abiertas', mesas.filter((m) => m.items.length).length]].map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', { class: 'num' }, String(b))))),
+    el('h2', {}, 'Lo más vendido'), el('ul', { class: 'top5' }, top.map(([n, q]) => el('li', {}, n, el('i', { style: `width:${q / top[0][1] * 100}%` }), el('span', { class: 'num' }, String(q)))))))
+}
+let metodo, recibe
+function cobrar() { metodo = 'efectivo'; recibe = 0; pago(); pay.showModal() }
+function pago() {
+  const t = total(mesa), bills = [t, ...[100, 200, 500, 1000].map((b) => Math.ceil(t / b) * b)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4)
+  if (!recibe) recibe = t
+  render(pay, el('h2', { id: 'pt' }, `Cobrar mesa ${mesa.id}`), el('p', { class: 'big num' }, mxn(t)),
+    el('div', { class: 'seg' }, ['efectivo', 'tarjeta'].map((m) => el('button', { 'data-k': m, 'aria-pressed': String(m === metodo), onclick: () => { metodo = m; pago() } }, m[0].toUpperCase() + m.slice(1)))),
+    metodo === 'efectivo' && el('div', {}, el('p', { style: 'margin-bottom:6px;font-weight:600' }, 'Recibes'), el('div', { class: 'bill' }, bills.map((b) => el('button', { class: 'num', 'data-k': 'b' + b, 'aria-pressed': String(b === recibe), onclick: () => { recibe = b; pago() } }, mxn(b)))), el('p', { class: 'chg' }, 'Cambio', el('span', { class: 'num' }, mxn(recibe - t)))),
+    el('button', { class: 'b p', onclick: () => { corte[metodo] += t; corte.cuentas++; mesa.items.forEach((i) => (corte.prod[i.n] = (corte.prod[i.n] || 0) + i.q)); cocina = cocina.filter((c) => c.mesa !== mesa.id); mesa.items = []; mesa.min = 0; mesa = null; pay.close(); vista = 'Corte'; announce('Cuenta cobrada'); pintar() } }, 'Cerrar cuenta'), el('button', { class: 'b s', onclick: () => pay.close() }, 'Cancelar'))
+}
+pintar()
+</script>
+</body>
+</html>

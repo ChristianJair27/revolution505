@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de CRM de ventas</title>
+<meta name="description" content="Demo de CRM: prospectos por etapa, seguimiento y cotizaciones. Datos ficticios.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="icon" href="/Logorevazul.ico">
+<link rel="stylesheet" href="/demos/base.css">
+<style>
+:root { --bg: #eef2f8; --ink: #101c33; --soft: #52607a; --line: #d3dbe8; --blue: #1f4fd8; --blue2: #e2eaff; --ok: #0d6b3f; --focus: #1f4fd8; }
+header.t { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 16px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+h1 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.k { display: flex; gap: 24px; } .k dt { font-size: 14px; color: var(--soft); } .k dd { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.new { margin-left: auto; min-height: 46px; padding: 0 20px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 650; } .new:hover { background: #163ba6; }
+.pipe { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; padding: 16px 20px 28px; overflow-x: auto; align-items: start; }
+.col { background: #e3e9f3; border-radius: 14px; padding: 12px; min-height: 420px; transition: background .15s; }
+.col.over { background: #cddcff; }
+.col h2 { display: flex; justify-content: space-between; font-size: 16px; font-weight: 650; padding: 2px 4px 10px; } .col h2 span { color: var(--soft); font-weight: 550; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: grab; }
+.card:hover { border-color: #9db2dd; } .card.drag { opacity: .4; } .card.nuevo { animation: drop .5s cubic-bezier(.2,.9,.2,1); border-color: var(--blue); }
+@keyframes drop { from { transform: translateY(-16px); opacity: 0; } }
+.card > button { display: block; text-align: left; width: 100%; font-weight: 650; min-height: 28px; } .card > button:hover { text-decoration: underline; }
+.card p { color: var(--soft); font-size: 14px; } .card .f { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-weight: 650; }
+.mv { min-height: 40px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--blue); background: var(--blue2); } .mv:hover { background: #cddcff; }
+.gan { color: var(--ok); font-size: 14px; font-weight: 650; }
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(460px, 100%); max-width: none; color: var(--ink); } dialog::backdrop { background: rgb(16 28 51 / .4); }
+.in { padding: 20px 24px; } .in h2 { font-size: 24px; letter-spacing: -.02em; } .in h3 { font-size: 16px; margin: 22px 0 8px; }
+.x { float: right; width: 44px; height: 44px; font-size: 24px; border-radius: 50%; } .x:hover { background: var(--bg); }
+.dt { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin-top: 14px; } .dt dt { color: var(--soft); } .dt dd { font-weight: 600; }
+.log li { padding: 8px 0 8px 16px; border-left: 2px solid var(--line); position: relative; } .log li::before { content: ''; position: absolute; left: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); } .log small { display: block; color: var(--soft); }
+.in form { display: flex; gap: 8px; } input { flex: 1; min-width: 0; min-height: 46px; border: 1px solid #8390a8; border-radius: 10px; padding: 0 12px; } .in form button { min-height: 46px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 650; }
+.msg { background: #e3f6dc; border-radius: 4px 14px 14px 14px; padding: 12px 16px; font-size: 15px; }
+@media (max-width: 760px) { header.t { padding: 12px 14px; } .new { margin-left: 0; width: 100%; } .pipe { grid-template-columns: repeat(4, 82vw); padding: 14px; scroll-snap-type: x mandatory; scroll-padding: 14px; } .col { scroll-snap-align: start; } .k { gap: 18px; } .k dd { font-size: 17px; } }
+</style>
+</head>
+<body>
+<aside class="r5" aria-label="Demo de Revolution505">
+  <p>Demo de Revolution505<span class="largo"> · Negocio y datos ficticios, nada se envía</span></p>
+  <a class="mas" href="/portafolio#ejemplos">Más demos</a>
+  <a class="wa" href="https://wa.me/524423723972?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20CRM%20de%20ventas%20en%20revolution505.com%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero algo así</a>
+</aside>
+<header class="t"><h1>Ventas de Casa Alerce</h1><dl class="k" id="k"></dl><button class="new" id="new">Simular prospecto del sitio web</button></header>
+<main class="pipe" id="p"></main><dialog id="d" aria-labelledby="dn"></dialog>
+<script src="/demos/base.js"></script>
+<script>
+const ET = ['Nuevo', 'Contactado', 'Cotización enviada', 'Ganado']
+let id = 0
+const L = (n, q, $, e, org, log) => ({ id: ++id, n, q, $, e, org, log: log || [['Hace 2 días', `Llegó por ${org}`]] })
+const leads = [
+  L('Renata Solís', 'Cocina integral', 86000, 0, 'WhatsApp'), L('Grupo Mezquite', 'Mobiliario para oficina', 142000, 0, 'formulario web'),
+  L('Tomás Arriaga', 'Clóset a medida', 38500, 1, 'Instagram', [['Hace 4 días', 'Llegó por Instagram'], ['Ayer', 'Llamada: quiere visita el sábado']]), L('Hotel Las Torres', '12 cabeceras', 96000, 1, 'recomendación'),
+  L('Elena Prado', 'Comedor de encino', 27400, 2, 'formulario web', [['Hace 6 días', 'Llegó por formulario web'], ['Hace 3 días', 'Cotización enviada en PDF']]), L('Café Dalia', 'Barra y repisas', 54000, 2, 'WhatsApp'),
+  L('Óscar Villa', 'Librero', 18900, 3, 'Instagram'),
+]
+const WEB = [['Mónica Ibarra', 'Puertas de madera', 45000], ['Consultorio Encino', 'Recepción a medida', 62000], ['Raúl Medina', 'Mesa de centro', 9800]]
+let k = 0, over = null, nuevo = null
+const dlg = $('#d')
+function mover(l, e) { if (l.e === e) return; l.e = e; l.log.push(['Ahora', `Pasó a ${ET[e]}`]); nuevo = null; announce(`${l.n} pasó a ${ET[e]}`); pintar() }
+function pintar() {
+  const sum = (f) => leads.filter(f).reduce((a, l) => a + l.$, 0)
+  render($('#k'), [['En proceso', mxn(sum((l) => l.e < 3))], ['Ganado', mxn(sum((l) => l.e === 3))], ['Prospectos', leads.length]].map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', { class: 'num' }, String(b)))))
+  render($('#p'), ET.map((t, e) => {
+    const de = leads.filter((l) => l.e === e)
+    const col = el('section', { class: 'col', 'aria-label': t }, el('h2', {}, t, el('span', { class: 'num' }, String(de.length))), de.map((l) => el('article', { class: 'card' + (l === nuevo ? ' nuevo' : ''), draggable: 'true', ondragstart: (ev) => { over = l; ev.dataTransfer.setData('text/plain', l.n); ev.target.classList.add('drag') }, ondragend: (ev) => ev.target.classList.remove('drag') },
+      el('button', { 'data-k': 'a' + l.id, onclick: () => ver(l) }, l.n), el('p', {}, l.q), el('div', { class: 'f' }, el('span', { class: 'num' }, mxn(l.$)), e < 3 ? el('button', { class: 'mv', 'data-k': 'm' + l.id, 'aria-label': `Mover a ${l.n} a ${ET[e + 1]}`, onclick: () => mover(l, e + 1) }, 'Avanzar') : el('span', { class: 'gan' }, 'Cerrado')))))
+    col.addEventListener('dragover', (ev) => { ev.preventDefault(); col.classList.add('over') })
+    col.addEventListener('dragleave', () => col.classList.remove('over'))
+    col.addEventListener('drop', (ev) => { ev.preventDefault(); col.classList.remove('over'); if (over) mover(over, e) })
+    return col
+  }))
+}
+const MSG = ['gracias por escribirnos. ¿Qué día te queda bien para una visita?', '¿te late si agendamos la visita esta semana?', '¿tuviste oportunidad de revisar la cotización?', 'gracias por tu compra. ¿Cómo quedó todo?']
+function ver(l) {
+  const f = el('form', { onsubmit: (e) => { e.preventDefault(); const t = f.nota.value.trim(); if (t) { l.log.push(['Ahora', t]); ver(l); $('input', dlg).focus() } } }, el('input', { name: 'nota', 'aria-label': 'Nueva nota', placeholder: 'Escribe una nota', maxlength: 140, autocomplete: 'off' }), el('button', {}, 'Guardar'))
+  render(dlg, el('div', { class: 'in' }, el('button', { class: 'x', 'aria-label': 'Cerrar', onclick: () => dlg.close() }, '×'), el('h2', { id: 'dn' }, l.n),
+    el('dl', { class: 'dt' }, [['Busca', l.q], ['Valor', mxn(l.$)], ['Etapa', ET[l.e]], ['Llegó por', l.org]].flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])),
+    el('h3', {}, 'Siguiente mensaje sugerido'), el('p', { class: 'msg' }, `Hola ${l.n.split(' ')[0]}, ${MSG[l.e]}`),
+    el('h3', {}, 'Historial'), el('ul', { class: 'log' }, l.log.map(([a, b]) => el('li', {}, b, el('small', {}, a)))), el('h3', {}, 'Agregar nota'), f))
+  if (!dlg.open) dlg.showModal()
+}
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+$('#new').addEventListener('click', () => { const [n, q, $] = WEB[k++ % WEB.length]; nuevo = L(n, q, $, 0, 'formulario web', [['Ahora', 'Llegó por formulario web']]); leads.unshift(nuevo); announce(`Nuevo prospecto: ${n}`); pintar(); $$('.pipe')[0].scrollTo({ left: 0 }) })
+pintar()
+</script>
+</body>
+</html>
