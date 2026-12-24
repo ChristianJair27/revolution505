@@ -83,7 +83,7 @@ const SISTEMAS: Sistema[] = [
     emoji: '📅',
     label: 'Sis. Reservas',
     tagline: 'Tu agenda en piloto automático',
-    description: 'Sistema de citas y reservas online para clínicas, salones, restaurantes y cualquier negocio que necesite agendar. Tus clientes reservan 24/7 sin llamarte.',
+    description: 'Sistema de citas y reservas en línea para clínicas, salones, restaurantes y cualquier negocio que necesite agendar. Tus clientes reservan 24/7 sin llamarte.',
     screenshots: [],
     mockupType: 'reservas',
     features: [
@@ -151,12 +151,12 @@ const WAIcon = () => (
 const ReservasMockup = () => {
   const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
   const slots = [
-    { time: '09:00', name: 'Juan García',    status: 'Confirmado', color: 'bg-accent/80'         },
+    { time: '09:00', name: 'Juan García',    status: 'Confirmado', color: 'bg-accent'            },
     { time: '10:30', name: '',               status: 'Libre',      color: 'bg-stroke/30'          },
     { time: '11:00', name: 'María López',    status: 'Pendiente',  color: 'bg-yellow-500/60'      },
     { time: '13:00', name: '',               status: 'Libre',      color: 'bg-stroke/30'          },
-    { time: '14:00', name: 'Carlos Ruiz',    status: 'Confirmado', color: 'bg-accent/80'         },
-    { time: '15:30', name: 'Ana Torres',     status: 'Confirmado', color: 'bg-accent/80'         },
+    { time: '14:00', name: 'Carlos Ruiz',    status: 'Confirmado', color: 'bg-accent'            },
+    { time: '15:30', name: 'Ana Torres',     status: 'Confirmado', color: 'bg-accent'            },
   ]
   const highlighted = [3, 7, 10, 14, 17, 20, 24]
 
@@ -209,7 +209,7 @@ const ReservasMockup = () => {
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[11px] font-semibold text-text-primary">Martes, 3 Jun</span>
-          <span className="px-2 py-0.5 rounded-full accent-gradient text-[9px] text-white font-medium">+ Nueva</span>
+          <span className="px-2 py-0.5 rounded-full bg-accent text-[9px] text-white font-medium">+ Nueva</span>
         </div>
         {slots.map(({ time, name, status, color }) => (
           <div key={time} className="flex items-center gap-2">
@@ -217,10 +217,10 @@ const ReservasMockup = () => {
             <div className={`flex-1 h-7 rounded-lg ${color} flex items-center px-2 gap-1.5 overflow-hidden`}>
               {name ? (
                 <>
-                  <span className="text-[10px] font-medium text-white truncate">{name}</span>
+                  <span className={`text-[10px] font-medium truncate ${status === 'Pendiente' ? 'text-text-primary' : 'text-white'}`}>{name}</span>
                   <span className={`ml-auto flex-shrink-0 text-[8px] px-1.5 py-px rounded-full font-medium ${
-                    status === 'Confirmado' ? 'bg-green-500/20 text-green-300'
-                    : status === 'Pendiente' ? 'bg-yellow-500/20 text-yellow-300'
+                    status === 'Confirmado' ? 'bg-white text-green-900'
+                    : status === 'Pendiente' ? 'bg-white text-amber-950'
                     : 'bg-stroke/60 text-muted'
                   }`}>
                     {status}
@@ -243,8 +243,8 @@ const ReservasMockup = () => {
 const CRMMockup = () => {
   const stats = [
     { label: 'Ingresos',  value: '$185K', delta: '+23%',  color: 'accent-gradient-text' },
-    { label: 'Leads',     value: '48',    delta: '+8',    color: 'text-green-400' },
-    { label: 'Cerrados',  value: '12',    delta: '+3',    color: 'text-yellow-400' },
+    { label: 'Leads',     value: '48',    delta: '+8',    color: 'text-green-700' },
+    { label: 'Cerrados',  value: '12',    delta: '+3',    color: 'text-amber-700' },
   ]
   const pipeline = [
     { stage: 'Prospecto',  count: 18, pct: 72 },
@@ -252,9 +252,9 @@ const CRMMockup = () => {
     { stage: 'Cierre',     count:  4, pct: 22 },
   ]
   const clients = [
-    { name: 'AMQ Group',         value: '$45,000', dot: 'bg-green-500',  label: 'Activo'  },
-    { name: 'FlyZZ Services',    value: '$28,000', dot: 'bg-yellow-500', label: 'En cotización' },
-    { name: 'Restaurante Belén', value: '$18,000', dot: 'bg-accent',     label: 'Nuevo'   },
+    { name: 'Cliente de ejemplo A', value: '$00,000', dot: 'bg-green-500',  label: 'Activo'  },
+    { name: 'Cliente de ejemplo B', value: '$00,000', dot: 'bg-yellow-500', label: 'En cotización' },
+    { name: 'Cliente de ejemplo C', value: '$00,000', dot: 'bg-accent',     label: 'Nuevo'   },
   ]
 
   return (
@@ -262,7 +262,7 @@ const CRMMockup = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-semibold">Dashboard de Ventas</span>
-        <span className="text-[9px] text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full font-medium">↑ Jun 2026</span>
+        <span className="text-[9px] text-green-700 bg-green-400/10 px-2 py-0.5 rounded-full font-medium">↑ Jun 2026</span>
       </div>
 
       {/* Stats */}
@@ -271,8 +271,8 @@ const CRMMockup = () => {
           <div key={label} className="bg-surface rounded-xl p-2 border border-stroke">
             <span className="text-[9px] text-muted block">{label}</span>
             <div className="flex items-end justify-between mt-1 gap-1">
-              <span className={`text-sm font-display italic font-bold leading-none ${color}`}>{value}</span>
-              <span className="text-[8px] text-green-400 bg-green-400/10 px-1 py-px rounded flex-shrink-0">{delta}</span>
+              <span className={`text-sm font-display font-bold leading-none ${color}`}>{value}</span>
+              <span className="text-[8px] text-green-700 bg-green-400/10 px-1 py-px rounded flex-shrink-0">{delta}</span>
             </div>
           </div>
         ))}
@@ -333,7 +333,7 @@ const BrowserFrame = ({ sistema, slideIdx, onPause, onResume }: BrowserFrameProp
 
   return (
     <div
-      className="rounded-2xl overflow-hidden border border-stroke/60 shadow-2xl shadow-black/60"
+      className="rounded-2xl overflow-hidden border border-stroke/60 shadow-2xl shadow-slate-900/15"
       onMouseEnter={onPause}
       onMouseLeave={onResume}
     >
@@ -434,9 +434,6 @@ export default function SistemasSection() {
 
   const sistema = SISTEMAS.find(s => s.id === activeId)!
 
-  // Reset slide when tab changes
-  useEffect(() => { setSlideIdx(0) }, [activeId])
-
   // Auto-slide for systems with screenshots
   useEffect(() => {
     if (isPaused || sistema.screenshots.length < 2) return
@@ -487,7 +484,7 @@ export default function SistemasSection() {
             <span className="w-8 h-px bg-stroke" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">Desarrollo de Sistemas</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-display italic text-text-primary">
+          <h2 className="text-3xl md:text-5xl font-display text-text-primary">
             Software hecho{' '}
             <em className="not-italic accent-gradient-text">para ti</em>
           </h2>
@@ -522,7 +519,7 @@ export default function SistemasSection() {
             return (
               <motion.button
                 key={s.id}
-                onClick={() => setActiveId(s.id)}
+                onClick={() => { setActiveId(s.id); setSlideIdx(0) }}
                 whileTap={{ scale: 0.97 }}
                 className={`relative flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-left transition-all duration-200 ${
                   active
@@ -594,7 +591,7 @@ export default function SistemasSection() {
               {/* Mockup label for CSS mockups */}
               {!sistema.screenshots.length && (
                 <p className="mt-3 text-center text-[11px] text-muted">
-                  Vista previa del sistema • Demo disponible por WhatsApp
+                  Ejemplo con datos ficticios. Demo disponible por WhatsApp
                 </p>
               )}
             </div>
@@ -605,11 +602,11 @@ export default function SistemasSection() {
               <div>
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-3xl">{sistema.emoji}</span>
-                  <span className="px-3 py-1 rounded-full accent-gradient text-[10px] text-white font-semibold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-accent text-[10px] text-white font-semibold uppercase tracking-wider">
                     {sistema.badge}
                   </span>
                 </div>
-                <h3 className="text-2xl md:text-3xl font-display italic text-text-primary leading-tight">
+                <h3 className="text-2xl md:text-3xl font-display text-text-primary leading-tight">
                   {sistema.label}
                 </h3>
                 <p className="text-sm text-accent font-medium mt-1">{sistema.tagline}</p>
@@ -640,7 +637,7 @@ export default function SistemasSection() {
               {/* Price + CTA */}
               <div className="pt-2 border-t border-stroke space-y-3">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl md:text-3xl font-display italic accent-gradient-text">
+                  <span className="text-2xl md:text-3xl font-display accent-gradient-text">
                     {sistema.price}
                   </span>
                   <span className="text-xs text-muted">MXN · pago único</span>
@@ -677,7 +674,7 @@ export default function SistemasSection() {
                 </a>
 
                 {/* Guarantee note */}
-                <p className="text-center text-[10px] text-muted/70">
+                <p className="text-center text-[10px] text-muted">
                   🛡 Sin mensualidades · Código fuente incluido · Soporte post-entrega
                 </p>
               </div>

@@ -1,4 +1,6 @@
-import type { Caso, Landing } from '../content/types'
+import { CASOS, casoShortName } from '../content/casos'
+import { DEFINICION, FAQS, SERVICIOS } from '../content/home'
+import type { Caso, Faq, Landing } from '../content/types'
 
 // JSON-LD por página. Se inyecta en el <head> del HTML prerenderizado (scripts/prerender.mjs).
 // Organization (#org) y LocalBusiness (#local) ya están en index.html; aquí solo se referencian.
@@ -20,6 +22,67 @@ function breadcrumb(items: { name: string; path: string }[]): JsonLd {
   }
 }
 
+function faqPage(faqs: Faq[]): JsonLd {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
+}
+
+/** Home: sitio, servicios con precio "desde", preguntas frecuentes y portafolio. Mismos datos que se ven en la página. */
+export function homeSchema(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        url: abs('/'),
+        name: 'Revolution505',
+        description: DEFINICION,
+        inLanguage: 'es-MX',
+        publisher: { '@id': `${SITE}/#org` },
+      },
+      ...SERVICIOS.map((s) => ({
+        '@type': 'Service',
+        '@id': `${SITE}/#servicio-${s.icon}`,
+        name: s.title,
+        description: s.text,
+        url: abs(s.href),
+        provider: { '@id': `${SITE}/#local` },
+        areaServed: [{ '@type': 'City', name: 'Querétaro' }, { '@type': 'Country', name: 'México' }],
+        offers: {
+          '@type': 'Offer',
+          url: abs('/precios'),
+          priceSpecification: {
+            '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification',
+            minPrice: s.price,
+            priceCurrency: 'MXN',
+            valueAddedTaxIncluded: false,
+            ...(s.unit ? { unitCode: 'MON' } : {}),
+          },
+        },
+      })),
+      faqPage(FAQS),
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE}/#portafolio`,
+        name: 'Portafolio de Revolution505',
+        itemListElement: CASOS.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: casoShortName(c),
+          url: abs(`/portafolio/${c.slug}`),
+        })),
+      },
+    ],
+  }
+}
+
 export function landingSchema(l: Landing): JsonLd {
   const home = l.lang === 'en' ? { name: 'Home', path: '/en' } : { name: 'Inicio', path: '/' }
   const crumbs = l.path === home.path ? [home] : [home, { name: l.name, path: l.path }]
@@ -37,14 +100,7 @@ export function landingSchema(l: Landing): JsonLd {
         provider: { '@id': `${SITE}/#local` },
         areaServed: l.areaServed.map((name) => ({ '@type': 'Place', name })),
       },
-      {
-        '@type': 'FAQPage',
-        mainEntity: l.faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
+      faqPage(l.faqs),
       breadcrumb(crumbs),
     ],
   }

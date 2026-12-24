@@ -39,12 +39,17 @@ function GtagRouteTracker() {
 // Scroll to top + init global click tracking (WhatsApp, tel:, mailto:)
 // ─────────────────────────────────────────────────────────────────────────────
 function ScrollReset() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   // Init auto-tracking de WA una sola vez al montar la app
   useEffect(() => { initContactClickTracking() }, [])
 
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  // Con ancla (/#precios) va a la sección; sin ancla, al inicio de la página
+  useEffect(() => {
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return null
 }

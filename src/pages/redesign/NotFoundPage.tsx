@@ -18,7 +18,7 @@ export default function NotFoundPage() {
     <section className="relative pt-36 md:pt-44 pb-24 md:pb-32 px-4">
       <div className="max-w-2xl mx-auto text-center">
         <span className="text-xs text-muted uppercase tracking-[0.3em]">Error 404</span>
-        <h1 className="mt-4 text-5xl md:text-7xl font-display italic text-text-primary leading-[0.92]">
+        <h1 className="mt-4 text-5xl md:text-7xl font-display text-text-primary leading-[0.92]">
           Esta página no existe
         </h1>
         <p className="text-sm text-muted mt-5 leading-relaxed">

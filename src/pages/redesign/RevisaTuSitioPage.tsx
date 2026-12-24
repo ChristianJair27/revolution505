@@ -10,9 +10,9 @@ type Check = { id: string; status: CheckStatus; label: string; detail: string }
 type Report = { url: string; finalUrl: string; checks: Check[]; score: number }
 
 const ICON: Record<CheckStatus, React.ReactNode> = {
-  pass: <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" aria-label="Bien" />,
-  warn: <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0" aria-label="Mejorable" />,
-  fail: <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" aria-label="Error" />,
+  pass: <CheckCircle2 className="w-5 h-5 text-emerald-700 flex-shrink-0" aria-label="Bien" />,
+  warn: <AlertTriangle className="w-5 h-5 text-amber-700 flex-shrink-0" aria-label="Mejorable" />,
+  fail: <XCircle className="w-5 h-5 text-red-700 flex-shrink-0" aria-label="Error" />,
 }
 
 const ORDER: Record<CheckStatus, number> = { fail: 0, warn: 1, pass: 2 }
@@ -101,7 +101,7 @@ export default function RevisaTuSitioPage() {
     setLeadError(result.error)
   }
 
-  const scoreColor = !report ? '' : report.score >= 85 ? 'text-emerald-400' : report.score >= 60 ? 'text-amber-400' : 'text-red-400'
+  const scoreColor = !report ? '' : report.score >= 85 ? 'text-emerald-700' : report.score >= 60 ? 'text-amber-700' : 'text-red-700'
   const field = 'w-full px-4 py-3 rounded-2xl bg-surface border border-stroke text-sm text-text-primary placeholder:text-muted focus:outline-none focus:border-accent transition-colors'
 
   return (
@@ -119,7 +119,7 @@ export default function RevisaTuSitioPage() {
             <span className="text-xs text-muted uppercase tracking-[0.3em]">Herramienta gratis</span>
             <span className="w-8 h-px bg-stroke" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-display italic text-text-primary">
+          <h1 className="text-4xl md:text-6xl font-display text-text-primary">
             Revisa tu sitio en <em className="not-italic accent-gradient-text">30 segundos</em>
           </h1>
           <p className="text-sm text-muted mt-4 max-w-xl mx-auto leading-relaxed">
@@ -151,7 +151,7 @@ export default function RevisaTuSitioPage() {
             {checking ? 'Revisando…' : 'Revisar mi sitio'}
           </button>
         </form>
-        {checkError && <p role="alert" className="mt-4 text-sm text-red-400">{checkError}</p>}
+        {checkError && <p role="alert" className="mt-4 text-sm text-red-700">{checkError}</p>}
 
         {!report && !checking && (
           <ul className="mt-10 grid sm:grid-cols-2 gap-3 text-sm text-muted">
@@ -194,7 +194,7 @@ export default function RevisaTuSitioPage() {
             <div className="p-6 md:p-8 rounded-3xl border border-accent/30 bg-accent/5">
               {leadStatus === 'sent' ? (
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-emerald-700 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-base font-semibold text-text-primary">¡Listo! Te enviamos tu auditoría</p>
                     <p className="text-sm text-muted mt-1 leading-relaxed">
@@ -206,7 +206,7 @@ export default function RevisaTuSitioPage() {
                 </div>
               ) : (
                 <>
-                  <h2 className="text-2xl md:text-3xl font-display italic text-text-primary">
+                  <h2 className="text-2xl md:text-3xl font-display text-text-primary">
                     Recibe la auditoría completa, gratis
                   </h2>
                   <p className="text-sm text-muted mt-2 leading-relaxed">
@@ -234,7 +234,7 @@ export default function RevisaTuSitioPage() {
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </button>
                   </form>
-                  {leadError && <p role="alert" className="mt-3 text-sm text-red-400">{leadError}</p>}
+                  {leadError && <p role="alert" className="mt-3 text-sm text-red-700">{leadError}</p>}
                 </>
               )}
             </div>

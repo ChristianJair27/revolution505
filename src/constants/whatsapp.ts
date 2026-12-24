@@ -21,23 +21,25 @@ export function waFromLead(opts: {
   business?: string
   need?: string
 }): string {
+  const field = (label: string, value?: string) => (value?.trim() ? [`${label}: ${value.trim()}`] : [])
   const lines = [
-    '📩 *Contacto desde Revolution505.com*',
+    'Hola, les escribo desde revolution505.com',
     '',
-    `👤 *Nombre:* ${opts.name?.trim() || '(no especificado)'}`,
-    `🏢 *Negocio:* ${opts.business?.trim() || '(no especificado)'}`,
-    `✉️ *Email:* ${opts.email?.trim() || '(no especificado)'}`,
-    `📱 *Tel:* ${opts.phone?.trim() || '(no especificado)'}`,
-    `🎯 *Necesidad:* ${opts.need?.trim() || '(no especificado)'}`,
+    ...field('Nombre', opts.name),
+    ...field('Negocio', opts.business),
+    ...field('Correo', opts.email),
+    ...field('Teléfono', opts.phone),
+    ...field('Necesito', opts.need),
     '',
-    'Me gustaría recibir más información y una cotización. ¿Podemos hablar?',
+    'Me gustaría recibir una cotización. ¿Podemos hablar?',
   ]
   return waUrl(lines.join('\n'))
 }
 
 export const WA = {
   navbar: waUrl('Hola, me interesa cotizar un proyecto web. ¿Están disponibles?'),
-  hero: waUrl('Hola Revolution505, vi su página y quiero saber más sobre sus servicios.'),
+  hero: waUrl('Hola, vi su página y quiero cotizar una página web para mi negocio.'),
+  portafolio: waUrl('Hola, vi el portafolio y quiero una página web así para mi negocio.'),
   planBasico: waUrl(
     'Hola, vi sus planes en revolution505.com y me interesa el Plan Esencial ($6,500 MXN). ¿Cuándo podemos hablar?',
   ),
@@ -83,9 +85,6 @@ export const WA = {
   footer: waUrl('Hola Revolution505, vi su página y quiero hablar sobre mi proyecto digital.'),
   floating: waUrl('Hola Revolution505, ¿están disponibles para una consulta rápida?'),
   llamada: waUrl('Hola, quiero agendar una llamada gratuita para hablar de mi proyecto.'),
-  testimonios: waUrl(
-    'Hola, vi los testimonios y quiero lograr resultados similares para mi negocio.',
-  ),
   contacto: waUrl(
     'Hola Revolution505, completé el formulario de contacto y quiero hablar de mi proyecto.',
   ),

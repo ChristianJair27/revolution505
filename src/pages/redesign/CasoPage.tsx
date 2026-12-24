@@ -27,7 +27,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">
           {caso.kind === 'propio' ? 'Proyecto propio' : 'Caso de cliente'} · {caso.sector}
         </p>
-        <h1 className="text-4xl md:text-6xl font-display italic text-text-primary leading-[1.02] max-w-4xl">{caso.title}</h1>
+        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{caso.title}</h1>
         <p className="text-base text-muted leading-relaxed mt-6 max-w-3xl">{caso.summary}</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <a
@@ -42,7 +42,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
             href={waUrl(caso.waText)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
           >
             Quiero algo así <ArrowRight className="w-4 h-4" aria-hidden />
           </a>
@@ -75,11 +75,11 @@ export default function CasoPage({ caso }: { caso: Caso }) {
 
       <section className="py-12 md:py-16 grid md:grid-cols-[1fr_1.4fr] gap-10 border-b border-stroke/60">
         <div>
-          <h2 className="text-3xl font-display italic text-text-primary mb-4">El contexto</h2>
+          <h2 className="text-3xl font-display text-text-primary mb-4">El contexto</h2>
           <p className="text-sm text-muted leading-relaxed">{caso.context}</p>
         </div>
         <div>
-          <h2 className="text-3xl font-display italic text-text-primary mb-4">Lo que construimos</h2>
+          <h2 className="text-3xl font-display text-text-primary mb-4">Lo que construimos</h2>
           <ul className="space-y-3">
             {caso.built.map((b) => (
               <li key={b} className="flex gap-3 text-sm text-muted leading-relaxed">
@@ -92,7 +92,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
       </section>
 
       <section className="py-12 border-b border-stroke/60">
-        <h2 className="text-3xl font-display italic text-text-primary mb-6">Tecnología</h2>
+        <h2 className="text-3xl font-display text-text-primary mb-6">Tecnología</h2>
         <ul className="flex flex-wrap gap-2">
           {caso.stack.map((s) => (
             <li key={s} className="px-3 py-1.5 rounded-full border border-stroke bg-surface/40 text-xs text-muted">{s}</li>
@@ -107,7 +107,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
       </section>
 
       <section className="py-12">
-        <h2 className="text-3xl font-display italic text-text-primary mb-6">Otros proyectos</h2>
+        <h2 className="text-3xl font-display text-text-primary mb-6">Otros proyectos</h2>
         <ul className="grid sm:grid-cols-3 gap-4">
           {others.map((c) => (
             <li key={c.slug}>

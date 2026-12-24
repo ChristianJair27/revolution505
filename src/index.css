@@ -11,22 +11,23 @@
 @theme {
   --font-body: 'Inter', sans-serif;
   --font-display: 'Instrument Serif', serif;
-  --color-bg: hsl(0 0% 4%);
-  --color-surface: hsl(0 0% 8%);
-  --color-text-primary: hsl(0 0% 96%);
-  --color-muted: hsl(0 0% 53%);
-  --color-stroke: hsl(0 0% 12%);
-  --color-accent: hsl(217 91% 60%);
+  /* Tema claro. Mismos valores que los tokens HSL de :root. */
+  --color-bg: #f7f8fb;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-muted: #475569;
+  --color-stroke: #e4e7ec;
+  --color-accent: #2563eb;
 }
 
 @layer base {
   :root {
-    --bg: 0 0% 4%;
-    --surface: 0 0% 8%;
-    --text: 0 0% 96%;
-    --muted: 0 0% 53%;
-    --stroke: 0 0% 12%;
-    --accent: 217 91% 60%;
+    --bg: 225 33% 98%;
+    --surface: 0 0% 100%;
+    --text: 222 47% 11%;
+    --muted: 215 19% 35%;
+    --stroke: 218 17% 91%;
+    --accent: 221 83% 53%;
   }
 
   * { border-color: hsl(var(--stroke)); }
@@ -52,39 +53,33 @@
     background: linear-gradient(180deg, #3b82f6, #60a5fa);
     border-radius: 3px;
   }
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+  }
+  footer :focus-visible { outline-color: #fff; }
+
   ::selection {
-    background-color: hsl(var(--accent) / 0.3);
+    background-color: hsl(var(--accent) / 0.2);
     color: hsl(var(--text));
   }
 }
 
 @layer utilities {
-  /* Secciones del home bajo el pliegue: el navegador se salta estilo, layout y pintado
-     hasta que se acercan al viewport. "auto" recuerda la altura real ya medida. */
-  .cv-sections > * {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-  }
-
   .accent-gradient {
     background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
   }
 
+  /* Más oscuro que .accent-gradient para que el texto cumpla contraste AA sobre fondo claro */
   .accent-gradient-text {
-    background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+    background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  @keyframes scroll-down {
-    0% { transform: translateY(-100%); opacity: 1; }
-    100% { transform: translateY(200%); opacity: 0; }
-  }
-
-  @keyframes role-fade-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+  .hero-bg {
+    background: radial-gradient(60rem 34rem at 88% 0%, #dbe7fd, transparent 70%), hsl(var(--bg));
   }
 
   @keyframes gradient-shift {
@@ -92,32 +87,9 @@
     50% { background-position: 100% 50%; }
   }
 
-  .animate-scroll-down {
-    animation: scroll-down 1.5s ease-in-out infinite;
-  }
-
-  .animate-role-fade-in {
-    animation: role-fade-in 0.4s ease-out;
-  }
-
   .animate-gradient-shift {
     animation: gradient-shift 6s ease infinite;
     background-size: 200% 200%;
-  }
-
-  @keyframes marquee-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  .animate-marquee-scroll {
-    animation: marquee-scroll 38s linear infinite;
-    will-change: transform;
-  }
-
-  .animate-marquee-scroll-rev {
-    animation: marquee-scroll 48s linear infinite reverse;
-    will-change: transform;
   }
 
   .cosmic-gradient {
@@ -204,38 +176,11 @@
   isolation: isolate;
 }
 
-/* ── Calculadora: custom range slider ── */
-.calc-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
-  cursor: pointer;
-  border: 2px solid hsl(var(--bg));
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
-  transition: box-shadow 0.2s;
-}
-.calc-slider::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.65);
-}
-.calc-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #60a5fa);
-  cursor: pointer;
-  border: 2px solid hsl(var(--bg));
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
-}
-.calc-slider:focus {
-  outline: none;
-}
-.calc-slider:focus::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px hsl(var(--bg)), 0 0 0 5px hsl(217 91% 60% / 0.4);
-}
-
-/* ── FAQ accordion ── */
-.faq-answer {
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

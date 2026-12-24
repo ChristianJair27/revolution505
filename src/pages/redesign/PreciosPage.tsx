@@ -1,7 +1,6 @@
 import { WA } from '../../constants/whatsapp'
 import { motion }        from 'framer-motion'
 import { ArrowRight }     from 'lucide-react'
-import SimuladorSection   from '../../components/redesign/SimuladorSection'
 import PreciosSection     from '../../components/redesign/PreciosSection'
 import { usePageMeta }    from '../../hooks/usePageMeta'
 
@@ -39,7 +38,7 @@ function PricesBackground() {
         >
           <div className="px-4 py-2.5 rounded-2xl border border-accent/30 bg-surface/80 backdrop-blur-sm">
             <p className="text-[10px] text-muted whitespace-nowrap">{token.label}</p>
-            <p className="text-lg font-display italic accent-gradient-text leading-tight">{token.value}</p>
+            <p className="text-lg font-display accent-gradient-text leading-tight">{token.value}</p>
             <p className="text-[9px] text-muted">MXN</p>
           </div>
         </div>
@@ -66,9 +65,9 @@ function PricesBackground() {
 
 function PreciosHero() {
   const STATS = [
-    { value: 'Fijo',  label: 'Sin letra pequeña' },
-    { value: '100%',  label: 'Transparente'       },
-    { value: '30d',   label: 'Soporte incluido'   },
+    { value: '$6,500', label: 'MXN, plan desde'     },
+    { value: '2',      label: 'Rondas de cambios'   },
+    { value: '1 año',  label: 'Hosting y dominio'   },
   ]
 
   return (
@@ -83,18 +82,18 @@ function PreciosHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display italic text-text-primary leading-[0.92] mb-6"
+          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
         >
-          Inversión{' '}
-          <em className="not-italic accent-gradient-text">transparente</em>,
-          <br />resultados garantizados
+          Precios{' '}
+          <em className="not-italic accent-gradient-text">claros</em>
+          <br />desde el primer día
         </motion.h1>
 
         <motion.p
           className="text-sm md:text-base text-muted max-w-lg mx-auto mb-8 leading-relaxed"
         >
-          Precios fijos, sin cargos ocultos. Hosting, dominio y soporte incluidos.
-          Paga una vez — el código es tuyo para siempre.
+          Planes con alcance, tiempo y condiciones por escrito. Hosting y dominio por 1 año
+          incluidos en los planes web.
         </motion.p>
 
         {/* Trust stats */}
@@ -103,7 +102,7 @@ function PreciosHero() {
         >
           {STATS.map(s => (
             <div key={s.label} className="text-center">
-              <p className="text-xl font-display italic accent-gradient-text">{s.value}</p>
+              <p className="text-xl font-display accent-gradient-text">{s.value}</p>
               <p className="text-[10px] text-muted mt-0.5">{s.label}</p>
             </div>
           ))}
@@ -130,15 +129,6 @@ function PreciosHero() {
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <span className="text-[9px] tracking-[0.2em] uppercase text-muted">Scroll</span>
-        <div className="w-px h-10 bg-stroke/60 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-3 accent-gradient animate-scroll-down" />
-        </div>
-      </motion.div>
     </section>
   )
 }
@@ -148,7 +138,6 @@ export default function PreciosPage() {
   return (
     <>
       <PreciosHero />
-      <SimuladorSection />
       <PreciosSection />
     </>
   )

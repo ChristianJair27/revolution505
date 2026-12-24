@@ -4,7 +4,8 @@
 //
 // Eventos GA4:
 //   generate_lead   → éxito del formulario (/api/lead.php)   params: service, source
-//   whatsapp_click  → clic en cualquier a[href*="wa.me"]      params: location, link_text
+//   preview_generated → mini preview del home personalizada    params: giro, need
+//   whatsapp_click  → clic en cualquier a[href*="wa.me"]      params: location, cta_location, link_text
 //   phone_click     → clic en a[href^="tel:"]                 params: location, link_text
 //   email_click     → clic en a[href^="mailto:"]              params: location, link_text
 //
@@ -14,6 +15,7 @@
 //   3. trackLead(service, source) — al éxito del formulario
 // ============================================================================
 
+import { WA } from '../constants/whatsapp'
 import { ADS_ID, GA4_ID, adsSendTo, type AdsConversion } from '../config/tracking'
 
 declare global {
@@ -110,10 +112,17 @@ const CONTACT_LINKS: { selector: string; event: string; conversion: AdsConversio
 
 let _contactTrackingInitialized = false
 
+/** Dónde está el botón: `data-cta` si lo tiene, el botón flotante, o la sección que lo contiene. */
+function ctaLocation(anchor: HTMLAnchorElement, section: string): string {
+  if (anchor.dataset.cta) return anchor.dataset.cta
+  return anchor.getAttribute('href') === WA.floating ? 'flotante' : section
+}
+
 /**
  * Listener global (una sola vez) para clics en WhatsApp, teléfono y correo.
  * - No hace preventDefault: el enlace abre normalmente.
- * - GA4: whatsapp_click / phone_click / email_click con `location` (id de la sección más cercana).
+ * - GA4: whatsapp_click / phone_click / email_click con `location` (id de la sección más cercana)
+ *   y `cta_location` (atributo data-cta del botón; ver WhatsAppCta).
  * - Google Ads: conversión correspondiente solo si su label existe en .env.
  * - Meta Pixel: Contact.
  */
@@ -129,8 +138,10 @@ export function initContactClickTracking(): void {
         const anchor = target?.closest<HTMLAnchorElement>(link.selector)
         if (!anchor) continue
 
+        const section = anchor.closest('[id]')?.id ?? 'unknown'
         trackEvent(link.event, {
-          location: anchor.closest('[id]')?.id ?? 'unknown',
+          location: section,
+          cta_location: ctaLocation(anchor, section),
           link_text: anchor.textContent?.trim().slice(0, 40) || undefined,
         })
         trackAdsConversion(link.conversion)

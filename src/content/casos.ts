@@ -198,3 +198,13 @@ export const CASOS: Caso[] = [
 export function getCaso(slug: string): Caso | undefined {
   return CASOS.find((c) => c.slug === slug)
 }
+
+/** "AMQ — Automanufacturas de Querétaro" → "AMQ" · "Corporativo Ríos (Ríos Fiscal)" → "Corporativo Ríos" */
+export function casoShortName(c: Caso): string {
+  return c.client.split(' — ')[0].split(' (')[0]
+}
+
+/** Tipo de proyecto para tarjetas (primer hecho del caso: "Sitio corporativo", "Sistema interno"…). */
+export function casoTipo(c: Caso): string {
+  return c.facts.find((f) => f.label === 'Tipo')?.value ?? (c.category === 'web' ? 'Sitio web' : 'Sistema')
+}

@@ -94,7 +94,7 @@ function SistemasHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display italic text-text-primary leading-[0.92] mb-6"
+          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
         >
           Sistemas que{' '}
           <em className="not-italic accent-gradient-text">automatizan</em>
@@ -144,16 +144,6 @@ function SistemasHero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <span className="text-[9px] tracking-[0.2em] uppercase text-muted">Scroll</span>
-        <div className="w-px h-10 bg-stroke/60 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-3 accent-gradient animate-scroll-down" />
-        </div>
-      </motion.div>
     </section>
   )
 }

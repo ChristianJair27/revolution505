@@ -8,7 +8,7 @@
 import { CASOS } from '../content/casos'
 import { LANDINGS } from '../content/landings'
 import type { Lang } from '../content/types'
-import { casoSchema, landingSchema } from './schema'
+import { casoSchema, homeSchema, landingSchema } from './schema'
 
 export const SITE_URL = 'https://revolution505.com'
 export const SITE_NAME = 'Revolution505'
@@ -38,12 +38,13 @@ export const routes: RouteMeta[] = [
   {
     path: '/',
     alternate: '/en',
-    title: 'Revolution505 — Desarrollo Web en Querétaro | México & remoto',
+    title: 'Páginas web en Querétaro desde $6,500 MXN | Revolution505',
     description:
-      'Agencia de desarrollo web en Querétaro con alcance México y remoto. Sitios, POS, CRM y e-commerce desde $6,500 MXN. Cotiza por correo o WhatsApp. Respuesta en menos de 2 horas.',
+      'Páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero. Portafolio real y precios claros. Cotiza por WhatsApp.',
     changefreq: 'weekly',
     priority: 1.0,
-    sources: ['src/pages/Index.tsx', 'src/components/redesign'],
+    sources: ['src/pages/Index.tsx', 'src/components/redesign', 'src/content/home.ts'],
+    jsonLd: homeSchema(),
   },
   {
     path: '/precios',
@@ -52,7 +53,7 @@ export const routes: RouteMeta[] = [
       'Planes web desde $6,500 MXN — Querétaro, México y remoto. Sin letra pequeña. Hosting y soporte incluidos. Cotiza por correo o WhatsApp.',
     changefreq: 'weekly',
     priority: 0.9,
-    sources: ['src/pages/redesign/PreciosPage.tsx'],
+    sources: ['src/pages/redesign/PreciosPage.tsx', 'src/components/redesign/PreciosSection.tsx', 'src/content/home.ts'],
   },
   {
     path: '/sistemas',

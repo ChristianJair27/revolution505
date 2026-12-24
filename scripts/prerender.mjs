@@ -20,11 +20,11 @@ const ssrDir = resolve(root, 'dist-ssr')
 const ssr = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href)
 const { render, routes, NOT_FOUND_META, SITE_NAME, DEFAULT_OG_IMAGE, canonicalUrl, fullTitle } = ssr
 
-// Precarga las 2 fuentes del primer pantallazo (titulares en Instrument Serif itálica y
+// Precarga las 2 fuentes del primer pantallazo (titulares en Instrument Serif y
 // texto en Inter 400). Sin esto llegan tarde, el texto se pinta con la fuente de respaldo
 // y al cambiar de fuente el hero salta (CLS).
 const criticalFonts = readdirSync(resolve(dist, 'assets'))
-  .filter((f) => /^(instrument-serif-latin-400-italic|inter-latin-400-normal)-[\w-]+\.woff2$/.test(f))
+  .filter((f) => /^(instrument-serif-latin-400-normal|inter-latin-400-normal)-[\w-]+\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8').replace(

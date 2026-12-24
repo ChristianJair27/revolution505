@@ -27,7 +27,7 @@ function ProcesoBackground() {
         >
           <div className="text-center">
             <p
-              className="font-display italic leading-none"
+              className="font-display leading-none"
               style={{ fontSize: '4.5rem', background: 'linear-gradient(90deg, #3b82f6, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
             >
               {step.num}
@@ -81,7 +81,7 @@ function ProcesoHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display italic text-text-primary leading-[0.92] mb-6"
+          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
         >
           Del concepto{' '}
           <em className="not-italic accent-gradient-text">al lanzamiento</em>
@@ -104,7 +104,7 @@ function ProcesoHero() {
               key={step.num}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stroke/60 bg-surface/40 text-xs text-muted"
             >
-              <span className="text-[10px] font-display italic accent-gradient-text">{step.num}</span>
+              <span className="text-[10px] font-display accent-gradient-text">{step.num}</span>
               {step.label}
             </span>
           ))}
@@ -131,15 +131,6 @@ function ProcesoHero() {
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <span className="text-[9px] tracking-[0.2em] uppercase text-muted">Scroll</span>
-        <div className="w-px h-10 bg-stroke/60 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-3 accent-gradient animate-scroll-down" />
-        </div>
-      </motion.div>
     </section>
   )
 }

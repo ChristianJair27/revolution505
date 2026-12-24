@@ -114,7 +114,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: {
         animate={{ opacity: 1, y: 0,  scale: 1    }}
         exit={{ opacity: 0, y: 50, scale: 0.96 }}
         transition={{ duration: 0.32, ease: [0.25, 0.1, 0.25, 1] }}
-        className="relative w-full sm:max-w-3xl max-h-[94vh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-stroke bg-surface shadow-2xl shadow-black/60"
+        className="relative w-full sm:max-w-3xl max-h-[94vh] sm:max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-stroke bg-surface shadow-2xl shadow-slate-900/15"
         onClick={e => e.stopPropagation()}
       >
         {/* Screenshot header */}
@@ -142,7 +142,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: {
 
           {/* Category + year pill */}
           <div className="absolute bottom-4 left-5 flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full accent-gradient text-[10px] text-white font-bold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-accent text-[10px] text-white font-bold uppercase tracking-wider">
               {project.category}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-bg/70 backdrop-blur-sm border border-stroke/50 text-[10px] text-muted">
@@ -157,7 +157,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: {
           {/* Header */}
           <div>
             <p className="text-[10px] text-muted uppercase tracking-widest mb-1">{project.subtitle} · {project.industry}</p>
-            <h2 className="text-2xl sm:text-3xl font-display italic text-text-primary">{project.title}</h2>
+            <h2 className="text-2xl sm:text-3xl font-display text-text-primary">{project.title}</h2>
           </div>
 
           {/* Metrics 4-col */}
@@ -171,7 +171,7 @@ function ProjectModal({ project, onClose, onPrev, onNext, hasPrev, hasNext }: {
                 className="bg-bg border border-stroke rounded-2xl p-3 sm:p-4 text-center"
               >
                 <p className="text-xl mb-1" aria-hidden>{m.icon}</p>
-                <p className="text-base sm:text-lg font-display italic accent-gradient-text leading-tight">{m.value}</p>
+                <p className="text-base sm:text-lg font-display accent-gradient-text leading-tight">{m.value}</p>
                 <p className="text-[10px] text-muted mt-1.5 leading-tight">{m.label}</p>
               </motion.div>
             ))}
@@ -282,13 +282,13 @@ function ProjectCard({
       {/* Default label */}
       <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-3">
         {isFeat && (
-          <span className="inline-flex items-center gap-1 mb-2 px-2 py-0.5 rounded-full bg-accent/20 border border-accent/30 text-[9px] text-accent uppercase tracking-widest">
-            <span className="w-1 h-1 rounded-full bg-accent animate-pulse" />
+          <span className="inline-flex items-center gap-1 mb-2 px-2 py-0.5 rounded-full bg-white text-[9px] font-semibold text-blue-700 uppercase tracking-widest">
+            <span className="w-1 h-1 rounded-full bg-accent" />
             Destacado
           </span>
         )}
-        <span className="text-[10px] tracking-[0.22em] uppercase text-accent font-medium block mb-1.5">{project.subtitle}</span>
-        <h3 className="text-xl md:text-2xl font-display italic text-white leading-tight">{project.title}</h3>
+        <span className="text-[10px] tracking-[0.22em] uppercase text-white/85 font-medium block mb-1.5">{project.subtitle}</span>
+        <h3 className="text-xl md:text-2xl font-display text-white leading-tight">{project.title}</h3>
       </div>
 
       {/* Hover panel */}
@@ -368,7 +368,7 @@ function PortafolioHero() {
           Portafolio · Revolution505
         </motion.span>
         <motion.h1
-          className="text-5xl md:text-7xl font-display italic text-text-primary leading-[0.92] mb-6"
+          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
         >
           Proyectos que{' '}
           <em className="not-italic accent-gradient-text">hablan</em>
@@ -400,16 +400,6 @@ function PortafolioHero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <span className="text-[9px] tracking-[0.2em] uppercase text-muted">Scroll</span>
-        <div className="w-px h-10 bg-stroke/60 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-3 accent-gradient animate-scroll-down" />
-        </div>
-      </motion.div>
     </section>
   )
 }
@@ -478,7 +468,7 @@ export default function PortafolioPage() {
             { value: 'QRO', label: 'Base de operación' },
           ].map(stat => (
             <div key={stat.label} className="p-4 rounded-2xl border border-stroke/60 bg-surface/30 text-center">
-              <p className="text-2xl font-display italic accent-gradient-text">{stat.value}</p>
+              <p className="text-2xl font-display accent-gradient-text">{stat.value}</p>
               <p className="text-[11px] text-muted mt-0.5">{stat.label}</p>
             </div>
           ))}
@@ -508,7 +498,7 @@ export default function PortafolioPage() {
                   />
                 )}
                 <span className="relative z-10">{emoji} {label}</span>
-                <span className={`relative z-10 text-[10px] tabular-nums ${active ? 'text-accent' : 'text-muted/60'}`}>{count}</span>
+                <span className={`relative z-10 text-[10px] tabular-nums ${active ? 'text-accent' : 'text-muted'}`}>{count}</span>
               </motion.button>
             )
           })}
@@ -563,7 +553,7 @@ export default function PortafolioPage() {
           transition={{ duration: 0.6 }}
           className="mt-16 p-8 md:p-12 rounded-3xl border border-stroke/60 bg-surface/20 text-center"
         >
-          <h3 className="text-2xl md:text-3xl font-display italic text-text-primary mb-2">
+          <h3 className="text-2xl md:text-3xl font-display text-text-primary mb-2">
             ¿Tu proyecto podría estar aquí?
           </h3>
           <p className="text-sm text-muted max-w-md mx-auto mb-6 leading-relaxed">
@@ -583,7 +573,7 @@ export default function PortafolioPage() {
               </span>
             </a>
             <div className="flex items-center gap-2 text-xs text-muted">
-              <Check className="w-3.5 h-3.5 text-green-500" />
+              <Check className="w-3.5 h-3.5 text-green-700" />
               Cotización gratis en 24 horas
             </div>
           </div>

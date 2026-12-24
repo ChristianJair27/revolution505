@@ -42,7 +42,7 @@ const T: Record<Lang, Record<string, string>> = {
 }
 
 const btnPrimary =
-  'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors'
+  'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors'
 const btnSecondary =
   'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-stroke hover:border-accent/50 text-text-primary text-sm font-semibold transition-colors'
 
@@ -81,7 +81,7 @@ function Ctas({ landing }: { landing: Landing }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="py-12 md:py-16 border-t border-stroke/60">
-      <h2 className="text-3xl md:text-4xl font-display italic text-text-primary leading-tight mb-8">{title}</h2>
+      <h2 className="text-3xl md:text-4xl font-display text-text-primary leading-tight mb-8">{title}</h2>
       {children}
     </section>
   )
@@ -97,7 +97,7 @@ function EnHeader({ landing }: { landing: Landing }) {
         <Link to={landing.alternate ?? '/'} hrefLang="es-MX" lang="es" className="text-muted hover:text-text-primary underline-offset-4 hover:underline">
           Español
         </Link>
-        <a href={quoteMailto(landing)} className="hidden sm:inline-flex px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+        <a href={quoteMailto(landing)} className="hidden sm:inline-flex px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors">
           Request a quote
         </a>
       </nav>
@@ -142,7 +142,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       {/* Hero */}
       <header className="pb-12 md:pb-16">
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">{landing.eyebrow}</p>
-        <h1 className="text-4xl md:text-6xl font-display italic text-text-primary leading-[1.02] max-w-4xl">{landing.h1}</h1>
+        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{landing.h1}</h1>
         <div className="mt-6 space-y-4 max-w-3xl">
           {landing.intro.map((p) => (
             <p key={p.slice(0, 24)} className="text-base text-muted leading-relaxed">{p}</p>
@@ -205,7 +205,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {landing.steps.map((s, i) => (
             <li key={s.title} className="p-6 rounded-2xl border border-stroke bg-surface/40">
-              <span className="text-2xl font-display italic accent-gradient-text">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-2xl font-display accent-gradient-text">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="text-base font-semibold text-text-primary mt-2">{s.title}</h3>
               <p className="text-sm text-muted leading-relaxed mt-1">{s.text}</p>
             </li>
@@ -258,7 +258,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       </Section>
 
       <section className="mt-4 p-8 md:p-12 rounded-3xl border border-stroke bg-surface/40 text-center">
-        <h2 className="text-3xl md:text-4xl font-display italic text-text-primary">{t.finalTitle}</h2>
+        <h2 className="text-3xl md:text-4xl font-display text-text-primary">{t.finalTitle}</h2>
         <p className="text-sm text-muted mt-3 mb-8 max-w-xl mx-auto">{t.finalText}</p>
         <div className="flex justify-center">
           <Ctas landing={landing} />

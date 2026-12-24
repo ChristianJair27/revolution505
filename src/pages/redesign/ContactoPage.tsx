@@ -94,7 +94,7 @@ export default function ContactoPage() {
             <span className="text-xs text-muted uppercase tracking-[0.3em]">Contacto</span>
             <span className="w-8 h-px bg-stroke" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-display italic text-text-primary">
+          <h1 className="text-4xl md:text-6xl font-display text-text-primary">
             Hablemos de tu <em className="not-italic accent-gradient-text">proyecto</em>
           </h1>
           <p className="text-sm text-muted mt-3 max-w-lg mx-auto leading-relaxed">
@@ -110,7 +110,7 @@ export default function ContactoPage() {
             {status === 'sent' ? (
               <div className="p-6 rounded-3xl border border-emerald-500/30 bg-emerald-500/5 space-y-5">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-emerald-700 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-base font-semibold text-text-primary">Mensaje enviado</p>
                     <p className="text-sm text-muted mt-1 leading-relaxed">
@@ -162,7 +162,7 @@ export default function ContactoPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Juan García"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
                     />
                   </div>
                   <div>
@@ -175,7 +175,7 @@ export default function ContactoPage() {
                       value={business}
                       onChange={(e) => setBusiness(e.target.value)}
                       placeholder="Mi Empresa S.A."
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
                     />
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export default function ContactoPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="tu@email.com"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
                     />
                   </div>
                   <div>
@@ -206,7 +206,7 @@ export default function ContactoPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="442 123 4567"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted/50 focus:outline-none focus:border-accent/50 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
                     />
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export default function ContactoPage() {
                 </div>
 
                 {error && (
-                  <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">
+                  <p className="text-xs text-red-700 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">
                     {error}
                   </p>
                 )}
@@ -264,7 +264,7 @@ export default function ContactoPage() {
                 </button>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1">
-                  <p className="text-[11px] text-muted/60">
+                  <p className="text-[11px] text-muted">
                     También puedes escribirnos directo por WhatsApp (mismo mensaje prellenado).
                   </p>
                   <a
