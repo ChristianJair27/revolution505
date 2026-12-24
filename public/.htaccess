@@ -34,3 +34,8 @@ RewriteRule ^ - [L]
 # /precios → precios.html (solo si existe; si no, cae al 404)
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
+
+# Guía para asistentes de IA: texto plano con acentos correctos
+<Files "llms.txt">
+  ForceType "text/plain; charset=utf-8"
+</Files>
