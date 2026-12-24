@@ -93,7 +93,6 @@ export default function PreciosSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta="precios_sistemas"
-                    aria-label={`Cotizar ${s.name} por WhatsApp`}
                     className="group flex items-center gap-4 py-3"
                   >
                     <span className="flex-1">
@@ -103,6 +102,7 @@ export default function PreciosSection() {
                     <span className="text-right text-[13px] whitespace-nowrap text-muted">
                       desde <span className="block text-base font-semibold text-text-primary tabular-nums">{fmtMXN(s.price)}</span>
                     </span>
+                    <span className="sr-only">Cotizar por WhatsApp</span>
                     <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
                   </a>
                 </li>

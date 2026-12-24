@@ -1,4 +1,4 @@
-/** Captura de un caso en WebP (480 y 960 px), generadas a partir de /assets/casos/<slug>.jpg. */
+/** Captura de un caso en WebP (480, 720 y 960 px), generadas a partir de /assets/casos/<slug>.jpg. */
 interface Props {
   slug: string
   alt: string
@@ -13,7 +13,7 @@ export default function CasoImage({ slug, alt, sizes, priority, className = '' }
   return (
     <img
       src={`${base}-960.webp`}
-      srcSet={`${base}-480.webp 480w, ${base}-960.webp 960w`}
+      srcSet={`${base}-480.webp 480w, ${base}-720.webp 720w, ${base}-960.webp 960w`}
       sizes={sizes}
       width={960}
       height={600}
