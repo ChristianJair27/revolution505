@@ -8,11 +8,11 @@
 import { CASOS } from '../content/casos'
 import { LANDINGS } from '../content/landings'
 import type { Lang } from '../content/types'
-import { casoSchema, homeSchema, landingSchema } from './schema'
+import { casoSchema, homeSchema, landingSchema, pageSchema } from './schema'
 
 export const SITE_URL = 'https://revolution505.com'
 export const SITE_NAME = 'Revolution505'
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/revolution-pag.png`
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-revolution505.png`
 
 export type ChangeFreq = 'daily' | 'weekly' | 'monthly' | 'yearly'
 
@@ -48,59 +48,62 @@ export const routes: RouteMeta[] = [
   },
   {
     path: '/precios',
-    title: 'Precios y Planes',
+    title: 'Precios de páginas web en México',
     description:
-      'Planes web desde $6,500 MXN — Querétaro, México y remoto. Sin letra pequeña. Hosting y soporte incluidos. Cotiza por correo o WhatsApp.',
+      'Cuánto cuesta una página web: planes de $6,500, $12,500 y $22,500 MXN más IVA, con hosting y dominio por 1 año. Mira qué incluye cada uno y cotiza.',
     changefreq: 'weekly',
     priority: 0.9,
     sources: ['src/pages/redesign/PreciosPage.tsx', 'src/components/redesign/PreciosSection.tsx', 'src/content/home.ts'],
   },
   {
     path: '/sistemas',
-    title: 'Sistemas a Medida',
+    title: 'Sistemas a la medida: POS, CRM y citas',
     description:
-      'POS, reservas, CRM y streaming a medida. Base en Querétaro, entrega en México y remoto. Sin mensualidades — el código es tuyo.',
+      'Desarrollamos punto de venta, sistema de reservas y CRM a la medida de tu negocio. El código es tuyo. Estudio en Querétaro, trabajo en todo México.',
     changefreq: 'weekly',
     priority: 0.8,
     sources: ['src/pages/redesign/SistemasPage.tsx'],
   },
   {
     path: '/portafolio',
-    title: 'Portafolio de Proyectos',
+    title: 'Portafolio de páginas web y sistemas',
     description:
-      'Casos reales de Revolution505: sitios y sistemas web para AMQ, Flyzz, La Peña de Santiago, Corporativo Ríos y proyectos propios. Con enlace al sitio en vivo.',
+      'Páginas web y sistemas que hicimos para AMQ, Flyzz, La Peña de Santiago y Corporativo Ríos, más proyectos propios y demos que puedes probar.',
     changefreq: 'monthly',
     priority: 0.8,
     sources: ['src/pages/redesign/PortafolioPage.tsx', 'src/content/casos.ts'],
   },
   {
     path: '/proceso',
-    title: 'Proceso de Trabajo',
+    title: 'Cómo hacemos tu página web',
     description:
-      'Proceso claro en 6 pasos — briefing a lanzamiento. Entrega promedio 12 días hábiles. Clientes en Querétaro, México y remoto.',
+      'Así trabajamos: propuesta por escrito, diseño que apruebas antes de programar, avances y publicación. Clientes en Querétaro, México y el extranjero.',
     changefreq: 'monthly',
     priority: 0.7,
     sources: ['src/pages/redesign/ProcesoPag.tsx'],
   },
   {
     path: '/contacto',
-    title: 'Contacto',
+    title: 'Cotiza tu página web o sistema',
     description:
-      'Cotiza tu proyecto web o sistema. Lead a contacto@revolution505.com + WhatsApp. Atención en Querétaro, México y remoto. Respuesta en menos de 2 horas.',
+      'Cuéntanos qué necesitas por WhatsApp, correo o formulario y recibe una propuesta por escrito, sin compromiso. Estamos en Querétaro, México.',
     changefreq: 'monthly',
     priority: 0.9,
     sources: ['src/pages/redesign/ContactoPage.tsx'],
   },
   {
     path: '/revisa-tu-sitio',
-    title: 'Revisa tu sitio web gratis',
+    title: 'Revisa tu página web gratis',
     description:
-      'Herramienta gratis: revisa en 30 segundos si tu página tiene el WhatsApp roto, sin https, mala vista en celular o sin título para Google. Recibe una auditoría completa sin costo.',
+      'Herramienta gratis: revisa si tu página tiene https, WhatsApp que funciona, buena vista en celular y título para Google. Pide la auditoría sin costo.',
     changefreq: 'monthly',
     priority: 0.8,
     sources: ['src/pages/redesign/RevisaTuSitioPage.tsx', 'public/api/check.php'],
   },
 ]
+
+// Páginas principales: ruta de navegación para Google (el home y las landings traen su propio JSON-LD)
+for (const r of routes) r.jsonLd ??= pageSchema(r.title, r.path)
 
 // Landings de servicio (ES con precios, EN sin precios) — contenido en src/content/landings.ts
 routes.push(
@@ -110,18 +113,24 @@ routes.push(
     description: l.description,
     changefreq: 'monthly' as const,
     priority: l.path === '/en' ? 0.8 : 0.7,
-    sources: ['src/content/landings.ts', 'src/pages/redesign/LandingPage.tsx'],
+    sources: ['src/content/landings.ts', 'src/content/landings-giro.ts', 'src/pages/redesign/LandingPage.tsx'],
     lang: l.lang,
     alternate: l.alternate,
     jsonLd: landingSchema(l),
   })),
 )
 
+/** "… — Caso de estudio" solo si el título completo cabe en Google (~60 caracteres). */
+const casoTitle = (name: string) => {
+  const long = `${name} — Caso de estudio`
+  return `${long} | ${SITE_NAME}`.length <= 60 ? long : name
+}
+
 // Casos de estudio — contenido en src/content/casos.ts
 routes.push(
   ...CASOS.map((c) => ({
     path: `/portafolio/${c.slug}`,
-    title: `${c.client.split(' — ')[0].split(' (')[0]} — Caso de estudio`,
+    title: casoTitle(c.client.split(' — ')[0].split(' (')[0]),
     description: c.summary,
     ogImage: `${SITE_URL}${c.image}`,
     changefreq: 'yearly' as const,

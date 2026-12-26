@@ -8,7 +8,11 @@ const FOOTER_COLS = [
     title: 'Servicios',
     links: [
       { label: 'Desarrollo web en Querétaro', href: '/desarrollo-web-queretaro' },
+      { label: 'Tiendas en línea',            href: '/tiendas-en-linea' },
+      { label: 'Páginas para restaurantes',   href: '/paginas-web-para-restaurantes' },
       { label: 'Páginas para consultorios',   href: '/paginas-web-para-consultorios' },
+      { label: 'Páginas para despachos',      href: '/paginas-web-para-contadores-y-despachos' },
+      { label: 'Páginas para industria',      href: '/paginas-web-para-empresas-industriales' },
       { label: 'Sistemas POS',                href: '/sistemas-pos' },
       { label: 'Hosting y mantenimiento',     href: '/hosting-y-administracion-web' },
       { label: 'Soporte IT en Querétaro',     href: '/soporte-it-queretaro' },

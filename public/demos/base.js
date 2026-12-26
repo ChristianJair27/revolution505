@@ -32,3 +32,16 @@ function announce(text) {
   if (!live) document.body.append((live = el('div', { id: 'live', class: 'sr', 'aria-live': 'polite' })))
   live.textContent = text
 }
+
+// Medición: solo en el sitio publicado. Visita y clic a WhatsApp; nunca lo que se escribe en la demo.
+if (/(^|\.)revolution505\.com$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || []
+  window.gtag = function () { window.dataLayer.push(arguments) }
+  gtag('js', new Date())
+  gtag('config', 'G-L7XMTQTF0S')
+  addEventListener('load', () => document.head.append(el('script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-L7XMTQTF0S' })))
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="wa.me"]')
+    if (a) gtag('event', 'whatsapp_click', { location: 'demo', cta_location: 'demo_' + location.pathname.split('/').pop(), link_text: a.textContent.trim().slice(0, 40) })
+  })
+}

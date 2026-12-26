@@ -64,3 +64,21 @@ test('asistente: toma los datos y avisa al equipo', async ({ page }) => {
   }
   await expect(page.locator('#al')).toContainText('Eva quiere reservar mesa')
 })
+
+test('medición: en el sitio publicado, la demo registra el clic a WhatsApp y no lo que se escribe', async ({ page, baseURL }) => {
+  await page.unrouteAll()
+  page.removeAllListeners('request')
+  await page.route(/^https:\/\//, async (r) => {
+    const url = new URL(r.request().url())
+    if (url.hostname !== 'revolution505.com') return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })
+    return r.fulfill({ response: await page.request.get(baseURL + url.pathname) })
+  })
+  await page.goto('https://revolution505.com/demos/asistente')
+  await page.getByLabel('Escribe un mensaje').fill('dato privado')
+  await page.getByRole('button', { name: 'Enviar' }).click()
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()))
+  await page.locator('.r5 a[href*="wa.me"]').click()
+  const layer = JSON.stringify(await page.evaluate(() => (window.dataLayer ?? []).map((a: ArrayLike<unknown>) => Array.from(a))))
+  expect(layer).toContain('"cta_location":"demo_asistente"')
+  expect(layer).not.toContain('dato privado')
+})

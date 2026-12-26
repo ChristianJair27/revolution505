@@ -102,7 +102,7 @@ export const CASOS: Caso[] = [
       { label: 'Zona', value: 'Centro Histórico QRO' },
     ],
     waText: 'Hola, vi el sitio de La Peña de Santiago en el portafolio de Revolution505 y quiero algo así para mi restaurante.',
-    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+    service: { href: '/paginas-web-para-restaurantes', label: 'Páginas web para restaurantes' },
   },
   {
     slug: 'corporativo-rios',
@@ -132,7 +132,7 @@ export const CASOS: Caso[] = [
       { label: 'SEO', value: 'Schema local' },
     ],
     waText: 'Hola, vi el sitio de Corporativo Ríos en el portafolio de Revolution505 y quiero un sitio así para mi despacho.',
-    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+    service: { href: '/paginas-web-para-contadores-y-despachos', label: 'Páginas web para contadores y despachos' },
   },
   {
     slug: 'amq-sitio-web',
@@ -164,7 +164,7 @@ export const CASOS: Caso[] = [
       { label: 'Estado', value: 'En línea' },
     ],
     waText: 'Hola, vi el sitio de AMQ en el portafolio de Revolution505 y quiero un sitio así para mi empresa.',
-    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+    service: { href: '/paginas-web-para-empresas-industriales', label: 'Páginas web para empresas industriales' },
   },
   {
     slug: 'ordenar505',
@@ -382,7 +382,7 @@ export const CASOS: Caso[] = [
       { label: 'Sector', value: 'Maquinado' },
     ],
     waText: 'Hola, vi el catálogo industrial del portafolio de Revolution505 y quiero vender así mis productos.',
-    service: { href: '/sistemas', label: 'Sistemas a medida' },
+    service: { href: '/tiendas-en-linea', label: 'Tiendas en línea' },
   },
 ]
 

@@ -69,6 +69,12 @@ function buildPage({ appHtml, title, description, url, image, noindex, route }) 
   html = setMeta(html, 'property', 'og:title', title)
   html = setMeta(html, 'property', 'og:description', description)
   html = setMeta(html, 'property', 'og:image', image)
+  if (image !== DEFAULT_OG_IMAGE) {
+    // Capturas de los casos: public/assets/casos/<slug>.jpg
+    html = setMeta(html, 'property', 'og:image:width', '1280')
+    html = setMeta(html, 'property', 'og:image:height', '800')
+    html = setMeta(html, 'property', 'og:image:alt', title)
+  }
   html = setMeta(html, 'name', 'twitter:title', title)
   html = setMeta(html, 'name', 'twitter:description', description)
   html = setMeta(html, 'name', 'twitter:image', image)

@@ -142,8 +142,8 @@ export const SERVICIOS: Servicio[] = [
     title: 'Tiendas en línea',
     text: 'Van dentro del plan Premium.',
     price: 22_500,
-    href: '/precios',
-    linkLabel: 'Ver plan Premium',
+    href: '/tiendas-en-linea',
+    linkLabel: 'Ver tiendas en línea',
   },
   {
     icon: 'sistemas',

@@ -38,3 +38,5 @@ export const DEMOS: Demo[] = [
   demo('astro-saas-landing', 'Software (en inglés)', 'Landing de producto con funciones, precios y solicitud de demo.'),
   demo('motion-landing', '3D y animación', 'Landing conceptual con una escena 3D en tiempo real.'),
 ]
+
+export const getDemo = (slug: string): Demo | undefined => [...SISTEMAS_DEMO, ...DEMOS].find((d) => d.slug === slug)

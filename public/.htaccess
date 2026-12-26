@@ -13,6 +13,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} !^(www\.)?revolution505\.com$ [NC]
 RewriteRule ^ - [L]
 
+# www → dirección principal (Google ve un solo sitio)
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{REQUEST_URI} !^/(api|formulario|prevent|scripts|postiz)(/|$)
+RewriteRule ^ https://revolution505.com%{REQUEST_URI} [R=301,L]
+
 # Las mismas carpetas también se abren como revolution505.com/<carpeta>/: se sirven tal cual
 RewriteRule ^(formulario|prevent|scripts|postiz)(/|$) - [L]
 

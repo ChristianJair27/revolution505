@@ -38,6 +38,8 @@ export interface Landing {
   /** Solo en español: las páginas EN van sin precios ("Request a quote"). */
   prices?: Price[]
   faqs: Faq[]
+  /** Demos para probar (slugs de demos.ts); siempre de negocios ficticios. */
+  demos?: string[]
   /** Casos de estudio relacionados (slugs de casos.ts). */
   cases?: string[]
   related: { href: string; label: string }[]

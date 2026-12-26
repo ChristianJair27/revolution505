@@ -6,6 +6,7 @@
 //   generate_lead   → éxito del formulario (/api/lead.php)   params: service, source
 //   preview_generated → mini preview del home personalizada    params: giro, need
 //   whatsapp_click  → clic en cualquier a[href*="wa.me"]      params: location, cta_location, link_text
+//   demo_open       → clic en una demo (data-demo o /demos/…)  params: demo
 //   phone_click     → clic en a[href^="tel:"]                 params: location, link_text
 //   email_click     → clic en a[href^="mailto:"]              params: location, link_text
 //
@@ -115,7 +116,9 @@ let _contactTrackingInitialized = false
 /** Dónde está el botón: `data-cta` si lo tiene, el botón flotante, o la sección que lo contiene. */
 function ctaLocation(anchor: HTMLAnchorElement, section: string): string {
   if (anchor.dataset.cta) return anchor.dataset.cta
-  return anchor.getAttribute('href') === WA.floating ? 'flotante' : section
+  if (anchor.getAttribute('href') === WA.floating) return 'flotante'
+  // Sin sección con id: la página donde está el botón, p. ej. "pagina:/tiendas-en-linea"
+  return section === 'root' || section === 'unknown' ? `pagina:${window.location.pathname}` : section
 }
 
 /**
@@ -134,6 +137,12 @@ export function initContactClickTracking(): void {
     'click',
     (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
+      const demo = target?.closest<HTMLAnchorElement>('a[data-demo], a[href^="/demos/"], a[href^="https://christianjair27.github.io/"]')
+      if (demo) {
+        const slug = new URL(demo.href).pathname.split('/').filter(Boolean).pop()
+        trackEvent('demo_open', { demo: slug, link_text: demo.textContent?.trim().slice(0, 40) || undefined })
+        return
+      }
       for (const link of CONTACT_LINKS) {
         const anchor = target?.closest<HTMLAnchorElement>(link.selector)
         if (!anchor) continue

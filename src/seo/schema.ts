@@ -83,6 +83,11 @@ export function homeSchema(): JsonLd {
   }
 }
 
+/** Páginas principales sin JSON-LD propio (/precios, /portafolio…). */
+export function pageSchema(name: string, path: string): JsonLd {
+  return { '@context': 'https://schema.org', ...breadcrumb([{ name: 'Inicio', path: '/' }, { name, path }]) }
+}
+
 export function landingSchema(l: Landing): JsonLd {
   const home = l.lang === 'en' ? { name: 'Home', path: '/en' } : { name: 'Inicio', path: '/' }
   const crumbs = l.path === home.path ? [home] : [home, { name: l.name, path: l.path }]

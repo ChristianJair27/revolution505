@@ -3,6 +3,7 @@ import { ArrowRight, Check, ChevronDown } from 'lucide-react'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { CONTACT_EMAIL, CONTACT_MAILTO, waUrl } from '../../constants/whatsapp'
 import { getCaso } from '../../content/casos'
+import { getDemo } from '../../content/demos'
 import type { Landing, Lang } from '../../content/types'
 
 // Página de servicio (landing local ES o página EN). El contenido vive en src/content/landings.ts.
@@ -125,6 +126,8 @@ export default function LandingPage({ landing }: { landing: Landing }) {
   const homePath = isEn ? '/en' : '/'
   const cases = (landing.cases ?? []).map(getCaso).filter((c) => c !== undefined)
 
+  const demos = (landing.demos ?? []).map(getDemo).filter((d) => d !== undefined)
+
   const body = (
     <article className={`max-w-5xl mx-auto px-4 ${isEn ? 'pt-14 md:pt-20' : 'pt-32 md:pt-40'} pb-20`}>
       {landing.path !== homePath && (
@@ -198,6 +201,33 @@ export default function LandingPage({ landing }: { landing: Landing }) {
               </Link>
             ))}
           </div>
+        </Section>
+      )}
+
+      {demos.length > 0 && (
+        <Section title="Pruébalo antes de cotizar">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {demos.map((d) => (
+              <a
+                key={d.slug}
+                href={d.url}
+                target="_blank"
+                rel="noopener"
+                data-demo={d.slug}
+                className="group block rounded-2xl border border-stroke bg-surface/40 overflow-hidden hover:border-accent/50 transition-colors"
+              >
+                <img src={`/assets/casos/${d.slug}-720.webp`} alt="" width={720} height={450} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover object-top" />
+                <div className="p-5">
+                  <h3 className="text-base font-semibold text-text-primary">Demo: {d.name}</h3>
+                  <p className="text-sm text-muted leading-relaxed mt-1">{d.summary}</p>
+                  <span className="inline-flex items-center gap-1 text-sm text-accent mt-3">
+                    Abrir demo <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <p className="text-xs text-muted mt-4">Los negocios de las demos son ficticios.</p>
         </Section>
       )}
 

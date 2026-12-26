@@ -100,3 +100,24 @@ test('formulario: generate_lead solo al éxito del servidor', async ({ page }) =
   const lead = (await gtagEvents(page)).find((e) => e.name === 'generate_lead')
   expect(lead?.params).toMatchObject({ service: 'Sistema POS', source: 'contacto_form' })
 })
+
+test('títulos y descripciones caben en Google y no se repiten', () => {
+  for (const r of routes) {
+    expect(fullTitle(r).length, `título ${r.path}`).toBeLessThanOrEqual(60)
+    expect(r.description.length, `descripción ${r.path}`).toBeLessThanOrEqual(160)
+  }
+  expect(new Set(routes.map(fullTitle)).size).toBe(routes.length)
+  expect(new Set(routes.map((r) => r.description)).size).toBe(routes.length)
+})
+
+test('demo_open y ubicación del botón en una landing', async ({ page }) => {
+  await blockThirdParties(page)
+  await page.goto('/tiendas-en-linea')
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()))
+  await page.locator('a[data-demo="tienda"]').dispatchEvent('click')
+  await page.locator('article a[href*="wa.me"]').first().dispatchEvent('click')
+  const events = await gtagEvents(page)
+  expect(events.find((e) => e.name === 'demo_open')?.params.demo).toBe('tienda')
+  expect(events.find((e) => e.name === 'whatsapp_click')?.params.cta_location).toBe('pagina:/tiendas-en-linea')
+})

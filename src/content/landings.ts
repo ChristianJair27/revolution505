@@ -1,3 +1,4 @@
+import { LANDINGS_GIRO } from './landings-giro'
 import type { Landing } from './types'
 
 // Landings de servicio. Español: con precios "desde" (planes publicados en /precios y /sistemas).
@@ -11,7 +12,7 @@ export const LANDINGS_ES: Landing[] = [
   {
     path: '/desarrollo-web-queretaro',
     lang: 'es',
-    title: 'Desarrollo Web en Querétaro — Páginas y Sitios a Medida',
+    title: 'Desarrollo web en Querétaro desde $6,500',
     description:
       'Páginas web y sitios a medida en Querétaro: rápidos, con SEO local, WhatsApp y formulario medido en Google Analytics. Desde $6,500 MXN. Cotiza sin compromiso.',
     name: 'Desarrollo web en Querétaro',
@@ -98,6 +99,10 @@ export const LANDINGS_ES: Landing[] = [
     ],
     cases: ['corporativo-rios', 'la-pena-de-santiago', 'flyzz'],
     related: [
+      { href: '/paginas-web-para-restaurantes', label: 'Páginas web para restaurantes' },
+      { href: '/paginas-web-para-contadores-y-despachos', label: 'Páginas web para contadores y despachos' },
+      { href: '/paginas-web-para-empresas-industriales', label: 'Páginas web para empresas industriales' },
+      { href: '/tiendas-en-linea', label: 'Tiendas en línea' },
       { href: '/paginas-web-para-consultorios', label: 'Páginas web para consultorios' },
       { href: '/hosting-y-administracion-web', label: 'Hosting y administración web' },
       { href: '/sistemas-pos', label: 'Sistemas POS' },
@@ -112,7 +117,7 @@ export const LANDINGS_ES: Landing[] = [
   {
     path: '/soporte-it-queretaro',
     lang: 'es',
-    title: 'Soporte IT en Querétaro para PYMES y Oficinas',
+    title: 'Soporte IT en Querétaro para PYMES',
     description:
       'Soporte IT en Querétaro para PYMES: correo empresarial, dominios, respaldos, equipos y redes de oficina, más sistemas y sitios web. Cotiza un plan a tu medida.',
     name: 'Soporte IT en Querétaro',
@@ -211,7 +216,7 @@ export const LANDINGS_ES: Landing[] = [
   {
     path: '/hosting-y-administracion-web',
     lang: 'es',
-    title: 'Hosting y Administración Web — Mantenimiento de Sitios',
+    title: 'Hosting y mantenimiento de páginas web',
     description:
       'Hosting administrado y mantenimiento web: SSL, respaldos, actualizaciones de WordPress, monitoreo y cambios mensuales. Planes desde $800 MXN al mes.',
     name: 'Hosting y administración web',
@@ -292,7 +297,7 @@ export const LANDINGS_ES: Landing[] = [
   {
     path: '/paginas-web-para-consultorios',
     lang: 'es',
-    title: 'Páginas Web para Consultorios, Médicos y Dentistas',
+    title: 'Páginas web para consultorios y dentistas',
     description:
       'Páginas web para consultorios médicos, dentales y de psicología: citas por WhatsApp, cédula visible, aviso de privacidad y SEO local. Desde $6,500 MXN.',
     name: 'Páginas web para consultorios',
@@ -359,6 +364,7 @@ export const LANDINGS_ES: Landing[] = [
         a: 'Sí. En ese caso conviene un sitio de varias páginas, con un perfil por especialista y una sección por servicio.',
       },
     ],
+    demos: ['astro-dental-clinic', 'agenda'],
     related: [
       { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
       { href: '/sistemas', label: 'Sistema de reservas' },
@@ -372,7 +378,7 @@ export const LANDINGS_ES: Landing[] = [
   {
     path: '/sistemas-pos',
     lang: 'es',
-    title: 'Sistema POS para Negocios — Punto de Venta a Medida',
+    title: 'Sistema POS y punto de venta a la medida',
     description:
       'Sistema POS a medida para tiendas y restaurantes: ventas, inventario, cortes de caja y reportes. Sin mensualidades: el código es tuyo. Desde $18,000 MXN.',
     name: 'Sistemas POS',
@@ -428,7 +434,7 @@ export const LANDINGS_ES: Landing[] = [
       },
       {
         q: '¿Puedo ver una demo?',
-        a: 'Sí. Escríbenos por WhatsApp y te mostramos cómo funciona antes de cotizar.',
+        a: 'Sí, en esta página puedes abrir una demo y probarla sin registrarte. Si quieres ver algo específico de tu negocio, escríbenos por WhatsApp.',
       },
       {
         q: '¿Se puede usar en varias sucursales?',
@@ -440,6 +446,7 @@ export const LANDINGS_ES: Landing[] = [
       },
     ],
     cases: ['ordenar505'],
+    demos: ['punto-de-venta', 'crm', 'agenda'],
     related: [
       { href: '/sistemas', label: 'Todos nuestros sistemas' },
       { href: '/soporte-it-queretaro', label: 'Soporte IT en Querétaro' },
@@ -450,6 +457,7 @@ export const LANDINGS_ES: Landing[] = [
     serviceType: 'Desarrollo de sistema punto de venta',
     areaServed: ['México'],
   },
+  ...LANDINGS_GIRO,
 ]
 
 const EN_AREA = ['United States', 'Canada', 'Mexico', 'Latin America']
@@ -458,7 +466,7 @@ export const LANDINGS_EN: Landing[] = [
   {
     path: '/en',
     lang: 'en',
-    title: 'Revolution505 — Web Development Agency in Mexico',
+    title: 'Web Development Agency in Mexico',
     description:
       'Nearshore web development from Querétaro, Mexico: fast websites, WordPress maintenance and website migrations for US and Canadian businesses. Request a quote.',
     name: 'Revolution505 in English',
@@ -648,7 +656,7 @@ export const LANDINGS_EN: Landing[] = [
   {
     path: '/en/website-migration',
     lang: 'en',
-    title: 'Website Migration Service — Move Hosts Safely',
+    title: 'Website Migration Service',
     description:
       'Move your website or WordPress site to a new host without losing data: full backup, migration, SSL, DNS cut-over and verification. Request a quote.',
     name: 'Website migration',
