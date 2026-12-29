@@ -27,10 +27,10 @@ export default function HeroSection() {
         <div>
           <p className="text-[13px] font-medium text-accent md:text-sm">Estudio de desarrollo web en Querétaro</p>
           <h1 className="mt-2 font-display text-[2.6rem] leading-[1.02] text-text-primary text-balance md:mt-3 md:text-6xl lg:text-[4.25rem]">
-            Páginas web profesionales para hacer crecer tu negocio
+            Páginas web y sistemas para hacer crecer tu negocio
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted md:mt-5 md:text-lg">
-            Sitios rápidos y claros, listos para vender por WhatsApp. También tiendas en línea y sistemas a la medida.
+            Sitios rápidos y claros, listos para vender por WhatsApp. También tiendas en línea, puntos de venta, CRM y agendas a la medida.
           </p>
           <p className="mt-4 text-base text-text-primary md:mt-6 md:text-lg">
             Páginas web desde <strong className="font-semibold">{fmtMXN(PRECIO_DESDE)} MXN</strong>

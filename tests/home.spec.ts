@@ -33,7 +33,7 @@ test('HTML: un H1 claro, precio desde, portafolio primero, planes y FAQ con resp
   const html = await (await request.get('/')).text()
   const body = html.slice(html.indexOf('<div id="root">'))
   expect(body.match(/<h1/g)).toHaveLength(1)
-  expect(body).toMatch(/<h1[^>]*>Páginas web profesionales/)
+  expect(body).toMatch(/<h1[^>]*>Páginas web y sistemas/)
   expect(body).toContain('$6,500 MXN')
   expect(body).not.toContain('opacity:0')
   const order = ['inicio', 'portafolio', 'clientes', 'sistemas', 'precios', 'mini-preview', 'proceso', 'faq', 'contacto'].map((id) => body.indexOf(`id="${id}"`))
