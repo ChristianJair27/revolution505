@@ -63,6 +63,6 @@ test('home: sin video ni hls.js; las capturas usan WebP con tamaño declarado', 
   expect(urls.filter((u) => /hls|mux\.com|\.m3u8/.test(u))).toEqual([])
   await expect(page.locator('video')).toHaveCount(0)
   const sinTamano = await page.locator('main img').evaluateAll((imgs) =>
-    imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || !(i as HTMLImageElement).src.endsWith('.webp')).length)
+    imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || !new URL((i as HTMLImageElement).src).pathname.endsWith('.webp')).length)
   expect(sinTamano).toBe(0)
 })
