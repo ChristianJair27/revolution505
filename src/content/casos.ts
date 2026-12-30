@@ -63,7 +63,7 @@ export const CASOS: Caso[] = [
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Exportación estática'],
     liveUrl: 'https://flyzz.com.mx/',
     liveLabel: 'flyzz.com.mx',
-    image: '/assets/casos/flyzz.jpg',
+    image: '/assets/casos/flyzz.jpg?v=2',
     facts: [
       { label: 'Tipo', value: 'Sitio corporativo' },
       { label: 'Líneas', value: '3 servicios' },
@@ -94,7 +94,7 @@ export const CASOS: Caso[] = [
     stack: ['React', 'Vite', 'TypeScript'],
     liveUrl: 'https://xn--lapeadesantiago-1qb.com/',
     liveLabel: 'lapeñadesantiago.com',
-    image: '/assets/casos/la-pena-de-santiago.jpg',
+    image: '/assets/casos/la-pena-de-santiago.jpg?v=2',
     facts: [
       { label: 'Tipo', value: 'Sitio de restaurante' },
       { label: 'Sucursales', value: '2' },
@@ -219,7 +219,7 @@ export const CASOS: Caso[] = [
     stack: ['React', 'Vite', 'TypeScript', 'Node.js / Express', 'MySQL', 'Riot API', 'Electron', 'Coolify'],
     liveUrl: 'https://atakgg.revolution505.com/',
     liveLabel: 'atakgg.revolution505.com',
-    image: '/assets/casos/atak-gg.jpg',
+    image: '/assets/casos/atak-gg.jpg?v=2',
     facts: [
       { label: 'Tipo', value: 'Producto propio' },
       { label: 'Datos', value: 'Riot API oficial' },
@@ -282,7 +282,7 @@ export const CASOS: Caso[] = [
     stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'Docker'],
     liveUrl: 'https://lqc.revolution505.com/',
     liveLabel: 'lqc.revolution505.com',
-    image: '/assets/casos/lqc.jpg',
+    image: '/assets/casos/lqc.jpg?v=2',
     year: '2026',
     facts: [
       { label: 'Tipo', value: 'Proyecto propio' },
@@ -291,6 +291,36 @@ export const CASOS: Caso[] = [
       { label: 'Base', value: 'Supabase' },
     ],
     waText: 'Hola, vi el sitio de LQC en el portafolio de Revolution505 y me interesa un sitio con datos en vivo.',
+    service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
+  },
+  {
+    slug: 'rev505',
+    client: 'REV505 — Revolt Protocol Esports',
+    sector: 'Equipo de League of Legends de Querétaro (proyecto de Revolution505)',
+    kind: 'propio',
+    category: 'web',
+    title: 'Sitio oficial de un equipo de League of Legends',
+    summary:
+      'Sitio del equipo de esports de Revolution505: plantilla, resultados, patrocinadores y una página para postularse al equipo.',
+    context:
+      'REV505 es un equipo de League of Legends de Querétaro que compite en la LQC. Necesitaba un sitio con identidad propia donde la gente conociera a los jugadores, siguiera sus resultados y supiera cómo unirse o patrocinar.',
+    built: [
+      'Página del equipo con sus jugadores, roles y enlace a sus estadísticas en ATAK.GG.',
+      'Secciones de resultados, nosotros, patrocinadores y contacto.',
+      'Página para postularse al equipo y acceso directo a Discord.',
+      'Animaciones con botón para pausarlas.',
+    ],
+    stack: ['Sitio web', 'Datos de ATAK.GG', 'Discord'],
+    liveUrl: 'https://rev505.revolution505.com/',
+    liveLabel: 'rev505.revolution505.com',
+    image: '/assets/casos/rev505.jpg',
+    facts: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Juego', value: 'League of Legends' },
+      { label: 'Compite en', value: 'LQC' },
+      { label: 'Estado', value: 'En línea' },
+    ],
+    waText: 'Hola, vi el sitio de REV505 en el portafolio de Revolution505 y quiero un sitio para mi equipo o proyecto.',
     service: { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
   },
   {

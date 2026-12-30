@@ -36,11 +36,9 @@ const SISTEMAS: Sistema[] = [
     tagline: 'Control total de tu cocina y comedor',
     description: 'Sistema completo para restaurantes: cobro rápido, mesas en tiempo real, órdenes directas a cocina y reportes diarios. Todo desde una sola pantalla.',
     screenshots: [
-      '/assets/restaurante-dashboard.webp',
-      '/assets/restaurante-mesas.webp',
-      '/assets/restaurante-cocina.webp',
-      '/assets/restaurante-cobro.webp',
-      '/assets/restaurante-meseros-perfil.webp',
+      '/assets/casos/ordenar505-mesas.webp',
+      '/assets/casos/ordenar505-pedido.webp',
+      '/assets/casos/ordenar505-cocina.webp',
     ],
     features: [
       'Gestión de mesas en tiempo real',
@@ -61,10 +59,7 @@ const SISTEMAS: Sistema[] = [
     label: 'POS General',
     tagline: 'Inventario y ventas bajo control total',
     description: 'Punto de venta flexible para comercios, farmacias, papelerías y tiendas. Controla tu inventario, ventas y clientes desde un panel intuitivo.',
-    screenshots: [
-      '/assets/pos-atagg-dashboard.webp',
-      '/assets/pos-lqc-interface.webp',
-    ],
+    screenshots: ['/assets/casos/prevent.jpg'],
     features: [
       'Control de inventario en tiempo real',
       'Gestión de clientes y programa de puntos',
@@ -588,12 +583,10 @@ export default function SistemasSection() {
                 onChange={setSlideIdx}
               />
 
-              {/* Mockup label for CSS mockups */}
-              {!sistema.screenshots.length && (
-                <p className="mt-3 text-center text-[11px] text-muted">
-                  Ejemplo con datos ficticios. Demo disponible por WhatsApp
-                </p>
-              )}
+              {/* Las capturas y los mockups usan datos de ejemplo */}
+              <p className="mt-3 text-center text-[11px] text-muted">
+                {sistema.screenshots.length ? 'Pantallas con datos de ejemplo' : 'Ejemplo con datos ficticios'}. Demo disponible por WhatsApp
+              </p>
             </div>
 
             {/* ── RIGHT: System details ── */}

@@ -68,10 +68,10 @@ const FILTERS: { id: FilterType; label: string; emoji: string }[] = [
 // Floating card positions (for hero background)
 const FLOAT_CONFIG = [
   { src: '/assets/casos/amq-capacitaciones.jpg',  top: '8%',  left: '-2%',  delay: '0s',   anim: 'animate-float-up'   },
-  { src: '/assets/casos/flyzz.jpg',               top: '5%',  right: '-2%', delay: '1.5s', anim: 'animate-float-down' },
+  { src: '/assets/casos/flyzz.jpg?v=2',               top: '5%',  right: '-2%', delay: '1.5s', anim: 'animate-float-down' },
   { src: '/assets/casos/corporativo-rios.jpg',    top: '55%', left: '-3%',  delay: '3s',   anim: 'animate-float-down' },
-  { src: '/assets/casos/atak-gg.jpg',             top: '60%', right: '-3%', delay: '2.2s', anim: 'animate-float-up'   },
-  { src: '/assets/casos/la-pena-de-santiago.jpg', top: '30%', right: '-4%', delay: '0.8s', anim: 'animate-drift-x'    },
+  { src: '/assets/casos/atak-gg.jpg?v=2',             top: '60%', right: '-3%', delay: '2.2s', anim: 'animate-float-up'   },
+  { src: '/assets/casos/la-pena-de-santiago.jpg?v=2', top: '30%', right: '-4%', delay: '0.8s', anim: 'animate-drift-x'    },
 ]
 
 // ─────────────────────────────────────────────────────────────────────────────

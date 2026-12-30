@@ -8,12 +8,15 @@ interface Props {
   className?: string
 }
 
+/** Súbela al reemplazar capturas: el navegador las guarda 7 días con el mismo nombre. */
+const VERSION = '?v=2'
+
 export default function CasoImage({ slug, alt, sizes, priority, className = '' }: Props) {
   const base = `/assets/casos/${slug}`
   return (
     <img
-      src={`${base}-960.webp`}
-      srcSet={`${base}-480.webp 480w, ${base}-720.webp 720w, ${base}-960.webp 960w`}
+      src={`${base}-960.webp${VERSION}`}
+      srcSet={`${base}-480.webp${VERSION} 480w, ${base}-720.webp${VERSION} 720w, ${base}-960.webp${VERSION} 960w`}
       sizes={sizes}
       width={960}
       height={600}
