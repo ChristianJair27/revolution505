@@ -79,6 +79,31 @@ function Ctas({ landing }: { landing: Landing }) {
   )
 }
 
+function Titular({ text, accent }: { text: string; accent?: string }) {
+  if (!accent) return text
+  const [antes, despues] = text.split(accent)
+  return <>{antes}<span className="text-accent">{accent}</span>{despues}</>
+}
+
+function Chat({ chat }: { chat: NonNullable<Landing['chat']> }) {
+  return (
+    <figure className="w-full rounded-3xl border border-stroke bg-surface p-5">
+      <p className="text-center text-xs text-muted">{chat.hora}</p>
+      <ul className="mt-3 flex flex-col gap-3">
+        {chat.mensajes.map((m) => (
+          <li
+            key={m.texto}
+            className={`max-w-[85%] rounded-2xl px-4 py-3 text-base leading-snug text-text-primary ${m.de === 'agente' ? 'self-end rounded-br-sm bg-[#d8fdd2]' : 'self-start rounded-bl-sm bg-slate-100'}`}
+          >
+            <span className="sr-only">{m.de === 'agente' ? 'Agente: ' : 'Cliente: '}</span>{m.texto}
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-4 text-xs text-muted">Demo. Conversación simulada.</figcaption>
+    </figure>
+  )
+}
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="py-12 md:py-16 border-t border-stroke/60">
@@ -143,9 +168,10 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       )}
 
       {/* Hero */}
-      <header className="pb-12 md:pb-16">
+      <header className={`pb-12 md:pb-16 ${landing.chat ? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12' : ''}`}>
+        <div>
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">{landing.eyebrow}</p>
-        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{landing.h1}</h1>
+        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl"><Titular text={landing.h1} accent={landing.h1Accent} /></h1>
         <div className="mt-6 space-y-4 max-w-3xl">
           {landing.intro.map((p) => (
             <p key={p.slice(0, 24)} className="text-base text-muted leading-relaxed">{p}</p>
@@ -154,6 +180,8 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         <div className="mt-8">
           <Ctas landing={landing} />
         </div>
+        </div>
+        {landing.chat && <div className="mt-10 lg:mt-0"><Chat chat={landing.chat} /></div>}
       </header>
 
       <Section title={landing.problemsTitle}>

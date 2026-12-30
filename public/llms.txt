@@ -18,6 +18,8 @@ Precios publicados en pesos mexicanos (MXN) más IVA. El precio final se confirm
 - Sistema de reservas: desde $16,000 MXN.
 - Punto de venta (POS): desde $18,000 MXN.
 - CRM: desde $22,000 MXN.
+- Agente de IA para WhatsApp: desde $14,900 MXN de implementación y $2,490 MXN al mes; los mensajes que cobra Meta van aparte.
+- Automatización: desde $8,900 MXN por proceso.
 - Hosting y mantenimiento: desde $800 MXN al mes.
 
 Los planes web incluyen hosting y dominio .com.mx por 1 año.

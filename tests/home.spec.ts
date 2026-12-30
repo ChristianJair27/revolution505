@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { CASOS } from '../src/content/casos'
-import { FAQS, PLANES, SERVICIOS } from '../src/content/home'
+import { AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE, FAQS, PLANES, SERVICIOS } from '../src/content/home'
 
 // Home de conversión: lo que se ve en el HTML prerenderizado, el brief con mini preview y sus eventos.
 
@@ -69,6 +69,7 @@ test('llms.txt publicado, con los mismos precios que el sitio', async ({ request
   expect(res.headers()['content-type']).toContain('text/plain')
   const text = await res.text()
   for (const p of PLANES) expect(text).toContain(`$${p.price.toLocaleString('es-MX')} MXN`)
+  for (const n of [AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE]) expect(text).toContain(`$${n.toLocaleString('es-MX')} MXN`)
   for (const c of CASOS) expect(text).toContain(`/portafolio/${c.slug}`)
 })
 

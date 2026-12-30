@@ -105,6 +105,12 @@ export const SISTEMAS: SistemaPrecio[] = [
 
 export const MANTENIMIENTO_DESDE = 800
 
+// Agente de WhatsApp y automatización (30-dic-2026). Christian delegó la decisión del precio.
+// Si cambian, actualizar también public/llms.txt (hay prueba).
+export const AGENTE_DESDE = 14_900
+export const AGENTE_MES_DESDE = 2_490
+export const AUTOMATIZACION_DESDE = 8_900
+
 export const CONDICIONES: Item[] = [
   { title: 'IVA', text: 'Los precios están en pesos mexicanos más IVA.' },
   { title: 'Forma de pago', text: 'Anticipo del 50 % para empezar. El plan de pagos va en la propuesta escrita.' },

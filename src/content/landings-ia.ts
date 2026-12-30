@@ -1,9 +1,9 @@
+import { AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE, fmtMXN } from './home'
 import type { Landing } from './types'
 
 // Agente de IA para WhatsApp y automatización (30-dic-2026).
 // Enfoque: el agente conectado a la operación del negocio, no un chatbot suelto.
-// PENDIENTE-CHRISTIAN: precio del agente (implementación y mensualidad) y de la automatización por proceso.
-// Mientras no los confirme se publica "A cotizar". Los demás precios son los de home.ts.
+// Todos los precios salen de home.ts. El titular del agente repite el del anuncio de Rosaura.
 // No hay clientes con agente: no decir que los hay. Los casos enlazados son sitios y sistemas.
 
 const AREA = ['Querétaro', 'México']
@@ -17,9 +17,19 @@ export const LANDINGS_IA: Landing[] = [
       'Agente de IA para WhatsApp conectado a tu agenda, inventario o CRM: contesta, registra el pedido o la cita y avisa a tu equipo. Prueba la demo y cotiza.',
     name: 'Agente de IA para WhatsApp',
     eyebrow: 'WhatsApp · Inteligencia artificial',
-    h1: 'Un agente de IA para WhatsApp que contesta y también hace el trabajo',
+    h1: 'Agente de IA para WhatsApp: tu negocio contesta aunque tú no estés',
+    h1Accent: 'tu negocio contesta',
+    chat: {
+      hora: '11:40 p. m.',
+      mensajes: [
+        { de: 'cliente', texto: 'Hola, ¿tienen cita mañana?' },
+        { de: 'agente', texto: 'Sí, a las 10:00 o a las 12:00. ¿Cuál te aparto?' },
+        { de: 'cliente', texto: 'A las 10, porfa' },
+        { de: 'agente', texto: 'Listo, quedó agendada.' },
+      ],
+    },
     intro: [
-      'Un agente de IA para WhatsApp es un asistente que entiende lo que escribe tu cliente, consulta la información de tu negocio y completa una tarea: aparta una cita, levanta un pedido o registra un prospecto.',
+      'Es un asistente que entiende lo que escribe tu cliente, consulta la información de tu negocio y completa una tarea: aparta una cita, levanta un pedido o registra un prospecto.',
       'Contestar rápido es solo la mitad. Si después alguien tiene que copiar el pedido a una libreta, el problema sigue ahí. Por eso conectamos el agente con el sistema donde ya trabajas, o construimos el que te falta.',
     ],
     problemsTitle: 'Lo que un chatbot suelto no resuelve',
@@ -29,11 +39,11 @@ export const LANDINGS_IA: Landing[] = [
       { title: 'Nadie ve qué pasó', text: 'Sin registro, no sabes cuántos preguntaron, cuántos compraron ni a quién falta darle seguimiento.' },
     ],
     flow: {
-      title: 'Un mensaje, de principio a fin',
+      title: 'Qué pasa detrás de esa conversación',
       intro: 'Ejemplo de cómo trabajaría en un consultorio. Los datos son ficticios.',
       steps: [
-        { who: 'Tu cliente', title: '“¿Tienen cita el jueves en la tarde?”', text: 'Escribe a tu WhatsApp de siempre, a la hora que sea.' },
-        { who: 'El agente', title: 'Consulta tu agenda', text: 'Ve los espacios libres y ofrece las 16:30 o las 18:00.' },
+        { who: 'Tu cliente', title: '“¿Tienen cita mañana?”', text: 'Escribe a tu WhatsApp de siempre, a la hora que sea.' },
+        { who: 'El agente', title: 'Consulta tu agenda', text: 'Ve los espacios libres y ofrece las 10:00 o las 12:00.' },
         { who: 'Tu sistema', title: 'Guarda la cita', text: 'Queda con nombre, teléfono y motivo. Nadie la captura.' },
         { who: 'Tu equipo', title: 'Recibe el aviso', text: 'Y toma la conversación cuando el caso necesita a una persona.' },
       ],
@@ -64,14 +74,14 @@ export const LANDINGS_IA: Landing[] = [
       { title: 'Lo activamos', text: 'Empieza con los temas acordados y se ajusta con conversaciones reales.' },
     ],
     prices: [
-      { label: 'Agente conectado', value: 'A cotizar', note: 'Depende de las tareas que resuelve y de los sistemas que conecta.' },
+      { label: 'Agente conectado', value: `Desde ${fmtMXN(AGENTE_DESDE)} MXN`, note: `Implementación, más ${fmtMXN(AGENTE_MES_DESDE)} MXN al mes de operación. Los mensajes que cobra Meta van aparte.` },
       { label: 'Sistema de reservas', value: 'Desde $16,000 MXN', note: 'Si todavía no tienes una agenda a la cual conectarlo.' },
       { label: 'CRM', value: 'Desde $22,000 MXN', note: 'Si quieres dar seguimiento a cada prospecto en un solo lugar.' },
     ],
     faqs: [
       {
         q: '¿Cuánto cuesta un agente de IA para WhatsApp?',
-        a: 'Se cotiza según lo que va a resolver y los sistemas que conecta. El costo tiene tres partes: la implementación, una mensualidad de operación y el consumo de WhatsApp, que Meta cobra aparte. Recibes las tres por escrito antes de empezar.',
+        a: `Desde ${fmtMXN(AGENTE_DESDE)} MXN de implementación y ${fmtMXN(AGENTE_MES_DESDE)} MXN al mes, más IVA. El precio final depende de las tareas que resuelve, los sistemas que conecta y el volumen de conversaciones. Los mensajes que cobra Meta van aparte. Recibes todo por escrito antes de empezar.`,
       },
       {
         q: '¿Meta cobra por los mensajes?',
@@ -114,7 +124,7 @@ export const LANDINGS_IA: Landing[] = [
     h1: 'Automatización de procesos para que tu equipo deje de capturar lo mismo dos veces',
     intro: [
       'Automatizar un proceso es hacer que un dato se capture una sola vez y llegue solo a donde se necesita: del formulario al CRM, del pedido al inventario, de la venta al reporte.',
-      'Empezamos por una tarea concreta, la que más tiempo quita, y la dejamos funcionando antes de pasar a la siguiente. Conectamos lo que ya usas y construimos solo lo que falta.',
+      'Automatizamos por partes. Empezamos por una tarea concreta, la que más tiempo quita, y la dejamos funcionando antes de pasar a la siguiente. Conectamos lo que ya usas y construimos solo lo que falta.',
     ],
     problemsTitle: 'Señales de que conviene automatizar',
     problems: [
@@ -148,14 +158,14 @@ export const LANDINGS_IA: Landing[] = [
       { title: 'Lo dejamos en marcha', text: 'Con capacitación y avisos por si algo falla.' },
     ],
     prices: [
-      { label: 'Automatización por proceso', value: 'A cotizar', note: 'Depende de los pasos, los sistemas que se conectan y el volumen.' },
+      { label: 'Automatización por proceso', value: `Desde ${fmtMXN(AUTOMATIZACION_DESDE)} MXN`, note: 'Depende de los pasos, los sistemas que se conectan y el volumen.' },
       { label: 'Punto de venta', value: 'Desde $18,000 MXN', note: 'Si el proceso empieza en caja: ventas, inventario y reportes.' },
       { label: 'CRM', value: 'Desde $22,000 MXN', note: 'Si lo que se pierde es el seguimiento a clientes.' },
     ],
     faqs: [
       {
         q: '¿Cuánto cuesta automatizar un proceso?',
-        a: 'Se cotiza por proceso, según cuántos pasos tiene y qué sistemas hay que conectar. Recibes alcance, precio y plazo por escrito antes de empezar. Algunas herramientas de terceros cobran su propia mensualidad, y te lo indicamos en la propuesta.',
+        a: `Desde ${fmtMXN(AUTOMATIZACION_DESDE)} MXN más IVA por proceso, según cuántos pasos tiene y qué sistemas hay que conectar. Recibes alcance, precio y plazo por escrito antes de empezar. Algunas herramientas de terceros cobran su propia mensualidad, y te lo indicamos en la propuesta.`,
       },
       {
         q: '¿Tengo que cambiar los sistemas que ya uso?',

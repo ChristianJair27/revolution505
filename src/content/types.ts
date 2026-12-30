@@ -29,6 +29,10 @@ export interface Landing {
   name: string
   eyebrow: string
   h1: string
+  /** Parte del h1 que va en azul (una por titular, manual de imagen). */
+  h1Accent?: string
+  /** Conversación simulada junto al titular; siempre etiquetada como Demo. */
+  chat?: { hora: string; mensajes: { de: 'cliente' | 'agente'; texto: string }[] }
   intro: string[]
   problemsTitle: string
   problems: Item[]

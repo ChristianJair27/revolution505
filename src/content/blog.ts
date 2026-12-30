@@ -2,6 +2,7 @@
 // routes.ts genera /blog/<slug>, el sitemap y el JSON-LD; App.tsx la monta con ArticuloPage.
 // Reglas: datos con fuente y fecha de consulta, sin métricas ni clientes inventados.
 
+import { AGENTE_DESDE, AGENTE_MES_DESDE, fmtMXN } from './home'
 import type { Faq } from './types'
 
 export interface Bloque {
@@ -35,7 +36,7 @@ export const ARTICULOS: Articulo[] = [
     h1: 'Cuánto cuesta un agente de IA para WhatsApp en México',
     description:
       'Qué se paga en un agente de IA para WhatsApp: implementación, mensualidad y consumo de Meta. Rangos publicados en México y qué preguntar antes de contratar.',
-    fecha: '2027-01-06',
+    fecha: '2026-12-30',
     categoria: 'Agentes de IA',
     resumen:
       'En México, los proveedores que revisamos publican implementaciones de $2,500 a $35,900 MXN y mensualidades de $1,500 a $4,500 MXN. Casi nunca se comparan igual: unos cobran todo al inicio, otros una mensualidad, y el consumo de WhatsApp suele ir aparte.',
@@ -52,7 +53,7 @@ export const ARTICULOS: Articulo[] = [
       {
         h2: 'Rangos que se publican en México',
         parrafos: [
-          'Revisamos páginas de proveedores con precio a la vista el 30 de diciembre de 2026: tres proveedores. Es una muestra pequeña, útil para ubicarse, no un estudio de mercado.',
+          'Revisamos páginas de proveedores con precio a la vista el 30 de diciembre de 2026. Son tres proveedores: una muestra pequeña, útil para ubicarse, no un estudio de mercado.',
         ],
         tabla: {
           columnas: ['Modelo de cobro', 'Implementación', 'Mensualidad'],
@@ -96,6 +97,7 @@ export const ARTICULOS: Articulo[] = [
         h2: '¿Te conviene?',
         parrafos: [
           'Conviene cuando recibes muchas preguntas parecidas, pierdes ventas por contestar tarde o alguien pasa horas copiando datos del chat. Si recibes pocos mensajes al día, la app gratuita de WhatsApp Business con respuestas rápidas puede ser suficiente por ahora.',
+          `En Revolution505, un agente conectado a tu sistema empieza en ${fmtMXN(AGENTE_DESDE)} MXN de implementación y ${fmtMXN(AGENTE_MES_DESDE)} MXN al mes, más IVA. Los mensajes que cobra Meta van aparte.`,
         ],
       },
     ],
