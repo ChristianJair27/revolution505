@@ -5,10 +5,11 @@
 // Para agregar una página: créala en App.tsx y agrega aquí su entrada.
 // ============================================================================
 
+import { ARTICULOS } from '../content/blog'
 import { CASOS } from '../content/casos'
 import { LANDINGS } from '../content/landings'
 import type { Lang } from '../content/types'
-import { casoSchema, homeSchema, landingSchema, pageSchema } from './schema'
+import { articuloSchema, casoSchema, homeSchema, landingSchema, pageSchema } from './schema'
 
 export const SITE_URL = 'https://revolution505.com'
 export const SITE_NAME = 'Revolution505'
@@ -100,6 +101,15 @@ export const routes: RouteMeta[] = [
     priority: 0.8,
     sources: ['src/pages/redesign/RevisaTuSitioPage.tsx', 'public/api/check.php'],
   },
+  {
+    path: '/blog',
+    title: 'Blog de páginas web, sistemas e IA',
+    description:
+      'Guías claras sobre costos de páginas web, sistemas, automatización y agentes de IA para negocios en México, con fuentes y precios para comparar.',
+    changefreq: 'weekly',
+    priority: 0.7,
+    sources: ['src/content/blog.ts', 'src/pages/redesign/BlogPage.tsx'],
+  },
 ]
 
 // Páginas principales: ruta de navegación para Google (el home y las landings traen su propio JSON-LD)
@@ -113,7 +123,7 @@ routes.push(
     description: l.description,
     changefreq: 'monthly' as const,
     priority: l.path === '/en' ? 0.8 : 0.7,
-    sources: ['src/content/landings.ts', 'src/content/landings-giro.ts', 'src/pages/redesign/LandingPage.tsx'],
+    sources: ['src/content/landings.ts', 'src/content/landings-giro.ts', 'src/content/landings-ia.ts', 'src/pages/redesign/LandingPage.tsx'],
     lang: l.lang,
     alternate: l.alternate,
     jsonLd: landingSchema(l),
@@ -137,6 +147,19 @@ routes.push(
     priority: 0.6,
     sources: ['src/content/casos.ts', 'src/pages/redesign/CasoPage.tsx'],
     jsonLd: casoSchema(c),
+  })),
+)
+
+// Artículos del blog — contenido en src/content/blog.ts
+routes.push(
+  ...ARTICULOS.map((a) => ({
+    path: `/blog/${a.slug}`,
+    title: a.title,
+    description: a.description,
+    changefreq: 'monthly' as const,
+    priority: 0.6,
+    sources: ['src/content/blog.ts', 'src/pages/redesign/ArticuloPage.tsx'],
+    jsonLd: articuloSchema(a),
   })),
 )
 

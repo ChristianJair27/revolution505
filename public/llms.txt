@@ -32,6 +32,8 @@ Los planes web incluyen hosting y dominio .com.mx por 1 año.
 - [Páginas web para consultorios](https://revolution505.com/paginas-web-para-consultorios): sitios para profesionales de la salud.
 - [Sistemas a la medida](https://revolution505.com/sistemas): punto de venta, reservas y CRM.
 - [Sistemas POS](https://revolution505.com/sistemas-pos): punto de venta para tiendas y restaurantes.
+- [Agente de IA para WhatsApp](https://revolution505.com/agente-ia-whatsapp): contesta y registra citas, pedidos y prospectos en el sistema del negocio.
+- [Automatización de procesos](https://revolution505.com/automatizacion): pedidos, cotizaciones, recordatorios y reportes conectados.
 - [Hosting y administración web](https://revolution505.com/hosting-y-administracion-web): respaldos, actualizaciones y cambios.
 - [Soporte IT en Querétaro](https://revolution505.com/soporte-it-queretaro): soporte para PYMES y oficinas.
 
@@ -57,6 +59,10 @@ Los planes web incluyen hosting y dominio .com.mx por 1 año.
 - [Agenda de citas](https://revolution505.com/demos/agenda)
 - [CRM de ventas](https://revolution505.com/demos/crm)
 - [Asistente de WhatsApp](https://revolution505.com/demos/asistente)
+
+## Blog
+
+- [Cuánto cuesta un agente de IA para WhatsApp en México](https://revolution505.com/blog/cuanto-cuesta-agente-ia-whatsapp): partes del costo, rangos publicados y preguntas antes de contratar.
 
 ## Más información
 

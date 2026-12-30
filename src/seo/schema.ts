@@ -1,3 +1,4 @@
+import type { Articulo } from '../content/blog'
 import { CASOS, casoShortName } from '../content/casos'
 import { DEFINICION, FAQS, SERVICIOS } from '../content/home'
 import type { Caso, Faq, Landing } from '../content/types'
@@ -133,6 +134,35 @@ export function casoSchema(c: Caso): JsonLd {
         { name: 'Inicio', path: '/' },
         { name: 'Portafolio', path: '/portafolio' },
         { name: c.client, path },
+      ]),
+    ],
+  }
+}
+
+export function articuloSchema(a: Articulo): JsonLd {
+  const path = `/blog/${a.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${abs(path)}#post`,
+        headline: a.h1,
+        description: a.description,
+        url: abs(path),
+        mainEntityOfPage: abs(path),
+        image: `${SITE}/assets/og-revolution505.png`,
+        datePublished: a.fecha,
+        inLanguage: 'es-MX',
+        author: { '@id': `${SITE}/#org` },
+        publisher: { '@id': `${SITE}/#org` },
+        citation: a.fuentes.map((f) => f.url),
+      },
+      faqPage(a.faqs),
+      breadcrumb([
+        { name: 'Inicio', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: a.title, path },
       ]),
     ],
   }

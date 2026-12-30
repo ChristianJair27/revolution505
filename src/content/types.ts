@@ -32,6 +32,9 @@ export interface Landing {
   intro: string[]
   problemsTitle: string
   problems: Item[]
+  /** Ejemplo de punta a punta, siempre con datos ficticios. */
+  flow?: { title: string; intro: string; steps: { who: string; title: string; text: string }[] }
+  compare?: { title: string; columns: [string, string]; rows: { label: string; values: [string, string] }[] }
   servicesTitle: string
   services: Item[]
   steps: Item[]
@@ -40,6 +43,8 @@ export interface Landing {
   faqs: Faq[]
   /** Demos para probar (slugs de demos.ts); siempre de negocios ficticios. */
   demos?: string[]
+  demosTitle?: string
+  demosNote?: string
   /** Casos de estudio relacionados (slugs de casos.ts). */
   cases?: string[]
   related: { href: string; label: string }[]

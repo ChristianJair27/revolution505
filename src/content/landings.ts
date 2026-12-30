@@ -1,4 +1,5 @@
 import { LANDINGS_GIRO } from './landings-giro'
+import { LANDINGS_IA } from './landings-ia'
 import type { Landing } from './types'
 
 // Landings de servicio. Español: con precios "desde" (planes publicados en /precios y /sistemas).
@@ -449,6 +450,7 @@ export const LANDINGS_ES: Landing[] = [
     demos: ['punto-de-venta', 'crm', 'agenda'],
     related: [
       { href: '/sistemas', label: 'Todos nuestros sistemas' },
+      { href: '/automatizacion', label: 'Automatización de procesos' },
       { href: '/soporte-it-queretaro', label: 'Soporte IT en Querétaro' },
       { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
       { href: '/contacto', label: 'Contacto' },
@@ -458,6 +460,7 @@ export const LANDINGS_ES: Landing[] = [
     areaServed: ['México'],
   },
   ...LANDINGS_GIRO,
+  ...LANDINGS_IA,
 ]
 
 const EN_AREA = ['United States', 'Canada', 'Mexico', 'Latin America']

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { LANDINGS, LANDINGS_EN } from '../src/content/landings'
+import { ARTICULOS } from '../src/content/blog'
 import { CASOS } from '../src/content/casos'
 import { DEMOS, SISTEMAS_DEMO } from '../src/content/demos'
 import { routes } from '../src/seo/routes'
@@ -29,6 +30,21 @@ for (const l of LANDINGS) {
     for (const r of l.related) expect(html).toContain(`href="${r.href}"`)
   })
 }
+
+test('blog: índice, artículo con BlogPosting, FAQ visible, fuentes y llms.txt', async ({ request }) => {
+  const indice = await (await request.get('/blog')).text()
+  const llms = await (await request.get('/llms.txt')).text()
+  for (const a of ARTICULOS) {
+    const path = `/blog/${a.slug}`
+    expect(indice).toContain(`href="${path}"`)
+    expect(llms).toContain(path)
+    const html = await (await request.get(path)).text()
+    const post = jsonLdBlocks(html).flatMap((j) => j['@graph'] ?? [j]).find((g) => g['@type'] === 'BlogPosting')
+    expect(post.datePublished).toBe(a.fecha)
+    for (const f of a.faqs) expect(html).toContain(f.a)
+    for (const f of a.fuentes) expect(html).toContain(`href="${f.url}"`)
+  }
+})
 
 test('páginas EN: sin precios y con "Request a quote"', async ({ request }) => {
   for (const l of LANDINGS_EN) {
@@ -98,7 +114,7 @@ test('navegación SPA a una landing EN actualiza lang y hreflang', async ({ page
 test('sin scroll horizontal en landings y casos', async ({ page }) => {
   await blockThirdParties(page)
   const vw = page.viewportSize()!.width
-  for (const path of ['/desarrollo-web-queretaro', '/en/web-development-nearshore-mexico', '/portafolio/amq-capacitaciones']) {
+  for (const path of ['/desarrollo-web-queretaro', '/agente-ia-whatsapp', '/automatizacion', '/blog', `/blog/${ARTICULOS[0].slug}`, '/en/web-development-nearshore-mexico', '/portafolio/amq-capacitaciones']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     const scroll = await page.evaluate(() => document.documentElement.scrollWidth)

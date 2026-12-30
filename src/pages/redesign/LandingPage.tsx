@@ -167,6 +167,49 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         </div>
       </Section>
 
+      {landing.flow && (
+        <Section title={landing.flow.title}>
+          <p className="-mt-4 mb-8 text-base text-muted leading-relaxed">{landing.flow.intro}</p>
+          <ol className="grid md:grid-cols-4 rounded-2xl border border-stroke bg-surface divide-y md:divide-y-0 md:divide-x divide-stroke">
+            {landing.flow.steps.map((s) => (
+              <li key={s.title} className="p-6">
+                <p className="text-sm font-semibold text-accent">{s.who}</p>
+                <h3 className="text-lg font-semibold text-text-primary leading-snug mt-2">{s.title}</h3>
+                <p className="text-sm text-muted leading-relaxed mt-2">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
+      {landing.compare && (
+        <Section title={landing.compare.title}>
+          <div className="rounded-2xl border border-stroke bg-surface overflow-hidden">
+            <table className="w-full text-left text-sm">
+              <thead className="hidden md:table-header-group">
+                <tr>
+                  <td className="px-6 py-4" />
+                  <th scope="col" className="px-6 py-4 font-semibold text-muted">{landing.compare.columns[0]}</th>
+                  <th scope="col" className="px-6 py-4 font-semibold text-accent">{landing.compare.columns[1]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {landing.compare.rows.map((r) => (
+                  <tr key={r.label} className="block md:table-row border-t border-stroke first:border-t-0 md:first:border-t p-5 md:p-0 align-top">
+                    <th scope="row" className="block md:table-cell md:px-6 md:py-4 font-semibold text-text-primary">{r.label}</th>
+                    {r.values.map((v, i) => (
+                      <td key={i} className={`block md:table-cell mt-2 md:mt-0 md:px-6 md:py-4 ${i === 1 ? 'text-text-primary' : 'text-muted'}`}>
+                        <span className="md:hidden font-semibold">{landing.compare?.columns[i]}: </span>{v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      )}
+
       <Section title={landing.servicesTitle}>
         <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
           {landing.services.map((s) => (
@@ -205,7 +248,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       )}
 
       {demos.length > 0 && (
-        <Section title="Pruébalo antes de cotizar">
+        <Section title={landing.demosTitle ?? 'Pruébalo antes de cotizar'}>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {demos.map((d) => (
               <a
@@ -227,7 +270,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
               </a>
             ))}
           </div>
-          <p className="text-xs text-muted mt-4">Los negocios de las demos son ficticios.</p>
+          <p className="text-xs text-muted mt-4">{landing.demosNote ?? 'Los negocios de las demos son ficticios.'}</p>
         </Section>
       )}
 

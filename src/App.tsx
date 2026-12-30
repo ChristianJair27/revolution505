@@ -17,8 +17,11 @@ import NotFoundPage   from './pages/redesign/NotFoundPage'
 import LandingPage    from './pages/redesign/LandingPage'
 import CasoPage       from './pages/redesign/CasoPage'
 import RevisaTuSitioPage from './pages/redesign/RevisaTuSitioPage'
+import BlogPage       from './pages/redesign/BlogPage'
+import ArticuloPage   from './pages/redesign/ArticuloPage'
 import { LANDINGS_ES, LANDINGS_EN } from './content/landings'
 import { CASOS }      from './content/casos'
+import { ARTICULOS }  from './content/blog'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Google Ads: registra page view en cada cambio de ruta (SPA)
@@ -102,6 +105,12 @@ export function AppRoutes() {
         {/* Casos de estudio (src/content/casos.ts) */}
         {CASOS.map(c => (
           <Route key={c.slug} path={`/portafolio/${c.slug}`} element={<Shell><CasoPage caso={c} /></Shell>} />
+        ))}
+
+        {/* Blog (src/content/blog.ts) */}
+        <Route path="/blog" element={<Shell><BlogPage /></Shell>} />
+        {ARTICULOS.map(a => (
+          <Route key={a.slug} path={`/blog/${a.slug}`} element={<Shell><ArticuloPage articulo={a} /></Shell>} />
         ))}
 
         {/* 404 — prerenderizado como dist/404.html */}

@@ -72,6 +72,7 @@ export const LANDINGS_GIRO: Landing[] = [
     cases: ['la-pena-de-santiago', 'ordenar505'],
     demos: ['astro-restaurant', 'punto-de-venta', 'asistente'],
     related: [
+      { href: '/agente-ia-whatsapp', label: 'Agente de IA para WhatsApp' },
       { href: '/sistemas-pos', label: 'Sistemas POS' },
       { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
       { href: '/tiendas-en-linea', label: 'Tiendas en línea' },
@@ -135,6 +136,7 @@ export const LANDINGS_GIRO: Landing[] = [
     ],
     demos: ['tienda', 'asistente', 'crm'],
     related: [
+      { href: '/agente-ia-whatsapp', label: 'Agente de IA para WhatsApp' },
       { href: '/precios', label: 'Precios y planes' },
       { href: '/sistemas-pos', label: 'Sistemas POS' },
       { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
@@ -261,6 +263,7 @@ export const LANDINGS_GIRO: Landing[] = [
     cases: ['amq-sitio-web', 'amq-capacitaciones'],
     demos: ['astro-industrial-b2b', 'crm'],
     related: [
+      { href: '/automatizacion', label: 'Automatización de procesos' },
       { href: '/soporte-it-queretaro', label: 'Soporte IT en Querétaro' },
       { href: '/sistemas', label: 'Sistemas a la medida' },
       { href: '/desarrollo-web-queretaro', label: 'Desarrollo web en Querétaro' },
