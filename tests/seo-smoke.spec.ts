@@ -85,10 +85,14 @@ test('formulario: generate_lead solo al éxito del servidor', async ({ page }) =
   await page.goto('/contacto')
   await page.waitForLoadState('networkidle')
   const form = page.locator('form').first()
+  // Vacío: marca cada campo y lleva el foco al primero.
+  await form.locator('button[type="submit"]').click()
+  await expect(page.locator('#lead-name')).toBeFocused()
+  await expect(form.locator('[aria-invalid="true"]')).toHaveCount(3)
+
   await page.fill('#lead-name', 'Prueba Playwright')
-  await page.fill('#lead-email', 'prueba@example.com')
   await page.fill('#lead-phone', '4420000000')
-  await form.getByRole('button', { name: 'Sistema POS' }).click()
+  await page.selectOption('#lead-need', 'Sistema POS')
 
   await form.locator('button[type="submit"]').click()
   await expect(page.getByText('x', { exact: true })).toBeVisible()

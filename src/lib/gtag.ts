@@ -68,7 +68,7 @@ export function trackSpaPageView(): void {
 }
 
 /** Meta Pixel estándar (Contact, Lead). */
-function trackMeta(event: 'Contact' | 'Lead', params: EventParams): void {
+export function trackMeta(event: 'Contact' | 'Lead', params: EventParams): void {
   if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
     window.fbq('track', event, params)
   }
@@ -118,7 +118,7 @@ function ctaLocation(anchor: HTMLAnchorElement, section: string): string {
   if (anchor.dataset.cta) return anchor.dataset.cta
   if (anchor.getAttribute('href') === WA.floating) return 'flotante'
   // Sin sección con id: la página donde está el botón, p. ej. "pagina:/tiendas-en-linea"
-  return section === 'root' || section === 'unknown' ? `pagina:${window.location.pathname}` : section
+  return ['root', 'contenido', 'unknown'].includes(section) ? `pagina:${window.location.pathname}` : section
 }
 
 /**

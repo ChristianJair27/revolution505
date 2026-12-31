@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/Logorevazul.ico" />
 
     <!-- Primary Meta Tags -->
-    <title>Páginas web en Querétaro desde $6,500 MXN | Revolution505</title>
-    <meta name="title"       content="Páginas web en Querétaro desde $6,500 MXN | Revolution505" />
-    <meta name="description" content="Páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero. Portafolio real y precios claros. Cotiza por WhatsApp." />
+    <title>Páginas web y agentes de IA en México | Revolution505</title>
+    <meta name="title"       content="Páginas web y agentes de IA en México | Revolution505" />
+    <meta name="description" content="Páginas web desde $6,500 + IVA, sistemas y agentes de IA para WhatsApp. Estudio en Querétaro, para todo México." />
     <meta name="keywords"    content="desarrollo web querétaro, páginas web México, agencia digital LATAM, sistemas POS, CRM, e-commerce, desarrollo web remoto" />
     <meta name="robots"      content="index, follow" />
     <meta name="language"    content="Spanish" />
@@ -26,8 +26,8 @@
     <meta property="og:url"         content="https://revolution505.com/" />
     <meta property="og:site_name"   content="Revolution505" />
     <meta property="og:locale"      content="es_MX" />
-    <meta property="og:title"       content="Páginas web en Querétaro desde $6,500 MXN | Revolution505" />
-    <meta property="og:description" content="Páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero. Portafolio real y precios claros. Cotiza por WhatsApp." />
+    <meta property="og:title"       content="Páginas web y agentes de IA en México | Revolution505" />
+    <meta property="og:description" content="Páginas web desde $6,500 + IVA, sistemas y agentes de IA para WhatsApp. Estudio en Querétaro, para todo México." />
     <meta property="og:image"       content="https://revolution505.com/assets/og-revolution505.png" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
@@ -36,8 +36,8 @@
     <!-- Twitter / X -->
     <meta name="twitter:card"        content="summary_large_image" />
     <meta name="twitter:site"        content="@revolution505mx" />
-    <meta name="twitter:title"       content="Páginas web en Querétaro desde $6,500 MXN | Revolution505" />
-    <meta name="twitter:description" content="Páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero. Portafolio real y precios claros. Cotiza por WhatsApp." />
+    <meta name="twitter:title"       content="Páginas web y agentes de IA en México | Revolution505" />
+    <meta name="twitter:description" content="Páginas web desde $6,500 + IVA, sistemas y agentes de IA para WhatsApp. Estudio en Querétaro, para todo México." />
     <meta name="twitter:image"       content="https://revolution505.com/assets/og-revolution505.png" />
 
     <!-- Performance: preconnect for external resources -->
@@ -112,7 +112,16 @@
       gtag('js', new Date());
       // send_page_view: false → React Router maneja los page views de cada ruta
       gtag('config', '%VITE_ADS_ID%', { send_page_view: false });
-      gtag('config', '%VITE_GA4_ID%', { send_page_view: false });
+      // Visitas del equipo: abrir una vez revolution505.com/?equipo=1 en cada dispositivo (?equipo=0 lo quita).
+      // GA4 las descarta con el filtro "Internal Traffic" (traffic_type=internal), sin depender de la IP.
+      var equipo = false;
+      try {
+        var marca = new URLSearchParams(location.search).get('equipo');
+        if (marca === '1') localStorage.setItem('r505_equipo', '1');
+        if (marca === '0') localStorage.removeItem('r505_equipo');
+        equipo = localStorage.getItem('r505_equipo') === '1';
+      } catch (e) { /* almacenamiento bloqueado */ }
+      gtag('config', '%VITE_GA4_ID%', equipo ? { send_page_view: false, traffic_type: 'internal' } : { send_page_view: false });
 
       // Meta Pixel (ID 1806980987041975): cola oficial de fbq; el script se inserta abajo
       !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?

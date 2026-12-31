@@ -50,7 +50,7 @@ export function homeSchema(): JsonLd {
       },
       ...SERVICIOS.map((s) => ({
         '@type': 'Service',
-        '@id': `${SITE}/#servicio-${s.icon}`,
+        '@id': `${SITE}/#servicio-${s.id}`,
         name: s.title,
         description: s.text,
         url: abs(s.href),
@@ -58,13 +58,12 @@ export function homeSchema(): JsonLd {
         areaServed: [{ '@type': 'City', name: 'Querétaro' }, { '@type': 'Country', name: 'México' }],
         offers: {
           '@type': 'Offer',
-          url: abs('/precios'),
+          url: abs(s.href),
           priceSpecification: {
-            '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification',
+            '@type': 'PriceSpecification',
             minPrice: s.price,
             priceCurrency: 'MXN',
             valueAddedTaxIncluded: false,
-            ...(s.unit ? { unitCode: 'MON' } : {}),
           },
         },
       })),

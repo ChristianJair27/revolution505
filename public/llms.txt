@@ -1,6 +1,6 @@
 # Revolution505
 
-> Revolution505 es un estudio de desarrollo web en Querétaro que crea páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero.
+> Revolution505 es un estudio de software en Querétaro que crea páginas web, agentes de IA para WhatsApp y sistemas a la medida para negocios de todo México.
 
 - Nombre: Revolution505 Tech Solutions
 - Ubicación: Querétaro, Querétaro, México. Atención a distancia en todo México y el extranjero.
@@ -16,7 +16,8 @@ Precios publicados en pesos mexicanos (MXN) más IVA. El precio final se confirm
 - Plan Profesional, sitio de hasta 5 páginas: $12,500 MXN, 10 a 15 días hábiles.
 - Plan Premium, hasta 12 páginas con tienda en línea o reservas: $22,500 MXN, 20 a 25 días hábiles.
 - Sistema de reservas: desde $16,000 MXN.
-- Punto de venta (POS): desde $18,000 MXN.
+- Punto de venta para comercios: desde $14,000 MXN (precio de entrada de sistemas).
+- Punto de venta para restaurantes: desde $18,000 MXN.
 - CRM: desde $22,000 MXN.
 - Agente de IA para WhatsApp: desde $14,900 MXN de implementación y $2,490 MXN al mes; los mensajes que cobra Meta van aparte.
 - Automatización: desde $8,900 MXN por proceso.
@@ -72,6 +73,7 @@ Los planes web incluyen hosting y dominio .com.mx por 1 año.
 - [Precios y planes](https://revolution505.com/precios)
 - [Proceso de trabajo](https://revolution505.com/proceso)
 - [Contacto](https://revolution505.com/contacto)
+- [Aviso de privacidad](https://revolution505.com/aviso-de-privacidad)
 - [Revisa tu sitio gratis](https://revolution505.com/revisa-tu-sitio)
 
 ## English

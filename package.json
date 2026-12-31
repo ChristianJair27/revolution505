@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@fontsource/instrument-serif": "^5.2.8",
     "@fontsource/inter": "^5.2.8",
+    "@fontsource/league-spartan": "^5.3.1",
     "framer-motion": "^12.26.1",
     "gsap": "^3.15.0",
     "lucide-react": "^0.562.0",

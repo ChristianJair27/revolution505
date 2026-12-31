@@ -27,7 +27,7 @@ export default function CasoPage({ caso }: { caso: Caso }) {
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">
           {KIND_LABEL[caso.kind]} · {caso.sector}
         </p>
-        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">{caso.title}</h1>
+        <h1 className="text-[2.1rem] md:text-5xl font-display text-text-primary leading-[1.08] max-w-4xl">{caso.title}</h1>
         <p className="text-base text-muted leading-relaxed mt-6 max-w-3xl">{caso.summary}</p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           {caso.liveUrl && (

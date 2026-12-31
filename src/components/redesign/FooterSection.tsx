@@ -62,15 +62,13 @@ const SOCIALS = [
   { label: 'Facebook',  href: 'https://www.facebook.com/profile.php?id=61551803583086', Icon: FacebookSVG  },
 ]
 
-// PENDIENTE-CHRISTIAN: "Términos", "Privacidad" y "Cookies" apuntaban a "#" (no existen esas páginas).
-// Hace falta el aviso de privacidad: el sitio recibe datos personales en sus formularios.
 export default function FooterSection() {
   return (
-    <footer id="contacto" className="scroll-mt-16 bg-[#0f1e3d] px-4 text-slate-300">
+    <footer id="contacto" className="scroll-mt-16 bg-marino px-4 text-slate-300">
       <div className="mx-auto max-w-6xl">
         <div className="py-10 md:flex md:items-center md:justify-between md:gap-12 md:py-16">
           <div>
-            <h2 className="font-display text-4xl leading-tight text-white text-balance md:text-5xl">Cuéntanos qué necesita tu negocio</h2>
+            <h2 className="font-display text-3xl leading-tight text-white text-balance md:text-4xl">Cuéntanos qué necesita tu negocio</h2>
             <p className="mt-3 max-w-lg text-base leading-relaxed">
               Te respondemos con una propuesta clara, por escrito y sin compromiso.
             </p>
@@ -91,14 +89,14 @@ export default function FooterSection() {
           <div className="col-span-2 md:col-span-1">
             <p className="text-base font-semibold text-white">Revolution505 Tech Solutions</p>
             <ul className="mt-2 text-sm">
-              <li className="flex min-h-9 items-center gap-2.5"><MapPin className="h-4 w-4" aria-hidden /> Querétaro, México</li>
+              <li className="flex min-h-11 items-center gap-2.5"><MapPin className="h-4 w-4" aria-hidden /> Querétaro, México</li>
               <li>
-                <a href={`tel:${WA_PHONE_E164}`} data-cta="footer" className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
+                <a href={`tel:${WA_PHONE_E164}`} data-cta="footer" className="inline-flex min-h-11 items-center gap-2.5 hover:text-white">
                   <Phone className="h-4 w-4" aria-hidden /> {WA_PHONE_DISPLAY}
                 </a>
               </li>
               <li>
-                <a href={CONTACT_MAILTO} data-cta="footer" className="inline-flex min-h-10 items-center gap-2.5 hover:text-white">
+                <a href={CONTACT_MAILTO} data-cta="footer" className="inline-flex min-h-11 items-center gap-2.5 hover:text-white">
                   <Mail className="h-4 w-4" aria-hidden /> {CONTACT_EMAIL}
                 </a>
               </li>
@@ -125,7 +123,7 @@ export default function FooterSection() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link to={l.href} className="inline-flex min-h-9 items-center text-sm hover:text-white">{l.label}</Link>
+                    <Link to={l.href} className="inline-flex min-h-11 items-center text-sm hover:text-white">{l.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -134,7 +132,8 @@ export default function FooterSection() {
         </div>
 
         <p className="border-t border-white/15 pt-5 pb-24 text-[13px] text-slate-400 md:pb-6">
-          © {new Date().getFullYear()} Revolution505 Tech Solutions
+          © {new Date().getFullYear()} Revolution505 Tech Solutions ·{' '}
+          <Link to="/aviso-de-privacidad" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Aviso de privacidad</Link>
         </p>
       </div>
     </footer>

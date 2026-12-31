@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { WA } from '../../constants/whatsapp'
+import { SISTEMA_DESDE, fmtMXN } from '../../content/home'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { withGsap } from '../../lib/gsap'
@@ -445,7 +446,7 @@ export default function SistemasSection() {
       gsap.from('.sist-header',  { opacity: 0, y: 24,  duration: 0.7, ease: 'power3.out',             scrollTrigger: trigger })
       gsap.from('.sist-badges',  { opacity: 0, y: 12,  duration: 0.6, ease: 'power3.out', delay: 0.1, scrollTrigger: trigger })
       gsap.from('.sist-tabs',    { opacity: 0, y: 16,  duration: 0.6, ease: 'power3.out', delay: 0.18, scrollTrigger: trigger })
-      gsap.from('.sist-content', { opacity: 0, y: 20,  duration: 0.7, ease: 'power3.out', delay: 0.28, scrollTrigger: trigger })
+      // .sist-content lo anima Framer Motion: si GSAP también lo toca, el catálogo se queda en opacity 0.
     }, sectionRef)
   }, [])
 
@@ -485,7 +486,7 @@ export default function SistemasSection() {
           </h2>
           <p className="text-sm text-muted mt-3 max-w-xl leading-relaxed">
             Sistemas propietarios desarrollados para PyMEs mexicanas.
-            Sin mensualidades, sin letra pequeña — el sistema es tuyo.
+            Desde {fmtMXN(SISTEMA_DESDE)} MXN más IVA, el punto de venta para comercios. Sin mensualidades: el sistema es tuyo.
           </p>
         </div>
 
@@ -494,7 +495,7 @@ export default function SistemasSection() {
           {[
             { icon: '✅', text: 'Sin mensualidades' },
             { icon: '🔧', text: 'Soporte técnico incluido' },
-            { icon: '⚡', text: 'Entrega en días, no meses' },
+            { icon: '⚡', text: 'Plazo por escrito' },
             { icon: '🔑', text: 'Código fuente: tuyo' },
           ].map(({ icon, text }) => (
             <span
@@ -633,7 +634,7 @@ export default function SistemasSection() {
                   <span className="text-2xl md:text-3xl font-display accent-gradient-text">
                     {sistema.price}
                   </span>
-                  <span className="text-xs text-muted">MXN · pago único</span>
+                  <span className="text-xs text-muted">más IVA · pago único</span>
                 </div>
 
                 {/* Primary CTA */}

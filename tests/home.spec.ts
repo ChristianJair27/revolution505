@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
-import { CASOS } from '../src/content/casos'
-import { AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE, FAQS, PLANES, SERVICIOS } from '../src/content/home'
+import { CASOS, CASOS_PORTADA } from '../src/content/casos'
+import { AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE, FAQS, PLANES, SERVICIOS, SISTEMAS, SISTEMA_DESDE } from '../src/content/home'
 
 // Home de conversión: lo que se ve en el HTML prerenderizado, el brief con mini preview y sus eventos.
 
@@ -29,19 +29,22 @@ async function stubOpen(page: Page) {
   })
 }
 
-test('HTML: un H1 claro, precio desde, portafolio primero, planes y FAQ con respuesta', async ({ request }) => {
+test('HTML: un H1 claro, los 4 servicios con precio, planes, 4 clientes y FAQ con respuesta', async ({ request }) => {
   const html = await (await request.get('/')).text()
   const body = html.slice(html.indexOf('<div id="root">'))
   expect(body.match(/<h1/g)).toHaveLength(1)
-  expect(body).toMatch(/<h1[^>]*>Páginas web y sistemas/)
+  expect(body).toMatch(/<h1[^>]*>Páginas web, sistemas/)
+  expect(body).toContain('agentes de IA')
   expect(body).toContain('$6,500 MXN')
   expect(body).not.toContain('opacity:0')
-  const order = ['inicio', 'portafolio', 'clientes', 'sistemas', 'precios', 'mini-preview', 'proceso', 'faq', 'contacto'].map((id) => body.indexOf(`id="${id}"`))
+  const order = ['inicio', 'servicios', 'precios', 'portafolio', 'agente-ia', 'faq', 'mini-preview', 'contacto'].map((id) => body.indexOf(`id="${id}"`))
   expect(order.every((n) => n > 0)).toBe(true)
   expect(order).toEqual([...order].sort((a, b) => a - b))
-  for (const c of CASOS) expect(body).toContain(`href="/portafolio/${c.slug}"`)
+  expect([...body.matchAll(/href="\/portafolio\/([a-z0-9-]+)"/g)].map((m) => m[1])).toEqual(CASOS_PORTADA)
+  for (const s of SERVICIOS) expect(body).toContain(`href="${s.href}"`)
   for (const f of FAQS) expect(body).toContain(f.a)
-  for (const p of PLANES) expect(body).toContain(p.excludes)
+  const precios = await (await request.get('/precios')).text()
+  for (const p of PLANES) expect(precios).toContain(p.excludes)
 })
 
 test('HTML: sin clientes, testimonios ni métricas sin confirmar', async ({ request }) => {
@@ -63,6 +66,53 @@ test('JSON-LD: FAQPage igual al FAQ visible, Service con precio e ItemList del p
   expect(byType('ItemList')[0].itemListElement).toHaveLength(CASOS.length)
 })
 
+test('un solo precio de entrada para sistemas y agente en todas las páginas', async ({ request }) => {
+  expect(SISTEMA_DESDE).toBe(Math.min(...SISTEMAS.map((s) => s.price)))
+  const mx = (n: number) => `$${n.toLocaleString('es-MX')}`
+  for (const path of ['/', '/precios', '/sistemas', '/sistemas-pos']) {
+    const html = await (await request.get(path)).text()
+    expect(html, path).toContain(mx(SISTEMA_DESDE))
+  }
+  for (const path of ['/', '/precios', '/sistemas', '/agente-ia-whatsapp', '/blog/cuanto-cuesta-agente-ia-whatsapp']) {
+    expect(await (await request.get(path)).text(), path).toContain(mx(AGENTE_DESDE))
+  }
+})
+
+test('aviso de privacidad: responsable, ARCO y enlace junto a cada formulario', async ({ request }) => {
+  const html = await (await request.get('/aviso-de-privacidad')).text()
+  for (const t of ['Revolution505 Tech Solutions', 'derechos ARCO', '20 días hábiles', 'Google Analytics', 'pixel de Meta']) expect(html).toContain(t)
+  for (const path of ['/', '/contacto']) {
+    const main = (await (await request.get(path)).text()).split('<footer')[0]
+    expect(main, path).toContain('href="/aviso-de-privacidad"')
+  }
+})
+
+test('teclado: el primer Tab ofrece saltar al contenido', async ({ page }) => {
+  await openHome(page)
+  await page.keyboard.press('Tab')
+  const skip = page.getByRole('link', { name: 'Saltar al contenido' })
+  await expect(skip).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main#contenido')).toBeFocused()
+})
+
+test('?equipo=1 marca el tráfico como interno y ?equipo=0 lo quita', async ({ page }) => {
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort())
+  const interno = () => page.evaluate(() => (window.dataLayer ?? []).some((e: ArrayLike<unknown>) => e?.[0] === 'config' && (e[2] as Record<string, unknown>)?.traffic_type === 'internal'))
+  for (const [url, esperado] of [['/', false], ['/?equipo=1', true], ['/precios', true], ['/?equipo=0', false], ['/', false]] as const) {
+    await page.goto(url)
+    expect(await interno(), url).toBe(esperado)
+  }
+})
+
+test('/sistemas: el catálogo se ve al llegar con el scroll', async ({ page }) => {
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort())
+  await page.goto('/sistemas')
+  await page.waitForLoadState('networkidle')
+  await page.locator('.sist-content').scrollIntoViewIfNeeded()
+  await expect.poll(() => page.locator('.sist-content').evaluate((e) => getComputedStyle(e).opacity)).toBe('1')
+})
+
 test('llms.txt publicado, con los mismos precios que el sitio', async ({ request }) => {
   const res = await request.get('/llms.txt')
   expect(res.status()).toBe(200)
@@ -79,7 +129,7 @@ test('primera pantalla: H1, precio, WhatsApp y proyectos visibles; sin scroll ho
     page.locator('h1'),
     page.locator('#inicio').getByText('$6,500 MXN'),
     page.locator('#inicio a[href*="wa.me"]'),
-    page.locator('#inicio img').first(),
+    page.locator('#inicio a[href="/demos/asistente"]'),
   ]) await expect(l).toBeInViewport({ ratio: 0.3 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
 })
@@ -155,6 +205,19 @@ test('brief: generate_lead solo al éxito, manda el resumen y abre WhatsApp', as
   expect(await events(page, 'generate_lead')).toEqual([expect.objectContaining({ source: 'brief_home' })])
   const opened = await page.evaluate(() => (window as unknown as { opened: string[] }).opened)
   expect(decodeURIComponent(opened[0])).toContain('Negocio: Café Lucero')
+})
+
+test('brief: sin contacto abre WhatsApp directo y no manda lead', async ({ page }) => {
+  await stubOpen(page)
+  await openHome(page)
+  let posts = 0
+  await page.route('**/api/lead.php', (r) => { posts++; return r.abort() })
+  await page.fill('#brief-negocio', 'Café Lucero')
+  await page.getByRole('button', { name: 'Quiero esta propuesta' }).click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { opened: string[] }).opened.length)).toBe(1)
+  expect(posts).toBe(0)
+  expect(await events(page, 'generate_lead')).toHaveLength(0)
+  expect(await events(page, 'whatsapp_click')).toEqual([expect.objectContaining({ cta_location: 'mini_preview_directo' })])
 })
 
 test('lead.php: acepta teléfono o correo, pero no ninguno', async ({ request }) => {

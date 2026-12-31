@@ -9,7 +9,7 @@ import { usePageMeta }    from '../../hooks/usePageMeta'
 const PRICE_TOKENS = [
   { label: 'Plan Esencial',     value: '$6,500',  top: '18%', left: '6%',   delay: '0s',   anim: 'animate-float-up'   },
   { label: 'Plan Profesional',  value: '$12,500', top: '12%', right: '8%',  delay: '1.2s', anim: 'animate-float-down' },
-  { label: 'Sistema POS',       value: '$18,000', top: '62%', left: '3%',   delay: '2.4s', anim: 'animate-float-down' },
+  { label: 'Sistemas',          value: '$14,000', top: '62%', left: '3%',   delay: '2.4s', anim: 'animate-float-down' },
   { label: 'Plan Premium',      value: '$22,500', top: '65%', right: '5%',  delay: '0.8s', anim: 'animate-float-up'   },
   { label: 'Sis. Reservas',     value: '$16,000', top: '38%', right: '2%',  delay: '1.8s', anim: 'animate-drift-x'    },
 ]
@@ -82,7 +82,7 @@ function PreciosHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
+          className="text-4xl md:text-6xl font-display text-text-primary leading-[1.05] mb-6"
         >
           Precios{' '}
           <em className="not-italic accent-gradient-text">claros</em>

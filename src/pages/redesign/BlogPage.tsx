@@ -7,7 +7,7 @@ export default function BlogPage() {
   usePageMeta('/blog')
   return (
     <div className="max-w-5xl mx-auto px-4 pt-32 md:pt-40 pb-20">
-      <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl">
+      <h1 className="text-[2.1rem] md:text-5xl font-display text-text-primary leading-[1.08] max-w-4xl">
         Guías para decidir antes de contratar
       </h1>
       <p className="text-base text-muted leading-relaxed mt-6 max-w-2xl">

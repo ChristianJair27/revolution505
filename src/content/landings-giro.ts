@@ -49,7 +49,7 @@ export const LANDINGS_GIRO: Landing[] = [
     steps: PASOS_SITIO,
     prices: [
       ...PRECIOS_SITIO,
-      { label: 'Punto de venta', value: 'Desde $18,000 MXN', note: 'Sistema aparte: ventas, inventario y cortes. Mesas y cocina se cotizan según tu operación.' },
+      { label: 'Punto de venta', value: 'Desde $18,000 MXN', note: 'Sistema aparte: mesas, órdenes a cocina, cobro y reportes.' },
     ],
     faqs: [
       {

@@ -11,6 +11,7 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) 
 const VARIANTS = {
   primary: 'bg-accent text-white hover:bg-blue-700',
   outline: 'border border-slate-300 bg-surface text-text-primary hover:border-accent hover:text-accent',
+  outlineDark: 'border border-slate-400 text-white hover:border-white',
   onDark: 'bg-white text-slate-900 hover:bg-blue-50',
 }
 

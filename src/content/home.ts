@@ -10,7 +10,7 @@ import type { Faq, Item } from './types'
 export const fmtMXN = (n: number) => `$${new Intl.NumberFormat('es-MX').format(n)}`
 
 export const DEFINICION =
-  'Revolution505 es un estudio de desarrollo web en Querétaro que crea páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero.'
+  'Revolution505 es un estudio de software en Querétaro que crea páginas web, agentes de IA para WhatsApp y sistemas a la medida para negocios de todo México.'
 
 // ── Planes web ───────────────────────────────────────────────────────────────
 export interface Plan {
@@ -18,6 +18,8 @@ export interface Plan {
   name: string
   price: number
   desc: string
+  /** Qué es, en una frase corta para la portada. */
+  short: string
   delivery: string
   /** Soporte después de la entrega. */
   support: string
@@ -35,6 +37,7 @@ export const PLANES: Plan[] = [
     name: 'Esencial',
     price: 6_500,
     desc: 'Una página para empezar a recibir mensajes.',
+    short: 'Una página.',
     delivery: '5 a 7 días hábiles',
     support: 'Se define en la propuesta',
     includes: [
@@ -52,6 +55,7 @@ export const PLANES: Plan[] = [
     name: 'Profesional',
     price: 12_500,
     desc: 'Sitio completo para un negocio establecido.',
+    short: 'Hasta 5 páginas y blog.',
     delivery: '10 a 15 días hábiles',
     support: '30 días',
     recommended: true,
@@ -71,6 +75,7 @@ export const PLANES: Plan[] = [
     name: 'Premium',
     price: 22_500,
     desc: 'Sitio amplio con tienda en línea o reservas.',
+    short: 'Tienda o reservas.',
     delivery: '20 a 25 días hábiles',
     support: '60 días, prioritario',
     includes: [
@@ -96,9 +101,12 @@ export interface SistemaPrecio {
   wa: string
 }
 
-// PENDIENTE-CHRISTIAN: /sistemas publica "POS General desde $14,000" y /sistemas-pos "Sistema POS desde $18,000".
+// El precio de entrada de sistemas es uno solo en todo el sitio: el punto de venta para comercios.
+// PENDIENTE-CHRISTIAN: confirmar $14,000 como entrada.
+export const SISTEMA_DESDE = 14_000
 export const SISTEMAS: SistemaPrecio[] = [
-  { name: 'Punto de venta (POS)', price: 18_000, desc: 'Ventas, inventario, cobro y reportes. 20 a 30 días hábiles.', wa: WA.sistPOS },
+  { name: 'Punto de venta para comercios', price: SISTEMA_DESDE, desc: 'Ventas, inventario, clientes y reportes. 20 a 30 días hábiles.', wa: WA.sistPOSGeneral },
+  { name: 'Punto de venta para restaurantes', price: 18_000, desc: 'Mesas, cocina, cobro y reportes. 20 a 30 días hábiles.', wa: WA.sistPOSRestaurante },
   { name: 'Sistema de reservas', price: 16_000, desc: 'Agenda, confirmaciones y recordatorios. 18 a 25 días hábiles.', wa: WA.sistReservas },
   { name: 'CRM', price: 22_000, desc: 'Clientes, seguimiento y embudo de ventas. 25 a 35 días hábiles.', wa: WA.sistCRM },
 ]
@@ -121,52 +129,83 @@ export const CONDICIONES: Item[] = [
 ]
 
 // ── Servicios ────────────────────────────────────────────────────────────────
-export type ServicioIcon = 'web' | 'tienda' | 'sistemas' | 'mantenimiento'
+export type ServicioId = 'agente' | 'automatizacion' | 'web' | 'sistemas'
 
 export interface Servicio {
-  icon: ServicioIcon
+  id: ServicioId
   title: string
   text: string
+  points: string[]
   price: number
-  /** Unidad después del precio, p. ej. "al mes". */
+  /** Aclaración después del precio, p. ej. "por proceso". */
   unit?: string
   href: string
   linkLabel: string
+  wa: string
 }
 
 export const SERVICIOS: Servicio[] = [
   {
-    icon: 'web',
-    title: 'Páginas web y landing pages',
-    text: 'Rápidas y listas para recibir mensajes.',
+    id: 'agente',
+    title: 'Agente de IA para WhatsApp',
+    text: '¿Clientes en visto? Tu WhatsApp les contesta.',
+    points: [
+      'Contesta dudas frecuentes aunque no estés',
+      'Agenda citas, reservas y pedidos',
+      'Reúne datos para cotizar y da seguimiento',
+      'Pasa el caso a una persona cuando hace falta',
+    ],
+    price: AGENTE_DESDE,
+    unit: `y ${fmtMXN(AGENTE_MES_DESDE)} al mes`,
+    href: '/agente-ia-whatsapp',
+    linkLabel: 'Ver el agente de IA',
+    wa: WA.servAgente,
+  },
+  {
+    id: 'automatizacion',
+    title: 'Automatización',
+    text: 'Deja de capturar lo mismo dos veces.',
+    points: [
+      'Menos tareas manuales y repetitivas',
+      'Menos errores al pasar datos',
+      'Avisos y recordatorios automáticos',
+      'Conecta herramientas que ya usas',
+    ],
+    price: AUTOMATIZACION_DESDE,
+    unit: 'por proceso',
+    href: '/automatizacion',
+    linkLabel: 'Ver automatización',
+    wa: WA.servAutomatizacion,
+  },
+  {
+    id: 'web',
+    title: 'Páginas web y tiendas',
+    text: 'Sitios, tiendas y reservas en línea.',
+    points: [
+      'Diseño a la medida de tu negocio',
+      'Desde una página hasta tienda o reservas',
+      'Hosting y dominio incluidos el primer año',
+      'Contacto directo por WhatsApp',
+    ],
     price: PRECIO_DESDE,
-    href: '/desarrollo-web-queretaro',
-    linkLabel: 'Ver páginas web',
+    href: '/precios',
+    linkLabel: 'Ver precios de páginas web',
+    wa: WA.servWeb,
   },
   {
-    icon: 'tienda',
-    title: 'Tiendas en línea',
-    text: 'Van dentro del plan Premium.',
-    price: 22_500,
-    href: '/tiendas-en-linea',
-    linkLabel: 'Ver tiendas en línea',
-  },
-  {
-    icon: 'sistemas',
+    id: 'sistemas',
     title: 'Sistemas a la medida',
-    text: 'Punto de venta, reservas y CRM.',
-    price: 14_000,
+    text: 'Punto de venta, reservas, inventario y CRM.',
+    points: [
+      'Ventas e inventario en un solo lugar',
+      'Control de reservas y agenda',
+      'Historial y seguimiento de clientes',
+      'Se adapta a cómo trabaja tu equipo',
+    ],
+    price: SISTEMA_DESDE,
     href: '/sistemas',
-    linkLabel: 'Ver sistemas',
-  },
-  {
-    icon: 'mantenimiento',
-    title: 'Hosting y mantenimiento',
-    text: 'Respaldos, actualizaciones y cambios.',
-    price: MANTENIMIENTO_DESDE,
-    unit: 'al mes',
-    href: '/hosting-y-administracion-web',
-    linkLabel: 'Ver mantenimiento',
+    linkLabel: 'Ver sistemas y precios',
+    wa: WA.servSistemas,
   },
 ]
 
@@ -184,6 +223,10 @@ export const FAQS: Faq[] = [
   {
     q: '¿Cuánto cuesta una página web en Querétaro?',
     a: 'En Revolution505 una página web cuesta desde $6,500 MXN más IVA. Ese precio es de una landing de una página. Un sitio de hasta 5 páginas cuesta $12,500 MXN y uno de hasta 12 páginas con tienda en línea o reservas, $22,500 MXN. El precio final se confirma por escrito antes de empezar.',
+  },
+  {
+    q: '¿Cuánto cuesta un agente de IA para WhatsApp?',
+    a: `Desde ${fmtMXN(AGENTE_DESDE)} MXN de implementación y ${fmtMXN(AGENTE_MES_DESDE)} MXN al mes, más IVA. Los mensajes que cobra Meta van aparte. El precio final depende de las tareas que resuelve y los sistemas que conecta, y se confirma por escrito.`,
   },
   {
     q: '¿Cuánto tiempo tarda en estar lista?',

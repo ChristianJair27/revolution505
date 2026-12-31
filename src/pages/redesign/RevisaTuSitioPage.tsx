@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, CheckCircle2, AlertTriangle, XCircle, Loader2, Search } from 'lucide-react'
+import AvisoPrivacidad from '../../components/redesign/AvisoPrivacidad'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { submitLead } from '../../lib/lead'
 import { trackEvent, trackLead } from '../../lib/gtag'
@@ -102,7 +103,7 @@ export default function RevisaTuSitioPage() {
   }
 
   const scoreColor = !report ? '' : report.score >= 85 ? 'text-emerald-700' : report.score >= 60 ? 'text-amber-700' : 'text-red-700'
-  const field = 'w-full px-4 py-3 rounded-2xl bg-surface border border-stroke text-sm text-text-primary placeholder:text-muted focus:outline-none focus:border-accent transition-colors'
+  const field = 'w-full px-4 py-3 rounded-2xl bg-surface border border-slate-300 text-base text-text-primary placeholder:text-muted focus:outline-none focus:border-accent transition-colors'
 
   return (
     <section className="relative pt-36 md:pt-44 pb-24 md:pb-32 px-4 overflow-hidden">
@@ -234,6 +235,7 @@ export default function RevisaTuSitioPage() {
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </button>
                   </form>
+                  <p className="mt-3 text-sm text-muted"><AvisoPrivacidad>Usamos estos datos solo para enviarte la auditoría.</AvisoPrivacidad></p>
                   {leadError && <p role="alert" className="mt-3 text-sm text-red-700">{leadError}</p>}
                 </>
               )}

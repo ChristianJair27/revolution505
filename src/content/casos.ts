@@ -5,7 +5,7 @@ import type { Caso } from './types'
 //   · qué construimos     → sitio en vivo (crédito "Revolution505" en el footer cuando existe) o repo propio
 // Sin métricas, cifras de resultados ni testimonios mientras el cliente no los confirme por escrito.
 // Clientes autorizados por Christian: AMQ, Flyzz, La Peña de Santiago, Ríos Fiscal, LQC y ATAK.GG.
-// El orden es el del home; en celular solo se ven los primeros CASOS_CELULAR.
+// La portada solo muestra CASOS_PORTADA; el resto vive en /portafolio.
 // Prevent, Allende y ADR (24-dic-2026): Christian pidió mostrarlos; van con su estado real, no como clientes entregados.
 // Demos con negocios ficticios: src/content/demos.ts (nunca aquí).
 
@@ -416,7 +416,8 @@ export const CASOS: Caso[] = [
   },
 ]
 
-export const CASOS_CELULAR = 8
+/** Los 4 proyectos de clientes de la portada, uno por giro. Solo kind 'cliente'. */
+export const CASOS_PORTADA = ['la-pena-de-santiago', 'corporativo-rios', 'flyzz', 'amq-sitio-web']
 
 export const KIND_LABEL: Record<Caso['kind'], string> = {
   cliente: 'Cliente',

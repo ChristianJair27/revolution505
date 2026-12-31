@@ -159,7 +159,7 @@ export const LANDINGS_IA: Landing[] = [
     ],
     prices: [
       { label: 'Automatización por proceso', value: `Desde ${fmtMXN(AUTOMATIZACION_DESDE)} MXN`, note: 'Depende de los pasos, los sistemas que se conectan y el volumen.' },
-      { label: 'Punto de venta', value: 'Desde $18,000 MXN', note: 'Si el proceso empieza en caja: ventas, inventario y reportes.' },
+      { label: 'Punto de venta', value: 'Desde $14,000 MXN', note: 'Si el proceso empieza en caja: ventas, inventario y reportes.' },
       { label: 'CRM', value: 'Desde $22,000 MXN', note: 'Si lo que se pierde es el seguimiento a clientes.' },
     ],
     faqs: [

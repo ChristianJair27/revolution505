@@ -1,6 +1,6 @@
 import { waUrl } from '../../constants/whatsapp'
 import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, ArrowRight, X, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { withGsap } from '../../lib/gsap'
 import { usePageMeta } from '../../hooks/usePageMeta'
@@ -13,8 +13,10 @@ import CasoImage from '../../components/redesign/CasoImage'
 // ─────────────────────────────────────────────────────────────────────────────
 // Types & data
 // ─────────────────────────────────────────────────────────────────────────────
-type Category   = 'web' | 'ecommerce' | 'sistemas' | 'seo'
-type FilterType = 'all' | Category
+type Category   = 'web' | 'sistemas'
+/** Los clientes nunca se mezclan con productos propios ni con propuestas. */
+type Grupo      = 'cliente' | 'propio' | 'propuesta'
+type FilterType = 'all' | Grupo
 
 interface Metric  { label: string; value: string; icon: string }
 interface Project {
@@ -22,6 +24,7 @@ interface Project {
   title:       string
   subtitle:    string
   category:    Category
+  grupo:       Grupo
   tags:        string[]
   image:       string
   year:        string
@@ -43,6 +46,7 @@ const PROJECTS: Project[] = CASOS.map((c, i) => ({
   title:       c.client.split(' — ')[0].split(' (')[0],
   subtitle:    KIND_LABEL[c.kind],
   category:    c.category,
+  grupo:       c.kind === 'cliente' || c.kind === 'propio' ? c.kind : 'propuesta',
   tags:        c.stack.slice(0, 5),
   image:       c.image,
   year:        c.year ?? '',
@@ -57,13 +61,13 @@ const PROJECTS: Project[] = CASOS.map((c, i) => ({
   liveUrl:     c.liveUrl,
 }))
 
-const FILTERS: { id: FilterType; label: string; emoji: string }[] = [
-  { id: 'all',       label: 'Todos',      emoji: '🗂'  },
-  { id: 'web',       label: 'Web',        emoji: '🌐'  },
-  { id: 'ecommerce', label: 'E-commerce', emoji: '🛒'  },
-  { id: 'sistemas',  label: 'Sistemas',   emoji: '⚙️' },
-  { id: 'seo',       label: 'SEO',        emoji: '🔍'  },
+const FILTERS: { id: FilterType; label: string }[] = [
+  { id: 'all',       label: 'Todos' },
+  { id: 'cliente',   label: 'Clientes' },
+  { id: 'propio',    label: 'Productos propios' },
+  { id: 'propuesta', label: 'En proceso y prototipos' },
 ]
+const GRUPOS = FILTERS.filter((f): f is { id: Grupo; label: string } => f.id !== 'all')
 
 // Floating card positions (for hero background)
 const FLOAT_CONFIG = [
@@ -254,7 +258,6 @@ function ProjectCard({
 
   return (
     <motion.article
-      layout
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: anyHovered ? 0.52 : 1, scale: 1, transition: { duration: 0.3 } }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.22 } }}
@@ -367,7 +370,7 @@ function PortafolioHero() {
           Portafolio · Revolution505
         </motion.span>
         <motion.h1
-          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
+          className="text-4xl md:text-6xl font-display text-text-primary leading-[1.05] mb-6"
         >
           Proyectos que{' '}
           <em className="not-italic accent-gradient-text">hablan</em>
@@ -414,7 +417,6 @@ export default function PortafolioPage() {
   const [hoveredId, setHoveredId]       = useState<string | null>(null)
   const [modalProject, setModalProject] = useState<Project | null>(null)
 
-  const filtered      = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter)
   const currentIndex  = modalProject ? PROJECTS.findIndex(p => p.id === modalProject.id) : -1
   const hasPrev       = currentIndex > 0
   const hasNext       = currentIndex < PROJECTS.length - 1
@@ -475,15 +477,15 @@ export default function PortafolioPage() {
 
         {/* Filters */}
         <div className="port-filter flex flex-wrap items-center gap-2 mb-8">
-          {FILTERS.filter(f => f.id === 'all' || PROJECTS.some(p => p.category === f.id)).map(({ id, label, emoji }) => {
-            const count  = id === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.category === id).length
+          {FILTERS.map(({ id, label }) => {
+            const count  = id === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.grupo === id).length
             const active = filter === id
             return (
               <motion.button
                 key={id}
                 onClick={() => setFilter(id)}
                 whileTap={{ scale: 0.96 }}
-                className={`relative flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
+                className={`relative flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full border text-sm transition-all duration-200 ${
                   active
                     ? 'border-accent/50 bg-accent/10 text-text-primary'
                     : 'border-stroke bg-surface/30 text-muted hover:border-stroke/70 hover:text-text-primary hover:bg-surface/50'
@@ -496,18 +498,19 @@ export default function PortafolioPage() {
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.35 }}
                   />
                 )}
-                <span className="relative z-10">{emoji} {label}</span>
+                <span className="relative z-10">{label}</span>
                 <span className={`relative z-10 text-[10px] tabular-nums ${active ? 'text-accent' : 'text-muted'}`}>{count}</span>
               </motion.button>
             )
           })}
         </div>
 
-        {/* Bento grid */}
-        <LayoutGroup>
-          <motion.div layout className="grid grid-cols-12 gap-4 md:gap-5">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
+        {/* Bento grid, un bloque por grupo */}
+        {GRUPOS.filter(g => filter === 'all' || filter === g.id).map(g => (
+          <section key={g.id} aria-labelledby={`grupo-${g.id}`} className="mb-12">
+            <h2 id={`grupo-${g.id}`} className="text-2xl md:text-3xl font-display text-text-primary mb-5">{g.label}</h2>
+            <div className="grid grid-cols-12 gap-4 md:gap-5">
+              {PROJECTS.filter(p => p.grupo === g.id).map((project, i) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
@@ -519,9 +522,9 @@ export default function PortafolioPage() {
                   onMouseLeave={() => setHoveredId(null)}
                 />
               ))}
-            </AnimatePresence>
-          </motion.div>
-        </LayoutGroup>
+            </div>
+          </section>
+        ))}
 
         {/* Enlaces rastreables a cada caso (el grid abre un modal) */}
         <nav aria-label="Casos de estudio" className="mt-12">

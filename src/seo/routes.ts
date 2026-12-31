@@ -39,9 +39,9 @@ export const routes: RouteMeta[] = [
   {
     path: '/',
     alternate: '/en',
-    title: 'Páginas web en Querétaro desde $6,500 MXN | Revolution505',
+    title: 'Páginas web y agentes de IA en México | Revolution505',
     description:
-      'Páginas web, tiendas en línea y sistemas a la medida para negocios en México y el extranjero. Portafolio real y precios claros. Cotiza por WhatsApp.',
+      'Páginas web desde $6,500 + IVA, sistemas y agentes de IA para WhatsApp. Estudio en Querétaro, para todo México.',
     changefreq: 'weekly',
     priority: 1.0,
     sources: ['src/pages/Index.tsx', 'src/components/redesign', 'src/content/home.ts'],
@@ -100,6 +100,15 @@ export const routes: RouteMeta[] = [
     changefreq: 'monthly',
     priority: 0.8,
     sources: ['src/pages/redesign/RevisaTuSitioPage.tsx', 'public/api/check.php'],
+  },
+  {
+    path: '/aviso-de-privacidad',
+    title: 'Aviso de privacidad',
+    description:
+      'Qué datos personales recibe Revolution505 en sus formularios y WhatsApp, para qué los usa y cómo pedir acceso, corrección o eliminación.',
+    changefreq: 'yearly',
+    priority: 0.2,
+    sources: ['src/pages/redesign/PrivacidadPage.tsx'],
   },
   {
     path: '/blog',

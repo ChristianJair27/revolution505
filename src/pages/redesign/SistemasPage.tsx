@@ -1,5 +1,7 @@
 import { WA } from '../../constants/whatsapp'
+import { Link }         from 'react-router-dom'
 import { motion }       from 'framer-motion'
+import { SERVICIOS, fmtMXN } from '../../content/home'
 import { ArrowRight }    from 'lucide-react'
 import SistemasSection   from '../../components/redesign/SistemasSection'
 import { usePageMeta }   from '../../hooks/usePageMeta'
@@ -94,7 +96,7 @@ function SistemasHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
+          className="text-4xl md:text-6xl font-display text-text-primary leading-[1.05] mb-6"
         >
           Sistemas que{' '}
           <em className="not-italic accent-gradient-text">automatizan</em>
@@ -148,12 +150,35 @@ function SistemasHero() {
   )
 }
 
+/** Enlaza la oferta de IA desde sistemas: antes solo estaba en el pie. */
+function ConectaConIA() {
+  const items = SERVICIOS.filter((s) => s.id === 'agente' || s.id === 'automatizacion')
+  return (
+    <section className="bg-niebla px-4 py-10 md:py-14">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-display text-[1.75rem] leading-[1.15] text-text-primary md:text-4xl">Conecta tu sistema con IA</h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {items.map((s) => (
+            <li key={s.id} className="rounded-2xl bg-surface p-5 md:p-6">
+              <h3 className="font-display text-xl text-text-primary">{s.title}</h3>
+              <p className="mt-1 text-[15px] text-muted">{s.text}</p>
+              <p className="mt-2 text-[15px] text-text-primary">Desde <strong className="font-semibold">{fmtMXN(s.price)} MXN</strong> {s.unit}, más IVA.</p>
+              <Link to={s.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline-offset-4 hover:underline">{s.linkLabel}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export default function SistemasPage() {
   usePageMeta('/sistemas')
   return (
     <>
       <SistemasHero />
       <SistemasSection />
+      <ConectaConIA />
     </>
   )
 }

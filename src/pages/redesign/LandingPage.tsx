@@ -171,7 +171,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       <header className={`pb-12 md:pb-16 ${landing.chat ? 'lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12' : ''}`}>
         <div>
         <p className="text-xs text-muted uppercase tracking-[0.3em] mb-5">{landing.eyebrow}</p>
-        <h1 className="text-4xl md:text-6xl font-display text-text-primary leading-[1.02] max-w-4xl"><Titular text={landing.h1} accent={landing.h1Accent} /></h1>
+        <h1 className="text-[2.1rem] md:text-5xl font-display text-text-primary leading-[1.08] max-w-4xl"><Titular text={landing.h1} accent={landing.h1Accent} /></h1>
         <div className="mt-6 space-y-4 max-w-3xl">
           {landing.intro.map((p) => (
             <p key={p.slice(0, 24)} className="text-base text-muted leading-relaxed">{p}</p>
@@ -372,7 +372,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
   return (
     <div className="bg-bg text-text-primary font-body min-h-screen">
       <EnHeader landing={landing} />
-      <main>{body}</main>
+      <main id="contenido">{body}</main>
       <EnFooter />
     </div>
   )

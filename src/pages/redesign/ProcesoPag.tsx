@@ -81,7 +81,7 @@ function ProcesoHero() {
         </motion.span>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-display text-text-primary leading-[0.92] mb-6"
+          className="text-4xl md:text-6xl font-display text-text-primary leading-[1.05] mb-6"
         >
           Del concepto{' '}
           <em className="not-italic accent-gradient-text">al lanzamiento</em>
@@ -126,7 +126,7 @@ function ProcesoHero() {
           </a>
           <div className="flex items-center gap-2 text-xs text-muted">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            Entrega promedio 12 días hábiles
+            Páginas web de 5 a 25 días hábiles, según el plan
           </div>
         </motion.div>
       </div>

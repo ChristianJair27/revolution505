@@ -18,7 +18,7 @@ function jsonLdBlocks(html: string) {
 for (const l of LANDINGS) {
   test(`landing ${l.path}: lang, JSON-LD (Service + FAQPage + Breadcrumb) y FAQ visible`, async ({ request }) => {
     const html = await (await request.get(l.path)).text()
-    expect(html).toContain(`<html lang="${l.lang}">`)
+    expect(html).toContain(`<html lang="${l.lang === 'es' ? 'es-MX' : l.lang}">`)
     const graph = jsonLdBlocks(html).flatMap((j) => j['@graph'] ?? [j])
     const types = graph.map((g) => g['@type'])
     expect(types).toEqual(expect.arrayContaining(['Service', 'FAQPage', 'BreadcrumbList']))

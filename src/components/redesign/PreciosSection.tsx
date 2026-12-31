@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Check, ChevronDown } from 'lucide-react'
 import { WA } from '../../constants/whatsapp'
-import { CONDICIONES, PLANES, REVISIONES, SISTEMAS, fmtMXN, type Plan } from '../../content/home'
+import { AGENTE_DESDE, AGENTE_MES_DESDE, AUTOMATIZACION_DESDE, CONDICIONES, PLANES, REVISIONES, SISTEMAS, SISTEMA_DESDE, fmtMXN, type Plan } from '../../content/home'
 import SectionHeading from './SectionHeading'
 import WhatsAppCta, { WhatsAppIcon } from './WhatsAppCta'
+
+const IA = [
+  { name: 'Agente de IA para WhatsApp', desc: 'Contesta, agenda y cotiza. Los mensajes que cobra Meta van aparte.', price: AGENTE_DESDE, unit: `y ${fmtMXN(AGENTE_MES_DESDE)} al mes`, href: '/agente-ia-whatsapp' },
+  { name: 'Automatización', desc: 'Conecta tus herramientas y quita capturas repetidas.', price: AUTOMATIZACION_DESDE, unit: 'por proceso', href: '/automatizacion' },
+]
 
 function PlanCard({ plan }: { plan: Plan }) {
   const [open, setOpen] = useState(false)
@@ -84,7 +90,7 @@ export default function PreciosSection() {
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-stroke bg-surface p-5 md:p-6">
             <h3 className="text-lg font-semibold text-text-primary">Sistemas a la medida</h3>
-            <p className="mt-1 text-sm text-muted">Pago único, sin mensualidades. El código es tuyo.</p>
+            <p className="mt-1 text-sm text-muted">Desde {fmtMXN(SISTEMA_DESDE)} MXN más IVA, el punto de venta para comercios. Pago único y el código es tuyo.</p>
             <ul className="mt-3 divide-y divide-stroke">
               {SISTEMAS.map((s) => (
                 <li key={s.name}>
@@ -111,8 +117,30 @@ export default function PreciosSection() {
           </div>
 
           <div className="rounded-2xl border border-stroke bg-surface p-5 md:p-6">
+            <h3 className="text-lg font-semibold text-text-primary">Agente de IA y automatización</h3>
+            <p className="mt-1 text-sm text-muted">Precios más IVA. Se cotizan por escrito según lo que resuelven y conectan.</p>
+            <ul className="mt-3 divide-y divide-stroke">
+              {IA.map((s) => (
+                <li key={s.href}>
+                  <Link to={s.href} className="group flex items-center gap-4 py-3">
+                    <span className="flex-1">
+                      <span className="block text-sm font-semibold text-text-primary group-hover:text-accent">{s.name}</span>
+                      <span className="block text-[13px] text-muted">{s.desc}</span>
+                    </span>
+                    <span className="text-right text-[13px] whitespace-nowrap text-muted">
+                      desde <span className="block text-base font-semibold text-text-primary tabular-nums">{fmtMXN(s.price)}</span>
+                      {s.unit}
+                    </span>
+                    <ArrowRight className="h-5 w-5 text-accent" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-stroke bg-surface p-5 md:p-6 lg:col-span-2">
             <h3 className="text-lg font-semibold text-text-primary">Condiciones claras</h3>
-            <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {CONDICIONES.map((c) => (
                 <div key={c.title} className="text-[13px] leading-relaxed">
                   <dt className="inline font-semibold text-text-primary after:content-[':_'] sm:block sm:text-sm sm:after:content-none">{c.title}</dt>

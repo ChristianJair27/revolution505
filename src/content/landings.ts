@@ -381,7 +381,7 @@ export const LANDINGS_ES: Landing[] = [
     lang: 'es',
     title: 'Sistema POS y punto de venta a la medida',
     description:
-      'Sistema POS a medida para tiendas y restaurantes: ventas, inventario, cortes de caja y reportes. Sin mensualidades: el código es tuyo. Desde $18,000 MXN.',
+      'Sistema POS a medida para tiendas y restaurantes: ventas, inventario, cortes de caja y reportes. Sin mensualidades: el código es tuyo. Desde $14,000 MXN.',
     name: 'Sistemas POS',
     eyebrow: 'Punto de venta · POS',
     h1: 'Sistema POS a la medida: vende, controla tu inventario y cierra caja sin hojas de cálculo',
@@ -420,7 +420,8 @@ export const LANDINGS_ES: Landing[] = [
       { title: 'Arranque y soporte', text: 'Capacitación a tu equipo y soporte en las primeras semanas.' },
     ],
     prices: [
-      { label: 'Sistema POS', value: 'Desde $18,000 MXN', note: 'Ventas, inventario, cortes de caja y reportes.' },
+      { label: 'Punto de venta para comercios', value: 'Desde $14,000 MXN', note: 'Ventas, inventario, clientes, cortes de caja y reportes.' },
+      { label: 'Punto de venta para restaurantes', value: 'Desde $18,000 MXN', note: 'Mesas, órdenes a cocina, cobro y reportes.' },
       { label: 'POS para restaurante', value: 'A cotizar', note: 'Agrega mesas, comandas a cocina y meseros.' },
       { label: 'Módulos adicionales', value: 'A cotizar', note: 'Facturación, sucursales, integraciones.' },
     ],

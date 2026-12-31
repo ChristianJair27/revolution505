@@ -18,6 +18,7 @@ import LandingPage    from './pages/redesign/LandingPage'
 import CasoPage       from './pages/redesign/CasoPage'
 import RevisaTuSitioPage from './pages/redesign/RevisaTuSitioPage'
 import BlogPage       from './pages/redesign/BlogPage'
+import PrivacidadPage from './pages/redesign/PrivacidadPage'
 import ArticuloPage   from './pages/redesign/ArticuloPage'
 import { LANDINGS_ES, LANDINGS_EN } from './content/landings'
 import { CASOS }      from './content/casos'
@@ -61,7 +62,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="bg-bg text-text-primary font-body">
       <Navbar />
-      <main>{children}</main>
+      <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
       <FooterSection />
       <WhatsAppButton />
     </div>
@@ -91,6 +92,8 @@ export function AppRoutes() {
         <Route path="/proceso"    element={<Shell><ProcesoPag /></Shell>}      />
         <Route path="/contacto"   element={<Shell><ContactoPage /></Shell>}    />
         <Route path="/revisa-tu-sitio" element={<Shell><RevisaTuSitioPage /></Shell>} />
+
+        <Route path="/aviso-de-privacidad" element={<Shell><PrivacidadPage /></Shell>} />
 
         {/* Landings de servicio en español (src/content/landings.ts) */}
         {LANDINGS_ES.map(l => (

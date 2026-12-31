@@ -54,7 +54,7 @@ export function usePageMeta(path: string | null) {
     const image = route?.ogImage ?? DEFAULT_OG_IMAGE
 
     document.title = title
-    document.documentElement.lang = route?.lang ?? 'es'
+    document.documentElement.lang = route?.lang === 'en' ? 'en' : 'es-MX'
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', route?.lang === 'en' ? 'en_US' : 'es_MX')
     setHreflang(route)
     setMeta('meta[name="title"]', 'name', 'title', title)

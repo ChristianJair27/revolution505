@@ -39,6 +39,10 @@ export function waFromLead(opts: {
 export const WA = {
   navbar: waUrl('Hola, me interesa cotizar un proyecto web. ¿Están disponibles?'),
   hero: waUrl('Hola, vi su página y quiero cotizar una página web para mi negocio.'),
+  servAgente: waUrl('Hola, quiero una cotización de un agente de IA para el WhatsApp de mi negocio.'),
+  servAutomatizacion: waUrl('Hola, quiero cotizar la automatización de un proceso de mi negocio.'),
+  servWeb: waUrl('Hola, quiero una cotización personalizada de una página web o tienda en línea.'),
+  servSistemas: waUrl('Hola, quiero cotizar un sistema a la medida para mi negocio.'),
   portafolio: waUrl('Hola, vi el portafolio y quiero una página web así para mi negocio.'),
   planBasico: waUrl(
     'Hola, vi sus planes en revolution505.com y me interesa el Plan Esencial ($6,500 MXN). ¿Cuándo podemos hablar?',
@@ -48,9 +52,6 @@ export const WA = {
   ),
   planPremium: waUrl(
     'Hola, vi sus planes en revolution505.com y me interesa el Plan Premium ($22,500 MXN). ¿Podemos agendar una llamada?',
-  ),
-  sistPOS: waUrl(
-    'Hola, vi sus servicios en revolution505.com y me interesa el Sistema POS ($18,000 MXN). ¿Tienen una demo disponible?',
   ),
   sistPOSRestaurante: waUrl(
     'Hola, me interesa el Sistema POS para Restaurante. ¿Pueden darme más información y una demo?',

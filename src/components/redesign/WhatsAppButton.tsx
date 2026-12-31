@@ -1,8 +1,37 @@
 import { WA } from '../../constants/whatsapp'
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 
+/** En celular tapa tarjetas y botones: se esconde mientras haya otro botón de WhatsApp a la vista (el enlace de texto del inicio no cuenta). */
+function useOtroBotonVisible() {
+  const { pathname } = useLocation()
+  const [otro, setOtro] = useState(false)
+  useEffect(() => {
+    const celular = window.matchMedia('(max-width: 639px)')
+    let frame = 0
+    const check = () => {
+      frame = 0
+      setOtro(celular.matches && [...document.querySelectorAll('main a[href*="wa.me"]:not([data-cta="hero"]), footer a[href*="wa.me"]')].some((a) => {
+        const r = a.getBoundingClientRect()
+        return r.width > 120 && r.height >= 44 && r.top < window.innerHeight - 8 && r.bottom > 72
+      }))
+    }
+    const onScroll = () => { frame ||= requestAnimationFrame(check) }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
+  return otro
+}
+
 export default function WhatsAppButton() {
+  const otroVisible = useOtroBotonVisible()
   const [visible, setVisible] = useState(false)
   const [pulse,   setPulse]   = useState(false)
 
@@ -18,7 +47,7 @@ export default function WhatsAppButton() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !otroVisible && (
         <motion.a
           href={WA.floating}
           target="_blank"

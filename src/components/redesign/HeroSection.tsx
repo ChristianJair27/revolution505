@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { WA, CONTACT_EMAIL, CONTACT_MAILTO } from '../../constants/whatsapp'
+import { WA } from '../../constants/whatsapp'
 import { PRECIO_DESDE, fmtMXN } from '../../content/home'
 import CasoImage from './CasoImage'
-import WhatsAppCta from './WhatsAppCta'
 
 function BrowserFrame({ url, className = '', children }: { url: string; className?: string; children: ReactNode }) {
   return (
@@ -22,35 +20,41 @@ function BrowserFrame({ url, className = '', children }: { url: string; classNam
 // Todo es estático y visible en el HTML prerenderizado: sin video, sin texto rotativo y sin opacity:0.
 export default function HeroSection() {
   return (
-    <section id="inicio" className="hero-bg overflow-hidden px-4 pt-20 pb-10 md:pt-28 md:pb-16">
+    <section id="inicio" className="max-md:-order-2 hero-bg overflow-hidden px-4 pt-20 pb-10 md:pt-28 md:pb-16">
       <div className="mx-auto grid max-w-6xl items-center gap-7 lg:grid-cols-[1.02fr_1fr] lg:gap-12">
         <div>
-          <p className="text-[13px] font-medium text-accent md:text-sm">Estudio de desarrollo web en Querétaro</p>
-          <h1 className="mt-2 font-display text-[2.6rem] leading-[1.02] text-text-primary text-balance md:mt-3 md:text-6xl lg:text-[4.25rem]">
-            Páginas web y sistemas para hacer crecer tu negocio
+          <p className="text-sm font-semibold text-blue-700">Estudio de software en Querétaro</p>
+          <h1 className="mt-3 font-display text-[2.15rem] leading-[1.08] text-text-primary text-balance md:text-5xl lg:text-[3.35rem]">
+            Páginas web, sistemas y <span className="text-accent">agentes de IA</span> para negocios en todo México
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted md:mt-5 md:text-lg">
-            Sitios rápidos y claros, listos para vender por WhatsApp. También tiendas en línea, puntos de venta, CRM y agendas a la medida.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+            Tu sitio y tu WhatsApp atienden, agendan y cotizan. También hacemos sistemas a la medida.{' '}
+            <strong className="block font-semibold text-text-primary">Desde Querétaro, para negocios de todo México.</strong>
           </p>
-          <p className="mt-4 text-base text-text-primary md:mt-6 md:text-lg">
-            Páginas web desde <strong className="font-semibold">{fmtMXN(PRECIO_DESDE)} MXN</strong>
-            <span className="text-sm text-muted"> más IVA</span>
+          <p className="mt-4 text-base text-text-primary md:text-lg">
+            Páginas web desde <strong className="font-semibold">{fmtMXN(PRECIO_DESDE)} MXN</strong> más IVA.
           </p>
 
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row md:mt-6">
-            <WhatsAppCta href={WA.hero} location="hero" className="sm:px-7">Cotizar por WhatsApp</WhatsAppCta>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a
               href="#mini-preview"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300 bg-surface px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-700"
             >
               Ver mi mini preview gratis
-              <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href="/demos/asistente"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-slate-300 bg-surface px-6 py-3 text-[15px] font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent"
+            >
+              Probar el agente de IA
             </a>
           </div>
-          <p className="mt-4 hidden text-sm text-muted md:block">
-            ¿Prefieres correo?{' '}
-            <a href={CONTACT_MAILTO} data-cta="hero" className="text-text-primary underline decoration-slate-300 underline-offset-4 hover:text-accent">
-              {CONTACT_EMAIL}
+          <p className="mt-2 text-sm text-muted">
+            ¿Prefieres hablar con una persona?{' '}
+            <a href={WA.hero} target="_blank" rel="noopener noreferrer" data-cta="hero" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline underline-offset-4">
+              Escríbenos por WhatsApp
             </a>
           </p>
         </div>
@@ -63,7 +67,7 @@ export default function HeroSection() {
           <BrowserFrame url="flyzz.com.mx" className="absolute bottom-0 left-0 w-[50%]">
             <CasoImage slug="flyzz" priority sizes="(min-width: 1024px) 270px, 46vw" alt="Sitio web de Flyzz, servicios con drones" />
           </BrowserFrame>
-          <BrowserFrame url="capacitaciones.amq.com.mx" className="absolute right-[4%] bottom-[3%] hidden w-[40%] sm:block">
+          <BrowserFrame url="capacitaciones.amq.com.mx" className="absolute right-[4%] bottom-[3%] w-[40%]">
             <CasoImage slug="amq-capacitaciones" sizes="220px" alt="Plataforma de capacitación de AMQ" />
           </BrowserFrame>
         </div>

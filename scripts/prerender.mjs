@@ -24,7 +24,7 @@ const { render, routes, NOT_FOUND_META, SITE_NAME, DEFAULT_OG_IMAGE, canonicalUr
 // texto en Inter 400). Sin esto llegan tarde, el texto se pinta con la fuente de respaldo
 // y al cambiar de fuente el hero salta (CLS).
 const criticalFonts = readdirSync(resolve(dist, 'assets'))
-  .filter((f) => /^(instrument-serif-latin-400-normal|inter-latin-400-normal)-[\w-]+\.woff2$/.test(f))
+  .filter((f) => /^(league-spartan-latin-700-normal|inter-latin-400-normal)-[\w-]+\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8').replace(
@@ -56,9 +56,9 @@ function hreflangLinks(route) {
 
 function buildPage({ appHtml, title, description, url, image, noindex, route }) {
   let html = template
-  const lang = route?.lang ?? 'es'
-  if (!/<html lang="es">/.test(html)) throw new Error('index.html no tiene <html lang="es">')
-  html = html.replace('<html lang="es">', `<html lang="${lang}">`)
+  const lang = route?.lang === 'en' ? 'en' : 'es-MX'
+  if (!/<html lang="es-MX">/.test(html)) throw new Error('index.html no tiene <html lang="es-MX">')
+  html = html.replace('<html lang="es-MX">', `<html lang="${lang}">`)
   if (lang === 'en') {
     html = setMeta(html, 'property', 'og:locale', 'en_US')
   }

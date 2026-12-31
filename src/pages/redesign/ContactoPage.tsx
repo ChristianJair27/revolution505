@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, Loader2, MapPin, Clock, Phone, Mail } from 'lucide-react'
+import AvisoPrivacidad from '../../components/redesign/AvisoPrivacidad'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { submitLead } from '../../lib/lead'
 import { trackLead } from '../../lib/gtag'
@@ -9,13 +10,21 @@ import { waFromLead, WA_PHONE_DISPLAY, WA_PHONE_E164, CONTACT_EMAIL, CONTACT_MAI
 const SERVICES = [
   'Página web / Landing page',
   'Tienda en línea (E-commerce)',
+  'Agente de IA para WhatsApp',
+  'Automatización',
   'Sistema POS',
   'Sistema de Reservas',
   'CRM Empresarial',
-  'Plataforma Streaming',
   'SEO y posicionamiento',
   'Otro',
 ]
+
+const label = 'mb-1.5 block text-sm font-medium text-text-primary'
+const field = 'h-12 w-full rounded-xl border bg-surface px-4 text-base text-text-primary focus:border-accent'
+
+type Campo = 'name' | 'phone' | 'need' | 'email'
+/** Orden en pantalla: al enviar, el foco va al primero que falle. */
+const CAMPOS: Campo[] = ['name', 'phone', 'need', 'email']
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -30,6 +39,7 @@ export default function ContactoPage() {
   const [website, setWebsite] = useState('') // honeypot
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  const [faltan, setFaltan] = useState<Partial<Record<Campo, string>>>({})
 
   const waHref = waFromLead({ name, email, phone, business, need })
 
@@ -37,9 +47,18 @@ export default function ContactoPage() {
     e.preventDefault()
     if (status === 'sending') return
     setError('')
-    if (!name.trim() || !email.trim() || !phone.trim() || !need.trim()) {
+    const digitos = phone.replace(/\D/g, '').length
+    const next: typeof faltan = {
+      name: name.trim() ? undefined : 'Escribe tu nombre.',
+      phone: digitos >= 10 && digitos <= 15 ? undefined : 'Escribe un WhatsApp de 10 dígitos.',
+      need: need ? undefined : 'Elige qué necesitas.',
+      email: !email.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) ? undefined : 'Revisa tu correo o déjalo vacío.',
+    }
+    setFaltan(next)
+    const primero = CAMPOS.find((c) => next[c])
+    if (primero) {
       setStatus('error')
-      setError('Completa nombre, email, teléfono y qué necesitas.')
+      document.getElementById(`lead-${primero}`)?.focus()
       return
     }
     setStatus('sending')
@@ -60,6 +79,14 @@ export default function ContactoPage() {
     setError(result.error)
   }
 
+  /** Borde, aria y mensaje de cada campo con error. */
+  const estado = (c: Campo) => ({
+    'aria-invalid': Boolean(faltan[c]),
+    'aria-describedby': faltan[c] ? `lead-${c}-error` : undefined,
+    className: `${field} ${faltan[c] ? 'border-red-600' : 'border-slate-300'}`,
+  })
+  const mensaje = (c: Campo) => faltan[c] && <p id={`lead-${c}-error`} className="mt-1.5 text-sm text-red-700">{faltan[c]}</p>
+
   const INFO = [
     { icon: <MapPin className="w-4 h-4" />, label: 'Ubicación', value: 'Querétaro, México · nacional y remoto' },
     { icon: <Clock className="w-4 h-4" />, label: 'Horario', value: 'Lun – Vie 9:00 – 19:00 CST' },
@@ -78,7 +105,7 @@ export default function ContactoPage() {
   ]
 
   return (
-    <section className="relative pt-36 md:pt-44 pb-24 md:pb-32 px-4 overflow-hidden">
+    <section className="relative pt-24 md:pt-32 pb-24 md:pb-32 px-4 overflow-hidden">
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] blur-3xl pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, hsl(217 91% 60% / 0.08), transparent 70%)' }}
@@ -87,11 +114,11 @@ export default function ContactoPage() {
 
       <div className="max-w-5xl mx-auto relative">
         <motion.div
-          className="text-center mb-14"
+          className="text-center mb-8 md:mb-12"
         >
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="w-8 h-px bg-stroke" />
-            <span className="text-xs text-muted uppercase tracking-[0.3em]">Contacto</span>
+            <span className="text-sm font-semibold text-blue-700">Contacto</span>
             <span className="w-8 h-px bg-stroke" />
           </div>
           <h1 className="text-4xl md:text-6xl font-display text-text-primary">
@@ -137,7 +164,7 @@ export default function ContactoPage() {
                 </a>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-5">
+              <form onSubmit={onSubmit} noValidate className="space-y-4">
                 {/* honeypot */}
                 <input
                   type="text"
@@ -150,97 +177,47 @@ export default function ContactoPage() {
                   aria-hidden
                 />
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="text-xs text-muted uppercase tracking-wider block mb-2" htmlFor="lead-name">
-                      Tu nombre *
-                    </label>
-                    <input
-                      id="lead-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Juan García"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
-                    />
+                    <label className={label} htmlFor="lead-name">Tu nombre</label>
+                    <input id="lead-name" name="name" type="text" autoComplete="name" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} {...estado('name')} />
+                    {mensaje('name')}
                   </div>
                   <div>
-                    <label className="text-xs text-muted uppercase tracking-wider block mb-2" htmlFor="lead-business">
-                      Tu negocio
-                    </label>
-                    <input
-                      id="lead-business"
-                      type="text"
-                      value={business}
-                      onChange={(e) => setBusiness(e.target.value)}
-                      placeholder="Mi Empresa S.A."
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
-                    />
+                    <label className={label} htmlFor="lead-phone">Tu WhatsApp</label>
+                    <input id="lead-phone" name="tel" type="tel" inputMode="tel" autoComplete="tel" required maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} {...estado('phone')} />
+                    {mensaje('phone')}
                   </div>
                 </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs text-muted uppercase tracking-wider block mb-2" htmlFor="lead-email">
-                      Email *
-                    </label>
-                    <input
-                      id="lead-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="tu@email.com"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs text-muted uppercase tracking-wider block mb-2" htmlFor="lead-phone">
-                      Teléfono / WhatsApp *
-                    </label>
-                    <input
-                      id="lead-phone"
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="442 123 4567"
-                      className="w-full px-4 py-3 rounded-2xl border border-stroke bg-surface/50 text-text-primary text-sm placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors"
-                    />
-                  </div>
-                </div>
-
                 <div>
-                  <label className="text-xs text-muted uppercase tracking-wider block mb-2">¿Qué necesitas? *</label>
-                  <div className="grid grid-cols-2 gap-2" role="group" aria-label="Tipo de servicio">
-                    {SERVICES.map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => setNeed(s)}
-                        aria-pressed={need === s}
-                        className={`px-3 py-2.5 rounded-xl border text-xs text-left transition-all duration-200 ${
-                          need === s
-                            ? 'border-accent/60 bg-accent/10 text-text-primary'
-                            : 'border-stroke bg-surface/30 text-muted hover:border-stroke/70 hover:text-text-primary'
-                        }`}
-                      >
-                        {s}
-                      </button>
-                    ))}
+                  <label className={label} htmlFor="lead-need">¿Qué necesitas?</label>
+                  <select id="lead-need" name="need" required value={need} onChange={(e) => setNeed(e.target.value)} {...estado('need')}>
+                    <option value="" disabled>Elige una opción</option>
+                    {SERVICES.map((s) => <option key={s}>{s}</option>)}
+                  </select>
+                  {mensaje('need')}
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className={label} htmlFor="lead-email">Correo <span className="font-normal text-muted">(opcional)</span></label>
+                    <input id="lead-email" name="email" type="email" autoComplete="email" maxLength={180} value={email} onChange={(e) => setEmail(e.target.value)} {...estado('email')} />
+                    {mensaje('email')}
+                  </div>
+                  <div>
+                    <label className={label} htmlFor="lead-business">Tu negocio <span className="font-normal text-muted">(opcional)</span></label>
+                    <input id="lead-business" name="organization" type="text" autoComplete="organization" maxLength={160} value={business} onChange={(e) => setBusiness(e.target.value)} className={`${field} border-slate-300`} />
                   </div>
                 </div>
 
                 {error && (
-                  <p className="text-xs text-red-700 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">
+                  <p role="alert" className="text-sm text-red-700 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">
                     {error}
                   </p>
                 )}
 
                 <button
                   type="submit"
-                  disabled={status === 'sending' || !need}
+                  disabled={status === 'sending'}
                   className="group relative w-full rounded-full hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200 disabled:opacity-60 disabled:hover:scale-100 disabled:cursor-not-allowed"
                 >
                   <span
@@ -263,20 +240,12 @@ export default function ContactoPage() {
                   </span>
                 </button>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1">
-                  <p className="text-[11px] text-muted">
-                    También puedes escribirnos directo por WhatsApp (mismo mensaje prellenado).
-                  </p>
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[12px] text-accent hover:underline inline-flex items-center gap-1"
-                  >
-                    Abrir WhatsApp
-                    <ArrowRight className="w-3 h-3" />
+                <p className="text-sm leading-relaxed text-muted">
+                  <AvisoPrivacidad>Usamos estos datos solo para responderte.</AvisoPrivacidad>{' '}
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" data-cta="contacto_directo" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline-offset-4 hover:underline">
+                    Prefiero escribir por WhatsApp
                   </a>
-                </div>
+                </p>
               </form>
             )}
           </motion.div>
@@ -292,7 +261,7 @@ export default function ContactoPage() {
                     {icon}
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted uppercase tracking-wider">{label}</p>
+                    <p className="text-sm text-muted">{label}</p>
                     {href ? (
                       <a href={href} className="text-sm text-text-primary mt-0.5 inline-block hover:opacity-80 transition-opacity">
                         {value}
@@ -310,11 +279,11 @@ export default function ContactoPage() {
               {[
                 'Respuesta en menos de 2 horas',
                 'Cotización gratuita y sin compromiso',
-                'Entrega en promedio 12 días hábiles',
-                'Garantía de satisfacción incluida',
-                'Soporte post-entrega en todos los planes',
+                'Páginas web de 5 a 25 días hábiles, según el plan',
+                '2 rondas de cambios del diseño incluidas',
+                'Precio, alcance y plazo por escrito',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2 py-1.5 text-xs text-muted">
+                <div key={item} className="flex items-center gap-2 py-1.5 text-sm text-muted">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
                   {item}
                 </div>

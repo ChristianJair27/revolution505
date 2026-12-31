@@ -3,12 +3,14 @@ import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { CONTACT_EMAIL, waFromLead } from '../../constants/whatsapp'
 import { GIROS, NECESIDADES, PALETAS, type Giro, type Necesidad } from '../../content/brief'
 import { submitLead } from '../../lib/lead'
-import { trackEvent, trackLead } from '../../lib/gtag'
+import { trackEvent, trackLead, trackMeta } from '../../lib/gtag'
+import AvisoPrivacidad from './AvisoPrivacidad'
 import MiniPreview from './MiniPreview'
 import SectionHeading from './SectionHeading'
 import WhatsAppCta from './WhatsAppCta'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+/** whatsapp: abrió WhatsApp sin dejar dato · sent: además se guardó el lead. */
+type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error'
 
 /** Un solo campo para WhatsApp o correo: se detecta por la arroba. */
 function parseContacto(value: string): { email?: string; phone?: string } | null {
@@ -71,6 +73,15 @@ export default function BriefSection() {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (status === 'sending') return
+    // Sin dato de contacto no hay lead que guardar: se abre WhatsApp con el resumen y ya.
+    if (!contacto.trim()) {
+      setErrors({})
+      trackEvent('whatsapp_click', { location: 'mini-preview', cta_location: 'mini_preview_directo', link_text: 'Quiero esta propuesta' })
+      trackMeta('Contact', { content_name: 'whatsapp', content_category: 'lead' })
+      setStatus('whatsapp')
+      window.open(waHref, '_blank', 'noopener')
+      return
+    }
     const next = {
       negocio: negocio.trim() ? undefined : 'Escribe el nombre de tu negocio.',
       contacto: datos ? undefined : 'Escribe un WhatsApp de 10 dígitos o un correo válido.',
@@ -105,7 +116,7 @@ export default function BriefSection() {
   const input = 'h-12 w-full rounded-xl border bg-surface px-4 text-base text-text-primary placeholder:text-slate-500 focus:border-accent'
 
   return (
-    <section id="mini-preview" className="scroll-mt-16 bg-[#e9f0fc] px-4 pt-9 pb-20 md:py-16">
+    <section id="mini-preview" className="scroll-mt-16 bg-niebla px-4 pt-9 pb-20 md:py-16">
       <div className="mx-auto max-w-6xl">
         <SectionHeading title="Mira cómo podría verse tu página">
           Elige unas opciones y la vista previa cambia al momento. Es gratis y sin compromiso.
@@ -159,17 +170,17 @@ export default function BriefSection() {
             <p className="mt-3 text-[13px] text-muted">Vista previa conceptual. El diseño final se hace a la medida de tu negocio.</p>
           </div>
 
-          {status === 'sent' ? (
+          {status === 'sent' || status === 'whatsapp' ? (
             <div role="status" className="self-start rounded-2xl border border-stroke bg-surface p-5">
               <p className="flex items-center gap-2 font-semibold text-text-primary">
-                <CheckCircle2 className="h-5 w-5 text-green-700" aria-hidden /> Recibimos tu idea
+                <CheckCircle2 className="h-5 w-5 text-green-700" aria-hidden /> {status === 'sent' ? 'Recibimos tu idea' : 'Tu resumen está listo en WhatsApp'}
               </p>
-              <p className="mt-1 mb-4 text-sm leading-relaxed text-muted">Llegó a {CONTACT_EMAIL}. Si WhatsApp no se abrió, sigue la conversación aquí:</p>
+              <p className="mt-1 mb-4 text-sm leading-relaxed text-muted">{status === 'sent' ? `Llegó a ${CONTACT_EMAIL}. ` : 'Envía el mensaje para que te contestemos. '}Si WhatsApp no se abrió, usa este botón:</p>
               <WhatsAppCta href={waHref} location="mini_preview_enviado" className="w-full">Continuar por WhatsApp</WhatsAppCta>
             </div>
           ) : (
             <div>
-              <label htmlFor="brief-contacto" className="mb-2 block text-sm font-semibold text-text-primary">Tu WhatsApp o correo</label>
+              <label htmlFor="brief-contacto" className="mb-2 block text-sm font-semibold text-text-primary">Tu WhatsApp o correo <span className="font-normal text-muted">(opcional)</span></label>
               <input
                 id="brief-contacto"
                 type="text"
@@ -211,8 +222,8 @@ export default function BriefSection() {
                   </a>
                 </p>
               )}
-              <p id="brief-contacto-ayuda" className="mt-3 text-[13px] leading-relaxed text-muted">
-                Usamos este dato solo para enviarte la propuesta. Al enviar se abre WhatsApp con tu resumen.
+              <p id="brief-contacto-ayuda" className="mt-3 text-sm leading-relaxed text-muted">
+                <AvisoPrivacidad>Al enviar se abre WhatsApp con tu resumen. Si dejas tu dato, también te buscamos nosotros; solo lo usamos para enviarte la propuesta.</AvisoPrivacidad>
               </p>
             </div>
           )}

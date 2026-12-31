@@ -11,7 +11,7 @@ export default function FAQSection() {
     <section id="faq" className="scroll-mt-16 bg-surface px-4 py-9 md:py-16">
       <div className="mx-auto grid max-w-6xl gap-x-12 lg:grid-cols-[1fr_1.7fr]">
         <div>
-          <SectionHeading title="Preguntas frecuentes sobre desarrollo web" className="lg:mb-5" />
+          <SectionHeading title="Preguntas frecuentes" className="lg:mb-5" />
           <div className="mb-6 hidden lg:block">
             <WhatsAppCta href={WA.faq} location="faq" variant="outline">Preguntar por WhatsApp</WhatsAppCta>
             <p className="mt-5 text-sm leading-relaxed text-muted">
